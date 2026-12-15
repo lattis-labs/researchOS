@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-14",
+  "asOf": "2026-12-15",
   "institutions": {
     "I97018004": "stanford",
     "I95457486": "berkeley",
@@ -97,17 +97,18 @@
       "authors": "Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman Goyal, Heinrich Küttler, Mike Lewis, Wen-tau Yih, Tim Rocktäschel, Sebastian Riedel, Douwe Kiela",
       "venue": "neural information processing systems",
       "date": "2020-12-06",
-      "url": "https://doi.org/10.48550/arxiv.2005.11401",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html",
       "topics": [
         "retrieval"
       ],
       "sourceIds": [
         "meta"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W3098425262",
-      "citations": 31182,
-      "survey": false
+      "citations": 31252,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2005.11401"
     },
     {
       "id": "oa-W4414281281",
@@ -187,17 +188,18 @@
       "authors": "Shunyu Yao, Jeffrey W. Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, Yuan Cao",
       "venue": "International Conference on Learning Representations",
       "date": "2023-05-01",
-      "url": "https://doi.org/10.48550/arxiv.2210.03629",
+      "url": "https://openreview.net/forum?id=WE_vluYUL-X",
       "topics": [
         "reasoning"
       ],
       "sourceIds": [
         "princeton"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4304195432",
-      "citations": 15645,
-      "survey": false
+      "citations": 15706,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2210.03629"
     },
     {
       "id": "oa-W2978017171",
@@ -346,17 +348,18 @@
       "authors": "Xuezhi Wang, Wei, Jason, Dale Schuurmans, Quoc Viet Le, Ed H., Sharan Narang, Aakanksha Chowdhery, Denny Zhou",
       "venue": "International Conference on Learning Representations",
       "date": "2023-05-01",
-      "url": "https://doi.org/10.48550/arxiv.2203.11171",
+      "url": "https://openreview.net/forum?id=1PL1NIMMrw",
       "topics": [
         "reasoning"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4221161695",
-      "citations": 10500,
-      "survey": false
+      "citations": 10512,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2203.11171"
     },
     {
       "id": "oa-W4389984066",
@@ -804,19 +807,20 @@
       "id": "oa-W2737492962",
       "title": "Continual Learning Through Synaptic Intelligence",
       "authors": "Friedemann Zenke, Ben Poole, Surya Ganguli",
-      "venue": "PubMed",
-      "date": "2017-03-13",
-      "url": "https://doi.org/10.48550/arxiv.1703.04200",
+      "venue": "International Conference on Machine Learning",
+      "date": "2017-08-06",
+      "url": "https://proceedings.mlr.press/v70/zenke17a.html",
       "topics": [
         "continual-learning"
       ],
       "sourceIds": [
         "stanford"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W2737492962",
       "citations": 4086,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.1703.04200"
     },
     {
       "id": "oa-W3017961061",
@@ -840,17 +844,21 @@
       "authors": "David López-Paz, Marc’Aurelio Ranzato",
       "venue": "neural information processing systems",
       "date": "2017-12-04",
-      "url": "https://doi.org/10.48550/arxiv.1706.08840",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2017/hash/f87522788a2be2d171666752f97ddebb-Abstract.html",
       "topics": [
         "continual-learning"
       ],
       "sourceIds": [
         "meta"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W2734314755",
-      "citations": 3961,
-      "survey": false
+      "citations": 3968,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.1706.08840",
+      "aliases": [
+        "GEM"
+      ]
     },
     {
       "id": "oa-W2174868984",
@@ -894,17 +902,18 @@
       "authors": "Wenhui Wang, Furu Wei, Li Dong, Hangbo Bao, Nan Yang, Ming Zhou",
       "venue": "neural information processing systems",
       "date": "2020-12-06",
-      "url": "https://doi.org/10.48550/arxiv.2002.10957",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html",
       "topics": [
         "distillation"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W3101045333",
-      "citations": 3748,
-      "survey": false
+      "citations": 3758,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2002.10957"
     },
     {
       "id": "oa-W2963970792",
@@ -1050,17 +1059,18 @@
       "authors": "Xiao Liu, Hao Yu, Hanchen Zhang, Yifan Xu, Xuanyu Lei, Hanyu Lai, Gu, Yu, Hangliang Ding, Kaiwen Men, Kejuan Yang, Shudan Zhang, Xiang Zheng Deng et al.",
       "venue": "International Conference on Learning Representations",
       "date": "2024-05-31",
-      "url": "https://doi.org/10.48550/arxiv.2308.03688",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/e9df36b21ff4ee211a8b71ee8b7e9f57-Abstract-Conference.html",
       "topics": [
         "evaluation"
       ],
       "sourceIds": [
         "berkeley"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4385682136",
-      "citations": 3241,
-      "survey": false
+      "citations": 3254,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2308.03688"
     },
     {
       "id": "oa-W3105966348",
@@ -1104,7 +1114,7 @@
       "authors": "Guangxuan Xiao, Tian, Yuandong, Beidi Chen, Song Han, Mike Lewis",
       "venue": "International Conference on Learning Representations",
       "date": "2024-05-31",
-      "url": "https://doi.org/10.48550/arxiv.2309.17453",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/5e5fd18f863cbe6d8ae392a93fd271c9-Abstract-Conference.html",
       "topics": [
         "efficiency"
       ],
@@ -1113,10 +1123,11 @@
         "cmu",
         "meta"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4387294617",
-      "citations": 3192,
-      "survey": false
+      "citations": 3205,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2309.17453"
     },
     {
       "id": "oa-W4378509427",
@@ -1124,17 +1135,18 @@
       "authors": "Yilun Du, Shuang Li, Antonio B. Torralba, Joshua B. Tenenbaum, Igor Mordatch",
       "venue": "International Conference on Machine Learning",
       "date": "2024-07-08",
-      "url": "https://doi.org/10.48550/arxiv.2305.14325",
+      "url": "https://proceedings.mlr.press/v235/du24e.html",
       "topics": [
         "reasoning"
       ],
       "sourceIds": [
         "mit"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4378509427",
-      "citations": 3101,
-      "survey": false
+      "citations": 3108,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2305.14325"
     },
     {
       "id": "oa-W4387561453",
@@ -1176,17 +1188,18 @@
       "authors": "Denny Zhou, Nathanael Schärli, Le Hou, Wei, Jason, Nathan Scales, Xuezhi Wang, Dale Schuurmans, Claire Murong Cui, Olivier Bousquet, Quoc Viet Le, Ed H.",
       "venue": "International Conference on Learning Representations",
       "date": "2023-05-01",
-      "url": "https://doi.org/10.48550/arxiv.2205.10625",
+      "url": "https://openreview.net/forum?id=WZH7099tgfM",
       "topics": [
         "reasoning"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4281483047",
-      "citations": 2967,
-      "survey": false
+      "citations": 2971,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2205.10625"
     },
     {
       "id": "oa-W4392822190",
@@ -1194,7 +1207,7 @@
       "authors": "Naman Jain, King Han, Alex Gu, Wen-Ding Li, Fanjia Yan, Tianjun Zhang, Sida I. Wang, Armando Solar-Lezama, Koushik Sen, Ion Gabriel Stoica",
       "venue": "International Conference on Learning Representations",
       "date": "2025-05-01",
-      "url": "https://doi.org/10.48550/arxiv.2403.07974",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/94074dd5a072d28ff75a76dabed43767-Abstract-Conference.html",
       "topics": [
         "evaluation"
       ],
@@ -1202,10 +1215,11 @@
         "berkeley",
         "mit"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4392822190",
-      "citations": 2966,
-      "survey": false
+      "citations": 2977,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2403.07974"
     },
     {
       "id": "oa-W7133198585",
@@ -1554,7 +1568,7 @@
       "authors": "Pan Lu, Hritik Bansal, Tony Xia, Jiacheng Liu, Chunyuan Li, Hannaneh Hajishirzi, Hao Cheng, Kai-Wei Chang, Michel Galley, Jianfeng Gao",
       "venue": "International Conference on Learning Representations",
       "date": "2024-05-31",
-      "url": "https://doi.org/10.48550/arxiv.2310.02255",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/663bce02a0050c4a11f1eb8a7f1429d3-Abstract-Conference.html",
       "topics": [
         "reasoning",
         "evaluation"
@@ -1562,10 +1576,11 @@
       "sourceIds": [
         "uw"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4387356472",
-      "citations": 2485,
-      "survey": false
+      "citations": 2489,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2310.02255"
     },
     {
       "id": "oa-W4388718089",
@@ -1591,17 +1606,18 @@
       "authors": "Hanul Shin, Jung Kwon Lee, Jaehong Kim, Jiwon Kim",
       "venue": "neural information processing systems",
       "date": "2017-12-04",
-      "url": "https://doi.org/10.48550/arxiv.1705.08690",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2017/hash/0efbe98067c6c73dba1250d2beaa81f9-Abstract.html",
       "topics": [
         "continual-learning"
       ],
       "sourceIds": [
         "mit"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W2618767506",
-      "citations": 2472,
-      "survey": false
+      "citations": 2478,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.1705.08690"
     },
     {
       "id": "oa-W3132736064",
@@ -1625,7 +1641,7 @@
       "authors": "Guangxuan Xiao, Ji Lin, Mickaël Seznec, Wu, Hao, Julien Demouth, Song Han",
       "venue": "International Conference on Machine Learning",
       "date": "2023-07-03",
-      "url": "https://doi.org/10.48550/arxiv.2211.10438",
+      "url": "https://proceedings.mlr.press/v202/xiao23c.html",
       "topics": [
         "post-training",
         "efficiency"
@@ -1633,10 +1649,11 @@
       "sourceIds": [
         "mit"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4309591680",
-      "citations": 2442,
-      "survey": false
+      "citations": 2452,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2211.10438"
     },
     {
       "id": "oa-W4376312115",
@@ -1680,17 +1697,18 @@
       "authors": "Wei-Lin Chiang, Lianmin Zheng, Ying Sheng, Anastasios N. Angelopoulos, Tianle Li, Dacheng Li, Hao Zhang, B X Zhu, Michael I. Jordan, Joseph E. Gonzalez, Ion Gabriel Stoica",
       "venue": "International Conference on Machine Learning",
       "date": "2024-07-08",
-      "url": "https://doi.org/10.48550/arxiv.2403.04132",
+      "url": "https://proceedings.mlr.press/v235/chiang24b.html",
       "topics": [
         "evaluation"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4392616695",
-      "citations": 2392,
-      "survey": false
+      "citations": 2396,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2403.04132"
     },
     {
       "id": "oa-W4399528455",
@@ -1860,17 +1878,18 @@
       "authors": "Huang, Wenlong, Fei Xia, Ted G. Xiao, Harris Chan, Jacky Liang, Pete Florence, Andy Zeng, Jonathan Tompson, Igor Mordatch, Yevgen Chebotar, Pierre Sermanet, Noah Brown et al.",
       "venue": "Conference on Robot Learning",
       "date": "2023-03-06",
-      "url": "https://doi.org/10.48550/arxiv.2207.05608",
+      "url": "https://proceedings.mlr.press/v205/huang23c.html",
       "topics": [
         "reasoning"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4285428875",
-      "citations": 2053,
-      "survey": false
+      "citations": 2058,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2207.05608"
     },
     {
       "id": "oa-W4389519118",
@@ -2056,17 +2075,18 @@
       "authors": "David Rolnick, Arun Ahuja, Jonathan Schwarz, Timothy Lillicrap, Greg Wayne",
       "venue": "neural information processing systems",
       "date": "2019-12-08",
-      "url": "https://doi.org/10.48550/arxiv.1811.11682",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2019/hash/fa7cdfad1a5aaf8370ebeda47a1ff1c3-Abstract.html",
       "topics": [
         "continual-learning"
       ],
       "sourceIds": [
         "deepmind"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W2902456977",
-      "citations": 1939,
-      "survey": false
+      "citations": 1942,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.1811.11682"
     },
     {
       "id": "oa-W3187255235",
@@ -2228,17 +2248,23 @@
       "authors": "Pietro Buzzega, Matteo Boschini, Angelo Porrello, Davide Abati, Simone Calderara",
       "venue": "neural information processing systems",
       "date": "2020-12-06",
-      "url": "https://doi.org/10.48550/arxiv.2004.07211",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/b704ea2c39778f07c617f6b7ce480e9e-Abstract.html",
       "topics": [
-        "continual-learning"
+        "continual-learning",
+        "distillation"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W3017160304",
-      "citations": 1860,
-      "survey": false
+      "citations": 1861,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2004.07211",
+      "aliases": [
+        "DER",
+        "DER++"
+      ]
     },
     {
       "id": "oa-W2986154550",
@@ -2301,17 +2327,18 @@
       "authors": "Jie Huang, Xinyun Chen, Swaroop Ranjan Mishra, Huaixiu Zheng, Adams Wei Yu, Xinying Song, Denny Zhou",
       "venue": "International Conference on Learning Representations",
       "date": "2024-05-31",
-      "url": "https://doi.org/10.48550/arxiv.2310.01798",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/8b4add8b0aa8749d80a34ca5d941c355-Abstract-Conference.html",
       "topics": [
         "reasoning"
       ],
       "sourceIds": [
         "deepmind"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4387355948",
-      "citations": 1840,
-      "survey": false
+      "citations": 1848,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2310.01798"
     },
     {
       "id": "oa-W4283170666",
@@ -2335,7 +2362,7 @@
       "authors": "Huang, Wenlong, Pieter Abbeel, Deepak Pathak, Igor Mordatch",
       "venue": "International Conference on Machine Learning",
       "date": "2022-06-28",
-      "url": "https://doi.org/10.48550/arxiv.2201.07207",
+      "url": "https://proceedings.mlr.press/v162/huang22a.html",
       "topics": [
         "agents"
       ],
@@ -2343,10 +2370,11 @@
         "berkeley",
         "cmu"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4221152848",
-      "citations": 1812,
-      "survey": false
+      "citations": 1814,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2201.07207"
     },
     {
       "id": "oa-W4411892026",
@@ -2388,7 +2416,7 @@
       "authors": "Xiangyu Qi, Yi Zeng, Tinghao Xie, Pin‐Yu Chen, Ruoxi Jia, Prateek Mittal, Peter Henderson",
       "venue": "International Conference on Learning Representations",
       "date": "2024-05-31",
-      "url": "https://doi.org/10.48550/arxiv.2310.03693",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/83b7da3ed13f06c13ce82235c8eedf35-Abstract-Conference.html",
       "topics": [
         "post-training"
       ],
@@ -2396,10 +2424,11 @@
         "princeton",
         "stanford"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4387436590",
-      "citations": 1794,
-      "survey": false
+      "citations": 1796,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2310.03693"
     },
     {
       "id": "oa-W4304194220",
@@ -2407,17 +2436,18 @@
       "authors": "Zhuosheng Zhang, Aston Zhang, Mu Li, Alex J. Smola",
       "venue": "International Conference on Learning Representations",
       "date": "2023-05-01",
-      "url": "https://doi.org/10.48550/arxiv.2210.03493",
+      "url": "https://openreview.net/forum?id=5NTt8GFjUHkr",
       "topics": [
         "reasoning"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4304194220",
       "citations": 1784,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2210.03493"
     },
     {
       "id": "oa-W2134800885",
@@ -2547,17 +2577,19 @@
       "authors": "Rishabh Agarwal, Nino Vieillard, Zhou, Yongchao, Piotr Stańczyk, Sabela Ramos, Matthieu Geist, Olivier Bachem",
       "venue": "International Conference on Learning Representations",
       "date": "2024-05-31",
-      "url": "https://doi.org/10.48550/arxiv.2306.13649",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/5be69a584901a26c521c2b51e40a4c20-Abstract-Conference.html",
       "topics": [
-        "distillation"
+        "distillation",
+        "post-training"
       ],
       "sourceIds": [
         "deepmind"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4382173266",
-      "citations": 1698,
-      "survey": false
+      "citations": 1702,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2306.13649"
     },
     {
       "id": "oa-W3007672467",
@@ -2689,17 +2721,18 @@
       "authors": "Xiuye Gu, Tsung-Yi Lin, Weicheng Kuo, Yin Cui",
       "venue": "International Conference on Learning Representations",
       "date": "2022-04-25",
-      "url": "https://doi.org/10.48550/arxiv.2104.13921",
+      "url": "https://openreview.net/forum?id=lL3lnMbR4WU",
       "topics": [
         "distillation"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W3206072662",
       "citations": 1661,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2104.13921"
     },
     {
       "id": "oa-W4385571158",
@@ -2725,17 +2758,18 @@
       "authors": "Lee, Harrison, Samrat Phatale, Mansoor, Hassan, Mesnard, Thomas, Ferret, Johan, Kellie Lu, Colton Bishop, Hall, Ethan, Victor Cărbune, Abhinav Rastogi, Prakash, Sushant",
       "venue": "International Conference on Machine Learning",
       "date": "2024-07-08",
-      "url": "https://doi.org/10.48550/arxiv.2309.00267",
+      "url": "https://proceedings.mlr.press/v235/lee24t.html",
       "topics": [
         "post-training"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4386437475",
-      "citations": 1614,
-      "survey": false
+      "citations": 1617,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2309.00267"
     },
     {
       "id": "oa-W4387430850",
@@ -3410,17 +3444,18 @@
       "authors": "Nan Du, Yanping Huang, Andrew M. Dai, Simon Tong, Dmitry Lepikhin, Yuanzhong Xu, Maxim Krikun, Yanqi Zhou, Adams Wei Yu, Orhan Fırat, Barret Zoph, Liam Fedus et al.",
       "venue": "International Conference on Machine Learning",
       "date": "2022-06-28",
-      "url": "https://doi.org/10.48550/arxiv.2112.06905",
+      "url": "https://proceedings.mlr.press/v162/du22c.html",
       "topics": [
         "architecture"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4200634402",
       "citations": 1405,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2112.06905"
     },
     {
       "id": "oa-W4389518686",
@@ -3446,17 +3481,18 @@
       "authors": "Chi-Min Chan, Weize Chen, Yusheng Su, Jianxuan Yu, Wei Xue, Shanghang Zhang, Jie Fu, Zhiyuan Liu",
       "venue": "International Conference on Learning Representations",
       "date": "2024-05-31",
-      "url": "https://doi.org/10.48550/arxiv.2308.07201",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/25cc3adf8c85f7c70989cb8a97a691a7-Abstract-Conference.html",
       "topics": [
         "evaluation"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4385849309",
-      "citations": 1394,
-      "survey": false
+      "citations": 1396,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2308.07201"
     },
     {
       "id": "oa-W4319165821",
@@ -3712,17 +3748,18 @@
       "authors": "Shayne Longpre, Le Hou, Tu Vu, Albert Webson, Hyung Won Chung, Yi Tay, Denny Zhou, Quoc Viet Le, Barret Zoph, Wei, Jason, Roberts, Adam",
       "venue": "International Conference on Machine Learning",
       "date": "2023-07-03",
-      "url": "https://doi.org/10.48550/arxiv.2301.13688",
+      "url": "https://proceedings.mlr.press/v202/longpre23a.html",
       "topics": [
         "post-training"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4318908031",
-      "citations": 1329,
-      "survey": false
+      "citations": 1330,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2301.13688"
     },
     {
       "id": "oa-W3165447760",
@@ -3923,17 +3960,18 @@
       "authors": "Iman Mirzadeh, Keivan Alizadeh, Hooman Shahrokhi, Oncel Tuzel, Samy Bengio, Mehrdad Farajtabar",
       "venue": "International Conference on Learning Representations",
       "date": "2025-05-01",
-      "url": "https://doi.org/10.48550/arxiv.2410.05229",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/ec2e7a896f8250986b3907f57621ce94-Abstract-Conference.html",
       "topics": [
         "reasoning"
       ],
       "sourceIds": [
         "apple"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4403324134",
-      "citations": 1280,
-      "survey": false
+      "citations": 1285,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2410.05229"
     },
     {
       "id": "oa-W4391124766",
@@ -3941,7 +3979,7 @@
       "authors": "Tianle Cai, Yuhong Li, Zhengyang Geng, Hongwu Peng, Jason D. Lee, Deming Chen, Tri Dao",
       "venue": "International Conference on Machine Learning",
       "date": "2024-07-08",
-      "url": "https://doi.org/10.48550/arxiv.2401.10774",
+      "url": "https://proceedings.mlr.press/v235/cai24b.html",
       "topics": [
         "efficiency"
       ],
@@ -3949,10 +3987,11 @@
         "princeton",
         "cmu"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4391124766",
-      "citations": 1272,
-      "survey": false
+      "citations": 1278,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2401.10774"
     },
     {
       "id": "oa-W4385473806",
@@ -4048,17 +4087,18 @@
       "authors": "Rahaf Aljundi, Min Lin, Baptiste Goujaud, Yoshua Bengio",
       "venue": "neural information processing systems",
       "date": "2019-12-08",
-      "url": "https://doi.org/10.48550/arxiv.1903.08671",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2019/hash/e562cd9c0768d5464b64cf61da7fc6bb-Abstract.html",
       "topics": [
         "continual-learning"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W2952571470",
-      "citations": 1236,
-      "survey": false
+      "citations": 1238,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.1903.08671"
     },
     {
       "id": "oa-W4361229539",
@@ -4066,17 +4106,18 @@
       "authors": "Renrui Zhang, Jiaming Han, Liu, Chris, Peng Gao, Aojun Zhou, Xiangfei Hu, Shilin Yan, Pan Lu, Hongsheng Li, Yu Qiao",
       "venue": "International Conference on Learning Representations",
       "date": "2024-05-31",
-      "url": "https://doi.org/10.48550/arxiv.2303.16199",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/c196239c5f9481e0db2755f31fe4585f-Abstract-Conference.html",
       "topics": [
         "post-training"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4361229539",
       "citations": 1233,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2303.16199"
     },
     {
       "id": "oa-W4389518608",
@@ -4139,18 +4180,19 @@
       "title": "Progress & Compress: A scalable framework for continual learning",
       "authors": "Jonathan Schwarz, Jelena Luketina, Wojciech Marian Czarnecki, Agnieszka Grabska‐Barwińska, Yee Whye Teh, Razvan Pascanu, Raia Hadsell",
       "venue": "International Conference on Machine Learning",
-      "date": "2018-05-16",
-      "url": "https://doi.org/10.48550/arxiv.1805.06370",
+      "date": "2018-07-10",
+      "url": "https://proceedings.mlr.press/v80/schwarz18a.html",
       "topics": [
         "continual-learning"
       ],
       "sourceIds": [
         "deepmind"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W2804175194",
       "citations": 1203,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.1805.06370"
     },
     {
       "id": "oa-W4386435778",
@@ -4158,17 +4200,18 @@
       "authors": "Peng, Bowen, Jeffrey Quesnelle, Honglu Fan, Enrico Shippole",
       "venue": "International Conference on Learning Representations",
       "date": "2024-05-31",
-      "url": "https://doi.org/10.48550/arxiv.2309.00071",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/874a4d89f2d04b4bcf9a2c19545cf040-Abstract-Conference.html",
       "topics": [
         "efficiency"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4386435778",
-      "citations": 1203,
-      "survey": false
+      "citations": 1209,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2309.00071"
     },
     {
       "id": "oa-W4386728933",
@@ -4317,17 +4360,18 @@
       "authors": "Theodore R. Sumers, Shunyu Yao, Karthik Narasimhan, Thomas L. Griffiths",
       "venue": "Transactions on machine learning research",
       "date": "2024-02-01",
-      "url": "https://doi.org/10.48550/arxiv.2309.02427",
+      "url": "https://openreview.net/forum?id=1i6ZCvflQJ",
       "topics": [
         "agents"
       ],
       "sourceIds": [
         "princeton"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4386528753",
-      "citations": 1151,
-      "survey": false
+      "citations": 1154,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2309.02427"
     },
     {
       "id": "oa-W4402727885",
@@ -4909,17 +4953,18 @@
       "authors": "Josef Dai, Xuehai Pan, Ruiyang Sun, Jiaming Ji, Xinbo Xu, Mickel Liu, Yizhou Wang, Yaodong Yang",
       "venue": "International Conference on Learning Representations",
       "date": "2024-05-31",
-      "url": "https://doi.org/10.48550/arxiv.2310.12773",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/dd1577afd396928ed64216f3f1fd5556-Abstract-Conference.html",
       "topics": [
         "post-training"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4387838992",
-      "citations": 1043,
-      "survey": false
+      "citations": 1044,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2310.12773"
     },
     {
       "id": "oa-W4416037109",
@@ -5062,17 +5107,18 @@
       "authors": "Xingyao Wang, Yangyi Chen, Lifan Yuan, Yizhe Zhang, Yunzhu Li, Hao Peng, Heng Ji",
       "venue": "International Conference on Machine Learning",
       "date": "2024-07-08",
-      "url": "https://doi.org/10.48550/arxiv.2402.01030",
+      "url": "https://proceedings.mlr.press/v235/wang24h.html",
       "topics": [
         "agents"
       ],
       "sourceIds": [
         "apple"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4391555701",
-      "citations": 1008,
-      "survey": false
+      "citations": 1011,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2402.01030"
     },
     {
       "id": "oa-W4415799217",
@@ -5236,7 +5282,7 @@
       "authors": "Tianzhe Chu, Yuexiang Zhai, Jihan Yang, Shengbang Tong, Saining Xie, Dale Schuurmans, Quoc Viet Le, Sergey Levine, Yi Ma",
       "venue": "International Conference on Machine Learning",
       "date": "2025-10-06",
-      "url": "https://doi.org/10.48550/arxiv.2501.17161",
+      "url": "https://proceedings.mlr.press/v267/chu25c.html",
       "topics": [
         "post-training"
       ],
@@ -5244,10 +5290,11 @@
         "berkeley",
         "deepmind"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4406961529",
-      "citations": 966,
-      "survey": false
+      "citations": 968,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2501.17161"
     },
     {
       "id": "oa-W4303648904",
@@ -5255,17 +5302,18 @@
       "authors": "Freda Shi, Mirac Süzgün, Markus Freitag, Xuezhi Wang, Suraj Srivats, Soroush Vosoughi, Hyung Won Chung, Yi Tay, Sebastian Ruder, Denny Zhou, Dipanjan Das, Wei, Jason",
       "venue": "International Conference on Learning Representations",
       "date": "2023-05-01",
-      "url": "https://doi.org/10.48550/arxiv.2210.03057",
+      "url": "https://openreview.net/forum?id=fR3wGCk-IXp",
       "topics": [
         "reasoning"
       ],
       "sourceIds": [
         "stanford"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4303648904",
       "citations": 964,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2210.03057"
     },
     {
       "id": "oa-W3203321135",
@@ -5361,17 +5409,18 @@
       "authors": "Wenxuan Huang, Bohan Jia, Zijie Zhai, Shaosheng Cao, Zheyu Ye, Fei Zhao, Zhe Xu, Tang, Xu, Yao Hu, Shaohui Lin",
       "venue": "International Conference on Learning Representations",
       "date": "2026-04-20",
-      "url": "https://doi.org/10.48550/arxiv.2503.06749",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/680b2a8135b9c71278a09cafb605869e-Abstract-Conference.html",
       "topics": [
         "reasoning"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4414565054",
-      "citations": 923,
-      "survey": false
+      "citations": 928,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2503.06749"
     },
     {
       "id": "oa-W4402220065",
@@ -5524,7 +5573,7 @@
       "authors": "Seungone Kim, Jamin Shin, Yejin Cho, Joel Jang, Shayne Longpre, Hwaran Lee, Sangdoo Yun, Seongjin Shin, Sungdong Kim, James Thorne, Minjoon Seo",
       "venue": "International Conference on Learning Representations",
       "date": "2024-05-31",
-      "url": "https://doi.org/10.48550/arxiv.2310.08491",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/803485352e61e3ebf41221e4776c9fd4-Abstract-Conference.html",
       "topics": [
         "evaluation"
       ],
@@ -5532,10 +5581,11 @@
         "mit",
         "uw"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4387635896",
-      "citations": 898,
-      "survey": false
+      "citations": 903,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2310.08491"
     },
     {
       "id": "oa-W3108261849",
@@ -5649,7 +5699,7 @@
       "authors": "Andy Zhou, Yan, Kai, Michal Shlapentokh-Rothman, Haohan Wang, Yu-Xiong Wang",
       "venue": "International Conference on Machine Learning",
       "date": "2024-07-08",
-      "url": "https://doi.org/10.48550/arxiv.2310.04406",
+      "url": "https://proceedings.mlr.press/v235/zhou24r.html",
       "topics": [
         "reasoning",
         "agents"
@@ -5657,10 +5707,11 @@
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4389422760",
-      "citations": 879,
-      "survey": false
+      "citations": 883,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2310.04406"
     },
     {
       "id": "oa-W4415800738",
@@ -5736,17 +5787,18 @@
       "authors": "Haipeng Luo, Qingfeng Sun, Can Xu, Pu Zhao, Jian–Guang Lou, Chongyang Tao, Xiubo Geng, Qingwei Lin, Shifeng Chen, Tang, Yansong, Zhang, Dongmei",
       "venue": "International Conference on Learning Representations",
       "date": "2025-05-01",
-      "url": "https://doi.org/10.48550/arxiv.2308.09583",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/7c04aea54c2a60a632a47bd451cd2849-Abstract-Conference.html",
       "topics": [
         "reasoning"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4386044080",
       "citations": 872,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2308.09583"
     },
     {
       "id": "oa-W4312671791",
@@ -5999,17 +6051,18 @@
       "authors": "Wenqi Shao, Mengzhao Chen, Zhaoyang Zhang, Peng Xu, Lirui Zhao, Zhiqian Li, Kaipeng Zhang, Gao, Peng, Yu Qiao, Ping Luo",
       "venue": "International Conference on Learning Representations",
       "date": "2024-05-31",
-      "url": "https://doi.org/10.48550/arxiv.2308.13137",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/c6483c8a68083af3383f91ee0dc6db95-Abstract-Conference.html",
       "topics": [
         "efficiency"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4386231419",
-      "citations": 831,
-      "survey": false
+      "citations": 832,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2308.13137"
     },
     {
       "id": "oa-W7133195287",
@@ -6108,17 +6161,19 @@
       "authors": "Siyan Zhao, Zhihui Xie, Mengchen Liu, Jing Huang, Guan Pang, Feiyu Chen, Aditya Grover",
       "venue": "International Conference on Machine Learning",
       "date": "2026-09-29",
-      "url": "https://doi.org/10.48550/arxiv.2601.18734",
+      "url": "https://proceedings.mlr.press/v306/zhao26be.html",
       "topics": [
-        "distillation"
+        "distillation",
+        "reasoning"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W7125861034",
-      "citations": 816,
-      "survey": false
+      "citations": 820,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2601.18734"
     },
     {
       "id": "oa-W7125799258",
@@ -6287,7 +6342,7 @@
       "authors": "Mengzhou Xia, Sadhika Malladi, Suchin Gururangan, Sanjeev Arora, Danqi Chen",
       "venue": "International Conference on Machine Learning",
       "date": "2024-07-08",
-      "url": "https://doi.org/10.48550/arxiv.2402.04333",
+      "url": "https://proceedings.mlr.press/v235/xia24c.html",
       "topics": [
         "post-training"
       ],
@@ -6295,10 +6350,11 @@
         "princeton",
         "uw"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4391670794",
-      "citations": 798,
-      "survey": false
+      "citations": 799,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2402.04333"
     },
     {
       "id": "oa-W4390573302",
@@ -6306,17 +6362,18 @@
       "authors": "Zixiang Chen, Yihe Deng, Huizhuo Yuan, Kaixuan Ji, Quanquan Gu",
       "venue": "International Conference on Machine Learning",
       "date": "2024-07-08",
-      "url": "https://doi.org/10.48550/arxiv.2401.01335",
+      "url": "https://proceedings.mlr.press/v235/chen24j.html",
       "topics": [
         "post-training"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4390573302",
-      "citations": 798,
-      "survey": false
+      "citations": 799,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2401.01335"
     },
     {
       "id": "oa-W4386977707",
@@ -6606,17 +6663,18 @@
       "authors": "Qizheng Zhang, Changran Hu, Shubhangi Upasani, Boyuan Ma, Fenglu Hong, Vamsidhar Reddy Kamanuru, Jay Rainton, Wu Chen, Mengmeng Ji, Hanchen Li, Urmish Thakker, James Zou et al.",
       "venue": "International Conference on Learning Representations",
       "date": "2026-04-20",
-      "url": "https://doi.org/10.48550/arxiv.2510.04618",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/8a94ff6f922d995d7d3f4ebf4143e442-Abstract-Conference.html",
       "topics": [
         "agents"
       ],
       "sourceIds": [
         "berkeley"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4414971614",
-      "citations": 751,
-      "survey": false
+      "citations": 755,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2510.04618"
     },
     {
       "id": "oa-W4404783034",
@@ -6643,17 +6701,18 @@
       "authors": "Jiaming Tang, Yilong Zhao, Kan Zhu, Guangxuan Xiao, Baris Kasikci, Song Han",
       "venue": "International Conference on Machine Learning",
       "date": "2024-07-08",
-      "url": "https://doi.org/10.48550/arxiv.2406.10774",
+      "url": "https://proceedings.mlr.press/v235/tang24l.html",
       "topics": [
         "efficiency"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4399794499",
-      "citations": 750,
-      "survey": false
+      "citations": 752,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2406.10774"
     },
     {
       "id": "oa-W4386978016",
@@ -6661,7 +6720,7 @@
       "authors": "Yukang Chen, Shengju Qian, Haotian Tang, Xin Lai, Zhijian Liu, Song Han, Jiaya Jia",
       "venue": "International Conference on Learning Representations",
       "date": "2024-05-31",
-      "url": "https://doi.org/10.48550/arxiv.2309.12307",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/211ab571cc9f3802afa6ffff52ae3e5b-Abstract-Conference.html",
       "topics": [
         "post-training",
         "efficiency"
@@ -6669,10 +6728,11 @@
       "sourceIds": [
         "mit"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4386978016",
       "citations": 746,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2309.12307"
     },
     {
       "id": "oa-W4406650295",
@@ -6752,17 +6812,18 @@
       "authors": "Zechun Liu, Changsheng Zhao, Igor Fedorov, Bilge Soran, Dhruv Choudhary, Raghuraman Krishnamoorthi, Vikas Chandra, Yuandong Tian, Tijmen Blankevoort",
       "venue": "International Conference on Learning Representations",
       "date": "2025-05-01",
-      "url": "https://doi.org/10.48550/arxiv.2405.16406",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/e5b1c0d4866f72393c522c8a00eed4eb-Abstract-Conference.html",
       "topics": [
         "efficiency"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4399115604",
-      "citations": 730,
-      "survey": false
+      "citations": 733,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2405.16406"
     },
     {
       "id": "oa-W4390833061",
@@ -6788,17 +6849,18 @@
       "authors": "Yige Li, Xixiang Lyu, Nodens Koren, Lingjuan Lyu, Bo Li, Xingjun Ma",
       "venue": "International Conference on Learning Representations",
       "date": "2021-05-03",
-      "url": "https://doi.org/10.48550/arxiv.2101.05930",
+      "url": "https://openreview.net/forum?id=9l0K4OM-oXE",
       "topics": [
         "distillation"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W3121478722",
       "citations": 729,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2101.05930"
     },
     {
       "id": "oa-W4377121462",
@@ -6824,17 +6886,18 @@
       "authors": "Dujian Ding, Ankur Mallick, Chi Wang, Sim, Robert, Subhabrata Mukherjee, Victor Rühle, Laks V. S. Lakshmanan, Ahmed Hassan Awadallah",
       "venue": "International Conference on Learning Representations",
       "date": "2024-05-31",
-      "url": "https://doi.org/10.48550/arxiv.2404.14618",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/b47d93c99fa22ac0b377578af0a1f63a-Abstract-Conference.html",
       "topics": [
         "efficiency"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4395443209",
-      "citations": 724,
-      "survey": false
+      "citations": 729,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2404.14618"
     },
     {
       "id": "oa-W3188026614",
@@ -6860,17 +6923,18 @@
       "authors": "Jiawei Zhao, Zhenyu Zhang, Beidi Chen, Zhangyang Wang, Animashree Anandkumar, Yuandong Tian",
       "venue": "International Conference on Machine Learning",
       "date": "2024-07-08",
-      "url": "https://doi.org/10.48550/arxiv.2403.03507",
+      "url": "https://proceedings.mlr.press/v235/zhao24s.html",
       "topics": [
         "efficiency"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4392575839",
       "citations": 721,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2403.03507"
     },
     {
       "id": "oa-W4402670692",
@@ -6982,17 +7046,18 @@
       "authors": "Yuan Zhang, Chun-Kai Fan, Junpeng Ma, Wenzhao Zheng, Tao Huang, Kuan Cheng, Denis Gudovskiy, Tomoyuki Okuno, Yohei Nakata, Kurt Keutzer, Shanghang Zhang",
       "venue": "International Conference on Machine Learning",
       "date": "2025-10-06",
-      "url": "https://doi.org/10.48550/arxiv.2410.04417",
+      "url": "https://proceedings.mlr.press/v267/zhang25s.html",
       "topics": [
         "efficiency"
       ],
       "sourceIds": [
         "berkeley"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4403346092",
-      "citations": 707,
-      "survey": false
+      "citations": 713,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2410.04417"
     },
     {
       "id": "oa-W4394708837",
@@ -7052,17 +7117,18 @@
       "authors": "Hanrong Zhang, Huang, Jingyuan, Kai Mei, Yifei Yao, Zhenting Wang, Chenlu Zhan, Wang, Hongwei, Zhang, Yongfeng",
       "venue": "International Conference on Learning Representations",
       "date": "2025-05-01",
-      "url": "https://doi.org/10.48550/arxiv.2410.02644",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/5750f91d8fb9d5c02bd8ad2c3b44456b-Abstract-Conference.html",
       "topics": [
         "agents"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4403884175",
-      "citations": 701,
-      "survey": false
+      "citations": 706,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2410.02644"
     },
     {
       "id": "oa-W2967925425",
@@ -7070,17 +7136,18 @@
       "authors": "Rahaf Aljundi, Lucas Caccia, Eugene Belilovsky, Massimo Caccia, Min Lin, Laurent Charlin, Tinne Tuytelaars",
       "venue": "neural information processing systems",
       "date": "2019-12-08",
-      "url": "https://doi.org/10.48550/arxiv.1908.04742",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2019/hash/15825aee15eb335cc13f9b559f166ee8-Abstract.html",
       "topics": [
         "continual-learning"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W2967925425",
-      "citations": 698,
-      "survey": false
+      "citations": 699,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.1908.04742"
     },
     {
       "id": "oa-W4400118952",
@@ -7106,17 +7173,18 @@
       "authors": "Beliz Gunel, Jingfei Du, Alexis Conneau, Veselin Stoyanov",
       "venue": "International Conference on Learning Representations",
       "date": "2021-05-03",
-      "url": "https://doi.org/10.48550/arxiv.2011.01403",
+      "url": "https://openreview.net/forum?id=cu7IUiOhujH",
       "topics": [
         "post-training"
       ],
       "sourceIds": [
         "meta"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W3096565276",
-      "citations": 694,
-      "survey": false
+      "citations": 695,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2011.01403"
     },
     {
       "id": "oa-W4400606525",
@@ -7195,7 +7263,7 @@
       "authors": "Manuel Faysse, Sibille, Hugues, Wu, Tony, Bilel Omrani, G Viaud, Céline Hudelot, Pierre Colombo",
       "venue": "International Conference on Learning Representations",
       "date": "2025-05-01",
-      "url": "https://doi.org/10.48550/arxiv.2407.01449",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/99e9e141aafc314f76b0ca3dd66898b3-Abstract-Conference.html",
       "topics": [
         "retrieval",
         "efficiency"
@@ -7203,10 +7271,11 @@
       "sourceIds": [
         "eth"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4400373146",
-      "citations": 683,
-      "survey": false
+      "citations": 684,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2407.01449"
     },
     {
       "id": "oa-W4415130727",
@@ -7458,17 +7527,18 @@
       "authors": "Muru Zhang, Ofir Press, William Merrill, Alisa Liu, Noah A. Smith",
       "venue": "International Conference on Machine Learning",
       "date": "2024-07-08",
-      "url": "https://doi.org/10.48550/arxiv.2305.13534",
+      "url": "https://proceedings.mlr.press/v235/zhang24ay.html",
       "topics": [
         "evaluation"
       ],
       "sourceIds": [
         "ai2"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4378464611",
       "citations": 656,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2305.13534"
     },
     {
       "id": "oa-W3202712981",
@@ -7494,17 +7564,18 @@
       "authors": "Qian Huang, Jian Vora, Percy Liang, Jure Leskovec",
       "venue": "International Conference on Machine Learning",
       "date": "2024-07-08",
-      "url": "https://doi.org/10.48550/arxiv.2310.03302",
+      "url": "https://proceedings.mlr.press/v235/huang24y.html",
       "topics": [
         "agents"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4387432648",
-      "citations": 655,
-      "survey": false
+      "citations": 658,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2310.03302"
     },
     {
       "id": "oa-W4387725649",
@@ -7684,17 +7755,18 @@
       "authors": "Fei Liu, Xialiang Tong, Mingxuan Yuan, Lin, Xi, Fu Luo, Zhenkun Wang, Zhichao Lu, Qingfu Zhang",
       "venue": "International Conference on Machine Learning",
       "date": "2024-07-08",
-      "url": "https://doi.org/10.48550/arxiv.2401.02051",
+      "url": "https://proceedings.mlr.press/v235/liu24bs.html",
       "topics": [
         "efficiency"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4390647620",
       "citations": 639,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2401.02051"
     },
     {
       "id": "oa-W4297632148",
@@ -7754,7 +7826,7 @@
       "authors": "Allen Z. Ren, Anushri Dixit, A. A. Bodrova, Sumeet Singh, Stephen Tu, Noah Brown, Peng Xu, Leila A. Takayama, Fei Xia, Jake Varley, Zhenjia Xu, Dorsa Sadigh et al.",
       "venue": "Conference on Robot Learning",
       "date": "2023-12-02",
-      "url": "https://doi.org/10.48550/arxiv.2307.01928",
+      "url": "https://proceedings.mlr.press/v229/ren23a.html",
       "topics": [
         "post-training"
       ],
@@ -7762,10 +7834,11 @@
         "princeton",
         "deepmind"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4383472635",
-      "citations": 631,
-      "survey": false
+      "citations": 632,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2307.01928"
     },
     {
       "id": "oa-W4416649973",
@@ -7807,17 +7880,18 @@
       "authors": "Jian Xie, Kai Zhang, Jiangjie Chen, Tinghui Zhu, Renze Lou, Yuandong Tian, Yanghua Xiao, Yu Su",
       "venue": "International Conference on Machine Learning",
       "date": "2024-07-08",
-      "url": "https://doi.org/10.48550/arxiv.2402.01622",
+      "url": "https://proceedings.mlr.press/v235/xie24j.html",
       "topics": [
         "agents"
       ],
       "sourceIds": [
         "meta"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4391591592",
-      "citations": 629,
-      "survey": false
+      "citations": 632,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2402.01622"
     },
     {
       "id": "oa-W4417454579",
@@ -7844,17 +7918,18 @@
       "authors": "Mengzhou Xia, Tianyu Gao, Zhiyuan Zeng, Danqi Chen",
       "venue": "International Conference on Learning Representations",
       "date": "2024-05-31",
-      "url": "https://doi.org/10.48550/arxiv.2310.06694",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/160adf2dc118a920e7858484b92a37d8-Abstract-Conference.html",
       "topics": [
         "efficiency"
       ],
       "sourceIds": [
         "princeton"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4387561365",
-      "citations": 626,
-      "survey": false
+      "citations": 628,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2310.06694"
     },
     {
       "id": "oa-W4415797149",
@@ -7930,17 +8005,18 @@
       "authors": "Ori Yoran, Tomer Wolfson, Ori Ram, Jonathan Berant",
       "venue": "International Conference on Learning Representations",
       "date": "2024-05-31",
-      "url": "https://doi.org/10.48550/arxiv.2310.01558",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/8011b23e1dc3f57e1b6211ccad498919-Abstract-Conference.html",
       "topics": [
         "retrieval"
       ],
       "sourceIds": [
         "ai2"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4387355694",
       "citations": 614,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2310.01558"
     },
     {
       "id": "oa-W4407831980",
@@ -7948,17 +8024,19 @@
       "authors": "Bernal Jiménez Gutiérrez, Yiheng Shu, Weijian Qi, Sizhe Zhou, Yu Su",
       "venue": "International Conference on Machine Learning",
       "date": "2025-10-06",
-      "url": "https://doi.org/10.48550/arxiv.2502.14802",
+      "url": "https://proceedings.mlr.press/v267/gutierrez25a.html",
       "topics": [
-        "continual-learning"
+        "continual-learning",
+        "retrieval"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4407831980",
-      "citations": 612,
-      "survey": false
+      "citations": 616,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2502.14802"
     },
     {
       "id": "oa-W4387355950",
@@ -7966,17 +8044,18 @@
       "authors": "Suyu Ge, Yunan Zhang, Liyuan Liu, Minjia Zhang, Jiawei Han, Jianfeng Gao",
       "venue": "International Conference on Learning Representations",
       "date": "2024-05-31",
-      "url": "https://doi.org/10.48550/arxiv.2310.01801",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/639a9a172c044fbb64175b5fad42e9a5-Abstract-Conference.html",
       "topics": [
         "efficiency"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4387355950",
       "citations": 611,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2310.01801"
     },
     {
       "id": "oa-W4390963024",
@@ -7984,17 +8063,18 @@
       "authors": "Haoran Xu, Amr Sharaf, Yunmo Chen, Weiting Tan, Lingfeng Shen, Benjamin Van Durme, Kenton Murray, Young Jin Kim",
       "venue": "International Conference on Machine Learning",
       "date": "2024-07-08",
-      "url": "https://doi.org/10.48550/arxiv.2401.08417",
+      "url": "https://proceedings.mlr.press/v235/xu24t.html",
       "topics": [
         "post-training"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4390963024",
       "citations": 609,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2401.08417"
     },
     {
       "id": "oa-W2980753060",
@@ -8002,17 +8082,18 @@
       "authors": "Mehrdad Farajtabar, Navid Azizan, A. Mott, Ang Li",
       "venue": "International Conference on Artificial Intelligence and Statistics",
       "date": "2020-06-03",
-      "url": "https://doi.org/10.48550/arxiv.1910.07104",
+      "url": "https://proceedings.mlr.press/v108/farajtabar20a.html",
       "topics": [
         "continual-learning"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W2980753060",
-      "citations": 608,
-      "survey": false
+      "citations": 609,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.1910.07104"
     },
     {
       "id": "oa-W3083835029",
@@ -8124,7 +8205,7 @@
       "authors": "Tim Dettmers, Ruslan Svirschevski, Vage Egiazarian, Denis Kuznedelev, Elias Frantar, Saleh Ashkboos, Alexander Borzunov, Torsten Hoefler, Dan Alistarh",
       "venue": "International Conference on Learning Representations",
       "date": "2024-05-31",
-      "url": "https://doi.org/10.48550/arxiv.2306.03078",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/1787533e171dcc8549cc2eb5a4840eec-Abstract-Conference.html",
       "topics": [
         "efficiency"
       ],
@@ -8132,10 +8213,11 @@
         "uw",
         "eth"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4379548477",
-      "citations": 590,
-      "survey": false
+      "citations": 591,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2306.03078"
     },
     {
       "id": "oa-W4405627213",
@@ -8252,17 +8334,18 @@
       "authors": "Xuhui Zhou, Hao Zhu, Leena Mathur, Ruohong Zhang, Haofei Yu, Zhengyang Qi, Louis‐Philippe Morency, Yonatan Bisk, Daniel Fried, Graham Neubig, Maarten Sap",
       "venue": "International Conference on Learning Representations",
       "date": "2024-05-31",
-      "url": "https://doi.org/10.48550/arxiv.2310.11667",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/b3075b88e583a0e98d8b24338a613060-Abstract-Conference.html",
       "topics": [
         "agents"
       ],
       "sourceIds": [
         "cmu"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4387800437",
-      "citations": 578,
-      "survey": false
+      "citations": 579,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2310.11667"
     },
     {
       "id": "oa-W4385570984",
@@ -8395,17 +8478,18 @@
       "authors": "Michał Zawalski, Chen William, Karl Pertsch, Oier Mees, Chelsea Finn, Sergey Levine",
       "venue": "Conference on Robot Learning",
       "date": "2025-01-12",
-      "url": "https://doi.org/10.48550/arxiv.2407.08693",
+      "url": "https://proceedings.mlr.press/v270/zawalski25a.html",
       "topics": [
         "reasoning"
       ],
       "sourceIds": [
         "berkeley"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4400612090",
-      "citations": 570,
-      "survey": false
+      "citations": 572,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2407.08693"
     },
     {
       "id": "oa-W4411552541",
@@ -8448,17 +8532,18 @@
       "authors": "Yuxian Gu, Li Dong, Furu Wei, Minlie Huang",
       "venue": "International Conference on Learning Representations",
       "date": "2024-05-31",
-      "url": "https://doi.org/10.48550/arxiv.2306.08543",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/8ac015d409635f196f9e3e9dcfb9a94e-Abstract-Conference.html",
       "topics": [
         "distillation"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4380993498",
-      "citations": 564,
-      "survey": false
+      "citations": 565,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2306.08543"
     },
     {
       "id": "oa-W4387561082",
@@ -8466,17 +8551,18 @@
       "authors": "Robert Kirk, Ishita Mediratta, Christoforos Nalmpantis, Jelena Luketina, Eric Hambro, Edward Grefenstette, Roberta Răileanu",
       "venue": "International Conference on Learning Representations",
       "date": "2024-05-31",
-      "url": "https://doi.org/10.48550/arxiv.2310.06452",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/5a68d05006d5b05dd9463dd9c0219db0-Abstract-Conference.html",
       "topics": [
         "post-training"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4387561082",
-      "citations": 563,
-      "survey": false
+      "citations": 565,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2310.06452"
     },
     {
       "id": "oa-W4402684073",
@@ -8625,7 +8711,7 @@
       "authors": "Niklas Muennighoff, Luca Soldaini, Dirk Groeneveld, Kyle Lo, Jacob Morrison, Sewon Min, Weijia Shi, Walsh, Pete, Oyvind Tafjord, Nathan Lambert, Yuling Gu, Shane Arora et al.",
       "venue": "International Conference on Learning Representations",
       "date": "2025-05-01",
-      "url": "https://doi.org/10.48550/arxiv.2409.02060",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/9b224ace8963c9385ad5e2b5c9039b97-Abstract-Conference.html",
       "topics": [
         "architecture"
       ],
@@ -8634,10 +8720,11 @@
         "uw",
         "princeton"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4402955413",
       "citations": 552,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2409.02060"
     },
     {
       "id": "oa-W4389520299",
@@ -8679,17 +8766,18 @@
       "authors": "Gobinda Saha, Isha Garg, Roy, Kaushik",
       "venue": "International Conference on Learning Representations",
       "date": "2021-05-03",
-      "url": "https://doi.org/10.48550/arxiv.2103.09762",
+      "url": "https://openreview.net/forum?id=3AOj0RCNC2",
       "topics": [
         "continual-learning"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W3123155632",
-      "citations": 549,
-      "survey": false
+      "citations": 550,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2103.09762"
     },
     {
       "id": "oa-W4312458986",
@@ -8799,17 +8887,18 @@
       "authors": "Lianghui Zhu, Xinggang Wang, Xinlong Wang",
       "venue": "International Conference on Learning Representations",
       "date": "2025-05-01",
-      "url": "https://doi.org/10.48550/arxiv.2310.17631",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/7f8f73134e253845a8f82983219a8452-Abstract-Conference.html",
       "topics": [
         "post-training"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4387994739",
-      "citations": 540,
-      "survey": false
+      "citations": 542,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2310.17631"
     },
     {
       "id": "oa-W4390832893",
@@ -8872,17 +8961,18 @@
       "authors": "Ziru Chen, Shijie Chen, Yuting Ning, Qianheng Zhang, Boshi Wang, Botao Yu, Yifei Li, Zeyi Liao, Wei, Chen, Zitong Lu, Vishal Dey, Mingyi Xue et al.",
       "venue": "International Conference on Learning Representations",
       "date": "2025-05-01",
-      "url": "https://doi.org/10.48550/arxiv.2410.05080",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/f12b4df26344f3be803c06b555252efe-Abstract-Conference.html",
       "topics": [
         "agents"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4403324055",
-      "citations": 536,
-      "survey": false
+      "citations": 540,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2410.05080"
     },
     {
       "id": "oa-W4366547384",
@@ -9099,17 +9189,18 @@
       "authors": "Fangyu Lei, Jixuan Chen, Yuxiao Ye, Ruisheng Cao, Dongchan Shin, Hongjin Su, Zhaoqing Suo, Hongcheng Gao, Hu, Wenjing, Pengcheng Yin, Victor Zhong, Caiming Xiong et al.",
       "venue": "International Conference on Learning Representations",
       "date": "2025-05-01",
-      "url": "https://doi.org/10.48550/arxiv.2411.07763",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/46c10f6c8ea5aa6f267bcdabcb123f97-Abstract-Conference.html",
       "topics": [
         "evaluation"
       ],
       "sourceIds": [
         "deepmind"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4404406411",
-      "citations": 513,
-      "survey": false
+      "citations": 515,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2411.07763"
     },
     {
       "id": "oa-W4402667890",
@@ -9153,17 +9244,18 @@
       "authors": "Zichang Liu, Jue Wang, Tri Dao, Zhou, Tianyi, Binhang Yuan, Zhao Song, Anshumali Shrivastava, Ce Zhang, Yuandong Tian, Christopher Ré, Beidi Chen",
       "venue": "International Conference on Machine Learning",
       "date": "2023-07-03",
-      "url": "https://doi.org/10.48550/arxiv.2310.17157",
+      "url": "https://proceedings.mlr.press/v202/liu23am.html",
       "topics": [
         "efficiency"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4387995158",
-      "citations": 510,
-      "survey": false
+      "citations": 511,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2310.17157"
     },
     {
       "id": "oa-W4214662032",
@@ -9310,17 +9402,18 @@
       "authors": "Niklas Muennighoff, Qian Liu, Armel Randy Zebaze, Qinkai Zheng, Binyuan Hui, Terry Yue Zhuo, Swayam Singh, Xiangru Tang, Leandro von Werra, Shayne Longpre",
       "venue": "International Conference on Learning Representations",
       "date": "2024-05-31",
-      "url": "https://doi.org/10.48550/arxiv.2308.07124",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/1ec299a5229034141e58aeded0d0b9de-Abstract-Conference.html",
       "topics": [
         "post-training"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4385849242",
       "citations": 497,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2308.07124"
     },
     {
       "id": "oa-W4389519586",
@@ -9539,17 +9632,18 @@
       "authors": "Yidong Wang, Zhuohao Yu, Zhengran Zeng, Linyi Yang, Cunxiang Wang, Hao Chen, Chaoya Jiang, Rui Xie, Jindong Wang, Xie, Xing, Wei Ye, Shikun Zhang et al.",
       "venue": "International Conference on Learning Representations",
       "date": "2024-05-31",
-      "url": "https://doi.org/10.48550/arxiv.2306.05087",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/be3b0d51a2b86cb4ffe50f13480217e0-Abstract-Conference.html",
       "topics": [
         "post-training"
       ],
       "sourceIds": [
         "microsoft"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4380136478",
       "citations": 482,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2306.05087"
     },
     {
       "id": "oa-W4407838869",
@@ -9732,17 +9826,18 @@
       "authors": "Anne Ouyang, Simon Guo, Arora, Simran, Alex Zhang, Hu, William, Christopher Ré, Azalia Mirhoseini",
       "venue": "International Conference on Machine Learning",
       "date": "2025-10-06",
-      "url": "https://doi.org/10.48550/arxiv.2502.10517",
+      "url": "https://proceedings.mlr.press/v267/ouyang25a.html",
       "topics": [
         "efficiency"
       ],
       "sourceIds": [
         "princeton"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4407683692",
-      "citations": 472,
-      "survey": false
+      "citations": 476,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2502.10517"
     },
     {
       "id": "oa-W3209540659",
@@ -9750,17 +9845,18 @@
       "authors": "Angeliki Lazaridou, Adhiguna Kuncoro, Elena Gribovskaya, Agrawal, Devang, Liska, Adam, Tayfun Terzi, Mai Giménez, Cyprien de Masson d’Autume, Tomáš Kočiský, Sebastian Ruder, Dani Yogatama, Kris Cao et al.",
       "venue": "neural information processing systems",
       "date": "2021-12-06",
-      "url": "https://doi.org/10.48550/arxiv.2102.01951",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2021/hash/f5bf0ba0a17ef18f9607774722f5698c-Abstract.html",
       "topics": [
         "evaluation"
       ],
       "sourceIds": [
         "deepmind"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W3209540659",
       "citations": 471,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2102.01951"
     },
     {
       "id": "oa-W4404781205",
@@ -9909,17 +10005,18 @@
       "authors": "Lan Xu, Xiatian Zhu, Shaogang Gong",
       "venue": "neural information processing systems",
       "date": "2018-12-02",
-      "url": "https://doi.org/10.48550/arxiv.1806.04606",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2018/hash/94ef7214c4a90790186e255304f8fd1f-Abstract.html",
       "topics": [
         "distillation"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W2807912816",
       "citations": 455,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.1806.04606"
     },
     {
       "id": "oa-W4416209823",
@@ -9984,17 +10081,18 @@
       "authors": "Xinyu Guan, Li Lyna Zhang, Yifei Liu, Ning Shang, Sun, Youran, Zhu, Yi, Yang Fan, Yang Hong Mao",
       "venue": "International Conference on Machine Learning",
       "date": "2025-10-06",
-      "url": "https://doi.org/10.48550/arxiv.2501.04519",
+      "url": "https://proceedings.mlr.press/v267/guan25f.html",
       "topics": [
         "reasoning"
       ],
       "sourceIds": [
         "microsoft"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4406231568",
-      "citations": 454,
-      "survey": false
+      "citations": 455,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2501.04519"
     },
     {
       "id": "oa-W7237383029",
@@ -10038,17 +10136,18 @@
       "authors": "Zayne Sprague, Fangcong Yin, Juan Diego Rodríguez, Dongwei Jiang, Manya Wadhwa, Prasann Singhal, Zhao, Xinyu, Ye, Xi, Kyle Mahowald, Greg Durrett",
       "venue": "International Conference on Learning Representations",
       "date": "2025-05-01",
-      "url": "https://doi.org/10.48550/arxiv.2409.12183",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/ead542f13a38179d1b55b88610f959a1-Abstract-Conference.html",
       "topics": [
         "reasoning"
       ],
       "sourceIds": [
         "princeton"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4404394948",
-      "citations": 450,
-      "survey": false
+      "citations": 453,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2409.12183"
     },
     {
       "id": "oa-W4399991953",
@@ -10056,17 +10155,18 @@
       "authors": "Tinghao Xie, Xiangyu Qi, Zeng, Yi, Yangsibo Huang, Udari Madhushani, Kaixuan Huang, Luxi He, Boyi Wei, Dacheng Li, Ying Sheng, Ruoxi Jia, Li, Bo et al.",
       "venue": "International Conference on Learning Representations",
       "date": "2025-05-01",
-      "url": "https://doi.org/10.48550/arxiv.2406.14598",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/9622163c87b67fd5a4a0ec3247cf356e-Abstract-Conference.html",
       "topics": [
         "evaluation"
       ],
       "sourceIds": [
         "princeton"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4399991953",
-      "citations": 449,
-      "survey": false
+      "citations": 454,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2406.14598"
     },
     {
       "id": "oa-W4402683901",
@@ -10183,17 +10283,18 @@
       "authors": "Amrith Setlur, Chirag Nagpal, Adam Fisch, Xinyang Geng, Jacob Eisenstein, Rishabh Agarwal, Alekh Agarwal, Jonathan Berant, Aviral Kumar",
       "venue": "International Conference on Learning Representations",
       "date": "2025-05-01",
-      "url": "https://doi.org/10.48550/arxiv.2410.08146",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/98711dea460bdefe0e651ca23ec98ba2-Abstract-Conference.html",
       "topics": [
         "reasoning"
       ],
       "sourceIds": [
         "deepmind"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4403365357",
-      "citations": 440,
-      "survey": false
+      "citations": 441,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2410.08146"
     },
     {
       "id": "oa-W4407821561",
@@ -10256,17 +10357,18 @@
       "authors": "Hadas Orgad, Michael Toker, Zorik Gekhman, Roi Reichart, Idan Szpektor, Hadas Kotek, Yonatan Belinkov",
       "venue": "International Conference on Learning Representations",
       "date": "2025-05-01",
-      "url": "https://doi.org/10.48550/arxiv.2410.02707",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/a712d461e57201efe35d429a6f1731c1-Abstract-Conference.html",
       "topics": [
         "evaluation"
       ],
       "sourceIds": [
         "apple"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4403928636",
-      "citations": 438,
-      "survey": false
+      "citations": 439,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2410.02707"
     },
     {
       "id": "oa-W4385565597",
@@ -10344,17 +10446,18 @@
       "authors": "Zhiyuan Zeng, Jiatong Yu, Tianyu Gao, Yu Song Meng, Tanya Goyal, Danqi Chen",
       "venue": "International Conference on Learning Representations",
       "date": "2024-05-31",
-      "url": "https://doi.org/10.48550/arxiv.2310.07641",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/afc8b034823271816d14f7c1aefe1dff-Abstract-Conference.html",
       "topics": [
         "evaluation"
       ],
       "sourceIds": [
         "princeton"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4387596586",
-      "citations": 430,
-      "survey": false
+      "citations": 432,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2310.07641"
     },
     {
       "id": "oa-W4414198362",
@@ -10521,17 +10624,18 @@
       "authors": "Yu Shi, Chaoyue Tang, Bokai Xu, Junbo Cui, Junhao Ran, Yukun Yan, Zhenghao Liu, Shuo Wang, Xu Han, Zhiyuan Liu, Maosong Sun",
       "venue": "International Conference on Learning Representations",
       "date": "2025-05-01",
-      "url": "https://doi.org/10.48550/arxiv.2410.10594",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/3640a1997a4c9571cea9db2c82e1fc35-Abstract-Conference.html",
       "topics": [
         "retrieval"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4403571069",
-      "citations": 421,
-      "survey": false
+      "citations": 423,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2410.10594"
     },
     {
       "id": "oa-W4401042461",
@@ -10607,7 +10711,7 @@
       "authors": "Xumeng Wen, Zihan Liu, Shun Zheng, Shengyu Ye, Zhirong Wu, Yang Wang, Zhijian Xu, Liang, Xiao, Junjie Li, Ziming Miao, Jiang Bian, Mao Yang",
       "venue": "International Conference on Learning Representations",
       "date": "2026-04-20",
-      "url": "https://doi.org/10.48550/arxiv.2506.14245",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/517f9b9c227b9dd51dba4560f37165ed-Abstract-Conference.html",
       "topics": [
         "reasoning",
         "post-training"
@@ -10615,10 +10719,11 @@
       "sourceIds": [
         "microsoft"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4415311663",
       "citations": 412,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2506.14245"
     },
     {
       "id": "oa-W3137609883",
@@ -10644,17 +10749,18 @@
       "authors": "Yaxuan Li, Yuxin Zuo, Bingxiang He, Jinqian Zhang, Chaojun Xiao, Cheng Qian, Tianyu Yu, Huan-ang Gao, Wenkai Yang, Zhiyuan Liu, Ning Ding",
       "venue": "Transactions on machine learning research",
       "date": "2026-11-01",
-      "url": "https://doi.org/10.48550/arxiv.2604.13016",
+      "url": "https://openreview.net/forum?id=IiwJEHxlA1",
       "topics": [
         "distillation"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W7154505894",
       "citations": 409,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2604.13016"
     },
     {
       "id": "oa-W4396820243",
@@ -10962,17 +11068,18 @@
       "authors": "Tomasz Korbak, Kejian Shi, Angelica Chen, Rasika Bhalerao, Christopher L. Buckley, Jason Phang, Samuel R. Bowman, Ethan Perez",
       "venue": "International Conference on Machine Learning",
       "date": "2023-07-03",
-      "url": "https://doi.org/10.48550/arxiv.2302.08582",
+      "url": "https://proceedings.mlr.press/v202/korbak23a.html",
       "topics": [
         "post-training"
       ],
       "sourceIds": [
         "anthropic"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4321392329",
       "citations": 380,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2302.08582"
     },
     {
       "id": "oa-W4393763811",
@@ -11143,17 +11250,18 @@
       "authors": "Jongwoo Ko, Sungnyun Kim, Tianyi Chen, Se-Young Yun",
       "venue": "International Conference on Machine Learning",
       "date": "2024-07-08",
-      "url": "https://doi.org/10.48550/arxiv.2402.03898",
+      "url": "https://proceedings.mlr.press/v235/ko24c.html",
       "topics": [
         "distillation"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4391631876",
-      "citations": 374,
-      "survey": false
+      "citations": 376,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2402.03898"
     },
     {
       "id": "oa-W4415915064",
@@ -11232,17 +11340,18 @@
       "authors": "Wenxuan Zhou, Sheng Zhang, Yu Gu, Muhao Chen, Hoifung Poon",
       "venue": "International Conference on Learning Representations",
       "date": "2024-05-31",
-      "url": "https://doi.org/10.48550/arxiv.2308.03279",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/34678d08b36076de986df95c5bbba92f-Abstract-Conference.html",
       "topics": [
         "distillation"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4385681676",
-      "citations": 365,
-      "survey": false
+      "citations": 366,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2308.03279"
     },
     {
       "id": "oa-W4404344563",
@@ -11321,7 +11430,7 @@
       "authors": "Hjalmar Wijk, Tao Lin, Becker, Joel, Sami Jawhar, Neev Parikh, Thomas Broadley, Chan, Lawrence, Chen, Michael, Josh Clymer, Jai Dhyani, Elena Ericheva, Katharyn Garcia et al.",
       "venue": "International Conference on Machine Learning",
       "date": "2025-10-06",
-      "url": "https://doi.org/10.48550/arxiv.2411.15114",
+      "url": "https://proceedings.mlr.press/v267/wijk25a.html",
       "topics": [
         "agents",
         "evaluation"
@@ -11329,10 +11438,11 @@
       "sourceIds": [
         "anthropic"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4404987753",
-      "citations": 361,
-      "survey": false
+      "citations": 363,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2411.15114"
     },
     {
       "id": "oa-W2766966408",
@@ -11706,17 +11816,18 @@
       "authors": "Guibin Zhang, Hejia Geng, Xiaohang Yu, Zhenfei Yin, Zhang, Zaibin, Tan, Zelin, Heng Zhou, Zhongzhi Li, Xiangyuan Xue, Yijiang Li, Zhou, Yifan, Yang Chen et al.",
       "venue": "Transactions on machine learning research",
       "date": "2026-01-01",
-      "url": "https://doi.org/10.48550/arxiv.2509.02547",
+      "url": "https://openreview.net/forum?id=RY19y2RI1O",
       "topics": [
         "post-training"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4416711932",
-      "citations": 323,
-      "survey": true
+      "citations": 324,
+      "survey": true,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2509.02547"
     },
     {
       "id": "oa-W4401201613",
@@ -11933,17 +12044,18 @@
       "authors": "Shichang Zhang, Yozen Liu, Yizhou Sun, Neil Shah",
       "venue": "International Conference on Learning Representations",
       "date": "2022-04-25",
-      "url": "https://doi.org/10.48550/arxiv.2110.08727",
+      "url": "https://openreview.net/forum?id=4p6_5HBWPCw",
       "topics": [
         "distillation"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W3207031492",
       "citations": 290,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2110.08727"
     },
     {
       "id": "oa-W4403888362",
@@ -12040,17 +12152,18 @@
       "authors": "Fuzhao Xue, Zian Zheng, Yao Fu, Jinjie Ni, Zangwei Zheng, Wangchunshu Zhou, Yang You",
       "venue": "International Conference on Machine Learning",
       "date": "2024-07-08",
-      "url": "https://doi.org/10.48550/arxiv.2402.01739",
+      "url": "https://proceedings.mlr.press/v235/xue24c.html",
       "topics": [
         "architecture"
       ],
       "sourceIds": [
         "eth"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4391622923",
       "citations": 283,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2402.01739"
     },
     {
       "id": "oa-W4389519056",
@@ -12130,7 +12243,7 @@
       "authors": "Juan Rocamonde, Victoriano Montesinos, Elvis Nava, Ethan Perez, David Lindner",
       "venue": "International Conference on Learning Representations",
       "date": "2024-05-31",
-      "url": "https://doi.org/10.48550/arxiv.2310.12921",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/7a7f6cc5dc2a84fb4edf0feb8e5cfd50-Abstract-Conference.html",
       "topics": [
         "post-training"
       ],
@@ -12138,10 +12251,11 @@
         "eth",
         "anthropic"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4387839182",
-      "citations": 275,
-      "survey": false
+      "citations": 276,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2310.12921"
     },
     {
       "id": "oa-W4415101359",
@@ -12309,7 +12423,7 @@
       "authors": "Davide Paglieri, Bartłomiej Cupiał, Samuel Coward, Ulyana Piterbarg, Maciej Wołczyk, Akbir Khan, Eduardo Pignatelli, Łukasz Kuciński, Lerrel Pinto, Rob Fergus, Jakob Foerster, Jack Parker-Holder et al.",
       "venue": "International Conference on Learning Representations",
       "date": "2025-05-01",
-      "url": "https://doi.org/10.48550/arxiv.2411.13543",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/f0b1515be276f6ba82b4f2b25e50bef0-Abstract-Conference.html",
       "topics": [
         "reasoning",
         "agents",
@@ -12318,10 +12432,11 @@
       "sourceIds": [
         "anthropic"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4404649840",
-      "citations": 264,
-      "survey": false
+      "citations": 265,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2411.13543"
     },
     {
       "id": "oa-W4403345854",
@@ -12491,17 +12606,18 @@
       "authors": "Abhay Sheshadri, Aidan Ewart, Phillip Guo, Aengus Lynch, Wu, Cindy, Vivek Hebbar, Henry Sleight, Asa Cooper Stickland, Ethan Perez, Dylan Hadfield-Menell, Stephen Casper",
       "venue": "Transactions on machine learning research",
       "date": "2025-08-01",
-      "url": "https://doi.org/10.48550/arxiv.2407.15549",
+      "url": "https://openreview.net/forum?id=6LxMeRlkWl",
       "topics": [
         "evaluation"
       ],
       "sourceIds": [
         "anthropic"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4405621156",
       "citations": 253,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2407.15549"
     },
     {
       "id": "oa-W2937297214",
@@ -12957,17 +13073,18 @@
       "authors": "Adam Karvonen, Can Rager, Johnny Lin, Curt Tigges, Joseph Bloom, David Chanin, Lau, Yeu-Tong, Farrell, Eoin, Callum Stuart McDougall, Kola Ayonrinde, Demian Till, Matthew Wearden et al.",
       "venue": "International Conference on Machine Learning",
       "date": "2025-10-06",
-      "url": "https://doi.org/10.48550/arxiv.2503.09532",
+      "url": "https://proceedings.mlr.press/v267/karvonen25a.html",
       "topics": [
         "evaluation"
       ],
       "sourceIds": [
         "anthropic"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4416070475",
-      "citations": 217,
-      "survey": false
+      "citations": 218,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2503.09532"
     },
     {
       "id": "oa-W4407590599",
@@ -12975,17 +13092,18 @@
       "authors": "Siyan Zhao, Mingyi Hong, Yang Liu, Devamanyu Hazarika, Kuan-wu Lin",
       "venue": "International Conference on Learning Representations",
       "date": "2025-05-01",
-      "url": "https://doi.org/10.48550/arxiv.2502.09597",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/28a46044775d97a4efcbcf14e7f13209-Abstract-Conference.html",
       "topics": [
         "personalization"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4407590599",
       "citations": 213,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2502.09597"
     },
     {
       "id": "oa-W4404954244",
@@ -13972,17 +14090,18 @@
       "authors": "Belinda Z. Li, Alex Tamkin, Noah D. Goodman, Jacob Andreas",
       "venue": "International Conference on Learning Representations",
       "date": "2025-05-01",
-      "url": "https://doi.org/10.48550/arxiv.2310.11589",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/c9867d5a22653ce98b02595061e40f12-Abstract-Conference.html",
       "topics": [
         "post-training"
       ],
       "sourceIds": [
         "anthropic"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4387800384",
-      "citations": 167,
-      "survey": false
+      "citations": 168,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2310.11589"
     },
     {
       "id": "oa-W4411119696",
@@ -14152,17 +14271,18 @@
       "authors": "Zhong, Ziqian, Aditi Raghunathan, Nicholas Carlini",
       "venue": "International Conference on Learning Representations",
       "date": "2026-04-20",
-      "url": "https://doi.org/10.48550/arxiv.2510.20270",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/ca688eb14e29701a11bdba6633186328-Abstract-Conference.html",
       "topics": [
         "evaluation"
       ],
       "sourceIds": [
         "anthropic"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4416245187",
-      "citations": 155,
-      "survey": false
+      "citations": 157,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2510.20270"
     },
     {
       "id": "oa-W4407423003",
@@ -15216,17 +15336,18 @@
       "authors": "Haotian Zhang, Mingfei Gao, Zhe Gan, Philipp Dufter, Nina Wenzel, Huang, Forrest, Shah, Dhruti, Xianzhi Du, Zhang, Bowen, Yanghao Li, Sam Dodge, Keen You et al.",
       "venue": "International Conference on Learning Representations",
       "date": "2025-05-01",
-      "url": "https://doi.org/10.48550/arxiv.2409.20566",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/a2c3c86679300047c740c9900f19ddac-Abstract-Conference.html",
       "topics": [
         "post-training"
       ],
       "sourceIds": [
         "apple"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4403816321",
       "citations": 111,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2409.20566"
     },
     {
       "id": "oa-W4402426816",
@@ -15270,17 +15391,18 @@
       "authors": "Tianxin Wei, Ting-Wei Li, Zhining Liu, Xuying Ning, Ze Yang, Jiaru Zou, Zhichen Zeng, Ruizhong Qiu, Xiao Lin, Dongqi Fu, Zihao Li, Mengting Ai et al.",
       "venue": "Transactions on machine learning research",
       "date": "2026-11-01",
-      "url": "https://doi.org/10.48550/arxiv.2601.12538",
+      "url": "https://openreview.net/forum?id=2HIxxXIq2u",
       "topics": [
         "reasoning"
       ],
       "sourceIds": [
         "deepmind"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W7125263063",
-      "citations": 109,
-      "survey": true
+      "citations": 110,
+      "survey": true,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2601.12538"
     },
     {
       "id": "oa-W7118132038",
@@ -15377,17 +15499,18 @@
       "authors": "Karvonen, Adam, Chua, James, Clément Dumas, Fraser-Taliente, Kit, Subhash Kantamneni, Julian Minder, Ong, Euan, Sharma, Arnab Sen, Wen, Daniel, Evans, Owain, Samuel Marks",
       "venue": "International Conference on Machine Learning",
       "date": "2026-09-29",
-      "url": "https://doi.org/10.48550/arxiv.2512.15674",
+      "url": "https://proceedings.mlr.press/v306/karvonen26a.html",
       "topics": [
         "evaluation"
       ],
       "sourceIds": [
         "anthropic"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W7116043699",
-      "citations": 102,
-      "survey": false
+      "citations": 103,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2512.15674"
     },
     {
       "id": "oa-W3165830952",
@@ -15674,17 +15797,18 @@
       "authors": "Kele Shao, Keda Tao, Kejia Zhang, Sicheng Feng, Mu Cai, Yuzhang Shang, Haoxuan You, Can Qin, Yang Sui, Huan Wang",
       "venue": "Transactions on machine learning research",
       "date": "2026-02-01",
-      "url": "https://doi.org/10.48550/arxiv.2507.20198",
+      "url": "https://openreview.net/forum?id=G2od9JVHkE",
       "topics": [
         "efficiency"
       ],
       "sourceIds": [
         "openalex"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4417268856",
       "citations": 91,
-      "survey": true
+      "survey": true,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2507.20198"
     },
     {
       "id": "oa-W7166856801",
@@ -15708,17 +15832,18 @@
       "authors": "Samira Abnar, Harshay Shah, Dan Busbridge, Ali, Alaaeldin Mohamed Elnouby, Josh Susskind, Vimal Thilak",
       "venue": "International Conference on Machine Learning",
       "date": "2025-10-06",
-      "url": "https://doi.org/10.48550/arxiv.2501.12370",
+      "url": "https://proceedings.mlr.press/v267/abnar25a.html",
       "topics": [
         "architecture"
       ],
       "sourceIds": [
         "apple"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4406755530",
       "citations": 91,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2501.12370"
     },
     {
       "id": "oa-W4390098547",
@@ -15798,17 +15923,18 @@
       "authors": "Siddhant Arora, Zhiyun Lu, Chung‐Cheng Chiu, Ruoming Pang, Shinji Watanabe",
       "venue": "International Conference on Learning Representations",
       "date": "2025-05-01",
-      "url": "https://doi.org/10.48550/arxiv.2503.01174",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/82f68b38747c406672f7f9f6bab86775-Abstract-Conference.html",
       "topics": [
         "evaluation"
       ],
       "sourceIds": [
         "apple"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4415084350",
       "citations": 89,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2503.01174"
     },
     {
       "id": "oa-W4400644218",
@@ -15870,17 +15996,18 @@
       "authors": "Yusu Qian, Hanrong Ye, Jean-Philippe Fauconnier, Peter Grasch, Yinfei Yang, Zhe Gan",
       "venue": "International Conference on Learning Representations",
       "date": "2025-05-01",
-      "url": "https://doi.org/10.48550/arxiv.2407.01509",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/571082ea18d30060177dfcaf662ff0e5-Abstract-Conference.html",
       "topics": [
         "evaluation"
       ],
       "sourceIds": [
         "apple"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4400340507",
       "citations": 84,
-      "survey": false
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2407.01509"
     },
     {
       "id": "oa-W4414295927",
@@ -17834,17 +17961,18 @@
       "authors": "Jorge A. Mendez, Eric Eaton",
       "venue": "Transactions on machine learning research",
       "date": "2023-06-01",
-      "url": "https://doi.org/10.48550/arxiv.2207.07730",
+      "url": "https://openreview.net/forum?id=VynY6Bk03b",
       "topics": [
         "continual-learning"
       ],
       "sourceIds": [
         "mit"
       ],
-      "kind": "Preprint",
+      "kind": "Indexed work",
       "evidenceUrl": "https://openalex.org/W4286235998",
       "citations": 36,
-      "survey": true
+      "survey": true,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2207.07730"
     },
     {
       "id": "oa-W7150881103",
@@ -20440,6 +20568,1062 @@
       "evidenceUrl": "https://openalex.org/W7168025898",
       "citations": 0,
       "survey": true
+    },
+    {
+      "id": "oa-W7125915072",
+      "title": "Self-Distillation Enables Continual Learning",
+      "authors": "Idan Shenfeld, Mehul Damani, Jonas Hübotter, Pulkit Agrawal",
+      "venue": "International Conference on Machine Learning",
+      "date": "2026-09-29",
+      "url": "https://proceedings.mlr.press/v306/shenfeld26a.html",
+      "topics": [
+        "continual-learning",
+        "distillation",
+        "post-training"
+      ],
+      "sourceIds": [
+        "mit",
+        "eth"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W7125915072",
+      "citations": 394,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2601.19897",
+      "methods": [
+        "Self-distillation"
+      ],
+      "aliases": [
+        "SDFT",
+        "self distillation fine tuning",
+        "on policy",
+        "LLM"
+      ]
+    },
+    {
+      "id": "oa-W4402754092",
+      "title": "Orchestrate Latent Expertise: Advancing Online Continual Learning with Multi-Level Supervision and Reverse Self-Distillation",
+      "authors": "HongWei Yan, Liyuan Wang, Kaisheng Ma, Yi Zhong",
+      "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+      "date": "2024-06-16",
+      "url": "https://doi.org/10.1109/cvpr52733.2024.02234",
+      "topics": [
+        "continual-learning",
+        "distillation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4402754092",
+      "citations": 50,
+      "survey": false,
+      "methods": [
+        "Self-distillation"
+      ]
+    },
+    {
+      "id": "oa-W4416114381",
+      "title": "Teach YOLO to Remember: A Self-Distillation Approach for Continual Object Detection",
+      "authors": "Riccardo De Monte, Davide Dalle Pezze, Gian Antonio Susto",
+      "venue": "Conference on Lifelong Learning Agents (CoLLAs)",
+      "date": "2026-04-06",
+      "url": "https://proceedings.mlr.press/v330/monte26a.html",
+      "topics": [
+        "continual-learning",
+        "distillation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4416114381",
+      "citations": 6,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2503.04688",
+      "methods": [
+        "Self-distillation"
+      ]
+    },
+    {
+      "id": "oa-W7134974407",
+      "title": "OCL-SKD: Balancing plasticity and stability in online continual learning via self-knowledge distillation",
+      "authors": "Zheng Liu, Yike Liu, Jinfeng Liu",
+      "venue": "Neurocomputing",
+      "date": "2026-03-10",
+      "url": "https://doi.org/10.1016/j.neucom.2026.133297",
+      "topics": [
+        "continual-learning",
+        "distillation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W7134974407",
+      "citations": 2,
+      "survey": false,
+      "methods": [
+        "Self-distillation"
+      ]
+    },
+    {
+      "id": "oa-W7236534476",
+      "title": "ADAPT: Attentive Self-Distillation and Dual-Decoder Prediction Fusion for Continual Panoptic Segmentation",
+      "authors": "Ze Yang, Shichao Dong, Ruibo Li, Nan Song, Guosheng Lin",
+      "venue": "International Conference on Learning Representations",
+      "date": "2025-05-01",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/d8ca28a32c05cd3b9b0940e43720f31b-Abstract-Conference.html",
+      "topics": [
+        "continual-learning",
+        "distillation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W7236534476",
+      "citations": 2,
+      "survey": false,
+      "methods": [
+        "Self-distillation"
+      ]
+    },
+    {
+      "id": "oa-W4404972824",
+      "title": "Continual Learning and Unknown Object Discovery in 3D Scenes via Self-distillation",
+      "authors": "Mohamed El Amine Boudjoghra, Jean Lahoud, Hisham Cholakkal, Rao Muhammad Anwer, Salman Hameed Khan, Fahad Shahbaz Khan",
+      "venue": "Lecture notes in computer science",
+      "date": "2024-12-04",
+      "url": "https://doi.org/10.1007/978-3-031-73464-9_25",
+      "topics": [
+        "continual-learning",
+        "distillation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4404972824",
+      "citations": 2,
+      "survey": false,
+      "methods": [
+        "Self-distillation"
+      ]
+    },
+    {
+      "id": "oa-W7214225420",
+      "title": "Training Power Grid Standard LLMs via Token-Adaptive Continual Pretraining and Orthogonal Subspace On-Policy Self-Distillation",
+      "authors": "Zhiyuan Hu, Chengwei Peng, Zhichen Peng, Zhuojun Cai, Zhichao Zhang, Zhao Sun, Jianming Hu, Liang Shouyu",
+      "venue": "Mathematics",
+      "date": "2026-09-24",
+      "url": "https://doi.org/10.3390/math14193479",
+      "topics": [
+        "continual-learning",
+        "distillation",
+        "post-training"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W7214225420",
+      "citations": 0,
+      "survey": false,
+      "methods": [
+        "Self-distillation"
+      ]
+    },
+    {
+      "id": "oa-W7163924077",
+      "title": "SD2-SNN: Self-distillation and structural decomposition framework for SNNs in continual learning",
+      "authors": "Zhenhao Xie, Xia Xiao, Hongsheng Zhang, Yanwei Pang, Zhong Ji",
+      "venue": "Neural Networks",
+      "date": "2026-06-08",
+      "url": "https://doi.org/10.1016/j.neunet.2026.109241",
+      "topics": [
+        "continual-learning",
+        "distillation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W7163924077",
+      "citations": 0,
+      "survey": false,
+      "methods": [
+        "Self-distillation"
+      ]
+    },
+    {
+      "id": "oa-W7224536374",
+      "title": "Beyond One-Hot Replay: Self-Distillation Reduces Target Variance in Continual Pre-Training",
+      "authors": "Peng Lu, Sijie Dong, Xiaoyun Feng, Xuanwei Hu, Xin Zhang",
+      "venue": "Findings of EMNLP 2026",
+      "date": "2026-01-01",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1299/",
+      "topics": [
+        "continual-learning",
+        "distillation",
+        "post-training"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W7224536374",
+      "citations": 0,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.18653/2026.findings-emnlp.1299",
+      "methods": [
+        "Self-distillation"
+      ],
+      "aliases": [
+        "LLM",
+        "continual pre-training"
+      ]
+    },
+    {
+      "id": "oa-W4322745786",
+      "title": "Forget less, count better: a domain-incremental self-distillation learning benchmark for lifelong crowd counting",
+      "authors": "Jiaqi Gao, Jingqi Li, Hongming Shan, Yanyun Qu, James Z. Wang, Fei–Yue Wang, Junping Zhang",
+      "venue": "Frontiers of Information Technology & Electronic Engineering",
+      "date": "2023-02-01",
+      "url": "https://doi.org/10.1631/fitee.2200380",
+      "topics": [
+        "continual-learning",
+        "distillation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4322745786",
+      "citations": 27,
+      "survey": false,
+      "methods": [
+        "Self-distillation"
+      ]
+    },
+    {
+      "id": "oa-W4393149136",
+      "title": "M2SD:Multiple Mixing Self-Distillation for Few-Shot Class-Incremental Learning",
+      "authors": "Jinhao Lin, Ziheng Wu, Weifeng Lin, Jun Huang, Ronghua Luo",
+      "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "date": "2024-03-24",
+      "url": "https://doi.org/10.1609/aaai.v38i4.28129",
+      "topics": [
+        "continual-learning",
+        "distillation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4393149136",
+      "citations": 25,
+      "survey": false,
+      "methods": [
+        "Self-distillation"
+      ]
+    },
+    {
+      "id": "oa-W4416445332",
+      "title": "Federated Class-Incremental Learning with New-Class Augmented Self-Distillation",
+      "authors": "Zhiyuan Wu, Tianliu He, Sheng Sun, Yuwei Wang, Min Liu, Bo Gao, Xuefeng Jiang",
+      "venue": "Journal of Computer Science and Technology",
+      "date": "2025-09-01",
+      "url": "https://doi.org/10.1007/s11390-025-5186-5",
+      "topics": [
+        "continual-learning",
+        "distillation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4416445332",
+      "citations": 13,
+      "survey": false,
+      "methods": [
+        "Self-distillation"
+      ]
+    },
+    {
+      "id": "oa-W4411100242",
+      "title": "Reducing Catastrophic Forgetting in Online Class Incremental Learning Using Self-distillation",
+      "authors": "Kotaro Nagata, Hiromu Ono, Kazuhiro Hotta",
+      "venue": "Lecture notes in computer science",
+      "date": "2025-05-12",
+      "url": "https://doi.org/10.1007/978-3-031-91578-9_15",
+      "topics": [
+        "continual-learning",
+        "distillation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4411100242",
+      "citations": 6,
+      "survey": false,
+      "methods": [
+        "Self-distillation"
+      ]
+    },
+    {
+      "id": "oa-W3205375437",
+      "title": "Reminding the incremental language model via data-free self-distillation",
+      "authors": "Han Wang, Ruiliu Fu, Chengzhang Li, Xuejun Zhang, Jun Zhou, Xing Bai, Yonghong Yan, Qingwei Zhao",
+      "venue": "Applied Intelligence",
+      "date": "2022-08-08",
+      "url": "https://doi.org/10.1007/s10489-022-03678-y",
+      "topics": [
+        "continual-learning",
+        "distillation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W3205375437",
+      "citations": 5,
+      "survey": false,
+      "methods": [
+        "Self-distillation"
+      ]
+    },
+    {
+      "id": "oa-W7151241991",
+      "title": "Federated Incremental Learning Method Based on Memory Replay and Self-distillation Technology",
+      "authors": "Guizhi Miao, Haimin Hong, Yiying Zhang, Xiaoliang Mo, Yeshen He",
+      "venue": "Lecture notes in computer science",
+      "date": "2026-04-08",
+      "url": "https://doi.org/10.1007/978-981-95-8399-7_10",
+      "topics": [
+        "continual-learning",
+        "distillation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W7151241991",
+      "citations": 0,
+      "survey": false,
+      "methods": [
+        "Self-distillation"
+      ]
+    },
+    {
+      "id": "oa-W2932484476",
+      "title": "Learn to Grow: A Continual Structure Learning Framework for Overcoming Catastrophic Forgetting",
+      "authors": "Xilai Li, Yingbo Zhou, Tianfu Wu, Richard Socher, Caiming Xiong",
+      "venue": "International Conference on Machine Learning",
+      "date": "2019-05-24",
+      "url": "https://proceedings.mlr.press/v97/li19m.html",
+      "topics": [
+        "continual-learning"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W2932484476",
+      "citations": 573,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.1904.00310"
+    },
+    {
+      "id": "oa-W2473930607",
+      "title": "Learning without Forgetting",
+      "authors": "Zhizhong Li, Derek Hoiem",
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "date": "2017-11-14",
+      "url": "https://doi.org/10.1109/tpami.2017.2773081",
+      "topics": [
+        "continual-learning",
+        "distillation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W2473930607",
+      "citations": 6376,
+      "survey": false,
+      "aliases": [
+        "LwF"
+      ]
+    },
+    {
+      "id": "oa-W2554863749",
+      "title": "iCaRL: Incremental Classifier and Representation Learning",
+      "authors": "Sylvestre-Alvise Rebuffi, Alexander Kolesnikov, Georg Sperl, Christoph H. Lampert",
+      "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+      "date": "2017-07-01",
+      "url": "https://doi.org/10.1109/cvpr.2017.587",
+      "topics": [
+        "continual-learning",
+        "distillation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W2554863749",
+      "citations": 6511,
+      "survey": false
+    },
+    {
+      "id": "oa-W2560647685",
+      "title": "Overcoming catastrophic forgetting in neural networks",
+      "authors": "James Kirkpatrick, Razvan Pascanu, Neil C. Rabinowitz, Joel Veness, Guillaume Desjardins, Andrei A. Rusu, Kieran Milan, John Quan, Tiago Ramalho, Agnieszka Grabska‐Barwińska, Demis Hassabis, Claudia Clopath, Dharshan Kumaran, Raia Hadsell",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "date": "2017-03-14",
+      "url": "https://doi.org/10.1073/pnas.1611835114",
+      "topics": [
+        "continual-learning"
+      ],
+      "sourceIds": [
+        "deepmind"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W2560647685",
+      "citations": 13605,
+      "survey": false,
+      "aliases": [
+        "elastic weight consolidation",
+        "EWC"
+      ]
+    },
+    {
+      "id": "oa-W4225130530",
+      "title": "Continual Federated Learning Based on Knowledge Distillation",
+      "authors": "Yuhang Ma, Zhongle Xie, Jue Wang, Ke Chen, Lidan Shou",
+      "venue": "International Joint Conference on Artificial Intelligence",
+      "date": "2022-07-01",
+      "url": "https://doi.org/10.24963/ijcai.2022/303",
+      "topics": [
+        "continual-learning",
+        "distillation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4225130530",
+      "citations": 185,
+      "survey": false
+    },
+    {
+      "id": "oa-W4367663429",
+      "title": "Variational Data-Free Knowledge Distillation for Continual Learning",
+      "authors": "Xiaorong Li, Shipeng Wang, Jian Zhong Sun, Zongben Xu",
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "date": "2023-05-01",
+      "url": "https://doi.org/10.1109/tpami.2023.3271626",
+      "topics": [
+        "continual-learning",
+        "distillation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4367663429",
+      "citations": 54,
+      "survey": false
+    },
+    {
+      "id": "oa-W4394625757",
+      "title": "Adapt Your Teacher: Improving Knowledge Distillation for Exemplar-free Continual Learning",
+      "authors": "Filip Szatkowski, Mateusz Pyla, Marcin Przewięźlikowski, Sebastian Cygert, Bartłomiej Twardowski, T. P. Trzcinski",
+      "venue": "IEEE Winter Conference on Applications of Computer Vision",
+      "date": "2024-01-03",
+      "url": "https://doi.org/10.1109/wacv57701.2024.00198",
+      "topics": [
+        "continual-learning",
+        "distillation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4394625757",
+      "citations": 37,
+      "survey": false
+    },
+    {
+      "id": "oa-W4386556171",
+      "title": "Rethinking Momentum Knowledge Distillation in Online Continual Learning",
+      "authors": "Nicolas Michel, Maorong Wang, Ling Xiao, Toshihiko Yamasaki",
+      "venue": "International Conference on Machine Learning",
+      "date": "2024-07-08",
+      "url": "https://proceedings.mlr.press/v235/michel24a.html",
+      "topics": [
+        "continual-learning",
+        "distillation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4386556171",
+      "citations": 33,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2309.02870"
+    },
+    {
+      "id": "oa-W4389520683",
+      "title": "SKD-NER: Continual Named Entity Recognition via Span-based Knowledge Distillation with Reinforcement Learning",
+      "authors": "Yi Chen, He Liang",
+      "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+      "date": "2023-01-01",
+      "url": "https://doi.org/10.18653/v1/2023.emnlp-main.413",
+      "topics": [
+        "continual-learning",
+        "distillation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4389520683",
+      "citations": 24,
+      "survey": false
+    },
+    {
+      "id": "oa-W4392822544",
+      "title": "CoIN: A Benchmark of Continual Instruction Tuning for Multimodel Large Language Models",
+      "authors": "Cheng Chen, Junchen Zhu, Xu Luo, Heng Tao Shen, Jingkuan Song, Lianli Gao",
+      "venue": "neural information processing systems",
+      "date": "2024-01-01",
+      "url": "https://doi.org/10.52202/079017-1844",
+      "topics": [
+        "continual-learning",
+        "post-training",
+        "evaluation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4392822544",
+      "citations": 131,
+      "survey": false
+    },
+    {
+      "id": "oa-W4401043205",
+      "title": "InsCL: A Data-efficient Continual Learning Paradigm for Fine-tuning Large Language Models with Instructions",
+      "authors": "Yifan Wang, Yafei Liu, Chufan Shi, Haoling Li, Chen Chen, Haonan Lu, Yujiu Yang",
+      "venue": "Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)",
+      "date": "2024-01-01",
+      "url": "https://doi.org/10.18653/v1/2024.naacl-long.37",
+      "topics": [
+        "continual-learning",
+        "post-training"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4401043205",
+      "citations": 98,
+      "survey": false
+    },
+    {
+      "id": "oa-W7135084336",
+      "title": "Continual Instruction Tuning for Large Multimodal Models",
+      "authors": "Jinghan He, Haiyun Guo, Kuan Zhu, Ming Tang, Jinqiao Wang",
+      "venue": "IEEE Transactions on Image Processing",
+      "date": "2026-01-01",
+      "url": "https://doi.org/10.1109/tip.2026.3671616",
+      "topics": [
+        "continual-learning",
+        "post-training"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W7135084336",
+      "citations": 78,
+      "survey": false
+    },
+    {
+      "id": "oa-W4416036500",
+      "title": "ModalPrompt: Towards Efficient Multimodal Continual Instruction Tuning with Dual-Modality Guided Prompt",
+      "authors": "Fanhu Zeng, Fei Zhu, Haiyang Guo, Xu-Yao Zhang, Cheng‐Lin Liu",
+      "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+      "date": "2025-01-01",
+      "url": "https://doi.org/10.18653/v1/2025.emnlp-main.609",
+      "topics": [
+        "continual-learning",
+        "post-training"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4416036500",
+      "citations": 63,
+      "survey": false
+    },
+    {
+      "id": "oa-W4389518947",
+      "title": "CITB: A Benchmark for Continual Instruction Tuning",
+      "authors": "Zihan Zhang, Meng Fang, Ling Chen, Mohammad‐Reza Namazi‐Rad",
+      "venue": "Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP)",
+      "date": "2023-01-01",
+      "url": "https://doi.org/10.18653/v1/2023.findings-emnlp.633",
+      "topics": [
+        "continual-learning",
+        "post-training",
+        "evaluation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4389518947",
+      "citations": 59,
+      "survey": false
+    },
+    {
+      "id": "oa-W4318751794",
+      "title": "Progressive Prompts: Continual Learning for Language Models",
+      "authors": "Anastasia Razdaibiedina, Yuning Mao, Rui Hou, Madian Khabsa, Lewis, Mike, Amjad Almahairi",
+      "venue": "International Conference on Learning Representations",
+      "date": "2023-05-01",
+      "url": "https://openreview.net/forum?id=UJTgQBc91_",
+      "topics": [
+        "continual-learning"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4318751794",
+      "citations": 317,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2301.12314"
+    },
+    {
+      "id": "oa-W4390872020",
+      "title": "Preventing Zero-Shot Transfer Degradation in Continual Learning of Vision-Language Models",
+      "authors": "Zangwei Zheng, Mingyuan Ma, Kai Wang, Ziheng Qin, Xiangyu Yue, Yang You",
+      "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "date": "2023-10-01",
+      "url": "https://doi.org/10.1109/iccv51070.2023.01752",
+      "topics": [
+        "continual-learning"
+      ],
+      "sourceIds": [
+        "berkeley"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4390872020",
+      "citations": 272,
+      "survey": false
+    },
+    {
+      "id": "oa-W3202099651",
+      "title": "Towards Continual Knowledge Learning of Language Models",
+      "authors": "Joel Jang, Seonghyeon Ye, Sohee Yang, Joongbo Shin, Janghoon Han, Gyeonghun Kim, Stanley Jungkyu Choi, Minjoon Seo",
+      "venue": "International Conference on Learning Representations",
+      "date": "2022-04-25",
+      "url": "https://openreview.net/forum?id=vfsRB5MImo9",
+      "topics": [
+        "continual-learning"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W3202099651",
+      "citations": 229,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2110.03215"
+    },
+    {
+      "id": "oa-W4402671576",
+      "title": "SAPT: A Shared Attention Framework for Parameter-Efficient Continual Learning of Large Language Models",
+      "authors": "Weixiang Zhao, Shilong Wang, Yulin Hu, Yanyan Zhao, Bing Qin, Xuanyu Zhang, Qing Kun Yang, Dongliang Xu, Wanxiang Che",
+      "venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+      "date": "2024-01-01",
+      "url": "https://doi.org/10.18653/v1/2024.acl-long.625",
+      "topics": [
+        "continual-learning"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4402671576",
+      "citations": 114,
+      "survey": false
+    },
+    {
+      "id": "oa-W4406786126",
+      "title": "Spurious Forgetting in Continual Learning of Language Models",
+      "authors": "Junhao Zheng, Xidi Cai, Shengjie Qiu, Qianli Ma",
+      "venue": "International Conference on Learning Representations",
+      "date": "2025-05-01",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/a774503daed55eb53c634847ae071ec7-Abstract-Conference.html",
+      "topics": [
+        "continual-learning",
+        "post-training"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4406786126",
+      "citations": 99,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2501.13453"
+    },
+    {
+      "id": "oa-W4385567084",
+      "title": "Continual Training of Language Models for Few-Shot Learning",
+      "authors": "Zixuan Ke, Haowei Lin, Yijia Shao, Hu Xu, Lei Shu, Bing Liu",
+      "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+      "date": "2022-01-01",
+      "url": "https://doi.org/10.18653/v1/2022.emnlp-main.695",
+      "topics": [
+        "continual-learning"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4385567084",
+      "citations": 75,
+      "survey": false
+    },
+    {
+      "id": "oa-W4401043741",
+      "title": "Rehearsal-Free Modular and Compositional Continual Learning for Language Models",
+      "authors": "Mingyang Wang, Heike Adel, Lukas Lange, Jannik Strötgen, Hinrich Schuetze",
+      "venue": "Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)",
+      "date": "2024-01-01",
+      "url": "https://doi.org/10.18653/v1/2024.naacl-short.39",
+      "topics": [
+        "continual-learning"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4401043741",
+      "citations": 54,
+      "survey": false
+    },
+    {
+      "id": "oa-W4404783533",
+      "title": "SEEKR: Selective Attention-Guided Knowledge Retention for Continual Learning of Large Language Models",
+      "authors": "Jinghan He, Haiyun Guo, Kuan Zhu, Zihan Zhao, Ming Tang, Jinqiao Wang",
+      "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+      "date": "2024-01-01",
+      "url": "https://doi.org/10.18653/v1/2024.emnlp-main.190",
+      "topics": [
+        "continual-learning"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4404783533",
+      "citations": 52,
+      "survey": false
+    },
+    {
+      "id": "oa-W4402667112",
+      "title": "Self-Distillation Bridges Distribution Gap in Language Model Fine-Tuning",
+      "authors": "Zhaorui Yang, Tianyu Pang, Haozhe Feng, Han Wang, Wei Chen, Minfeng Zhu, Qian Liu",
+      "venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+      "date": "2024-01-01",
+      "url": "https://doi.org/10.18653/v1/2024.acl-long.58",
+      "topics": [
+        "distillation",
+        "post-training"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4402667112",
+      "citations": 176,
+      "survey": false
+    },
+    {
+      "id": "oa-W4411119407",
+      "title": "UNDIAL: Self-Distillation with Adjusted Logits for Robust Unlearning in Large Language Models",
+      "authors": "Yijiang River Dong, Hongzhou Lin, Mikhail Belkin, Ramon Huerta, Ivan Vulić",
+      "venue": "Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)",
+      "date": "2025-01-01",
+      "url": "https://doi.org/10.18653/v1/2025.naacl-long.444",
+      "topics": [
+        "distillation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4411119407",
+      "citations": 119,
+      "survey": false
+    },
+    {
+      "id": "oa-W4402671702",
+      "title": "Enhancing Multilingual Capabilities of Large Language Models through Self-Distillation from Resource-Rich Languages",
+      "authors": "Yuanchi Zhang, Yile Wang, Zijun Liu, Shuo Wang, Xiaolong Wang, Peng Li, Maosong Sun, Yang Liu",
+      "venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+      "date": "2024-01-01",
+      "url": "https://doi.org/10.18653/v1/2024.acl-long.603",
+      "topics": [
+        "distillation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4402671702",
+      "citations": 68,
+      "survey": false
+    },
+    {
+      "id": "oa-W3045042590",
+      "title": "PODNet: Pooled Outputs Distillation for Small-Tasks Incremental Learning",
+      "authors": "Arthur Douillard, Matthieu Cord, Charles Ollion, Thomas Robert, Eduardo Alves do Valle Junior",
+      "venue": "Lecture notes in computer science",
+      "date": "2020-11-12",
+      "url": "https://doi.org/10.1007/978-3-030-58565-5_6",
+      "topics": [
+        "continual-learning",
+        "distillation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W3045042590",
+      "citations": 1192,
+      "survey": false
+    },
+    {
+      "id": "oa-W4312309344",
+      "title": "Class-Incremental Learning by Knowledge Distillation with Adaptive Feature Consolidation",
+      "authors": "Minsoo Kang, Jaeyoo Park, Bohyung Han",
+      "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+      "date": "2022-06-01",
+      "url": "https://doi.org/10.1109/cvpr52688.2022.01560",
+      "topics": [
+        "continual-learning",
+        "distillation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4312309344",
+      "citations": 353,
+      "survey": false
+    },
+    {
+      "id": "oa-W3134911507",
+      "title": "Semantic-aware Knowledge Distillation for Few-Shot Class-Incremental Learning",
+      "authors": "Ali Cheraghian, Shafin Rahman, Pengfei Fang, Soumava Kumar Roy, Lars Petersson, Mehrtash Tafazzoli Harandi",
+      "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+      "date": "2021-06-01",
+      "url": "https://doi.org/10.1109/cvpr46437.2021.00256",
+      "topics": [
+        "continual-learning",
+        "distillation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W3134911507",
+      "citations": 293,
+      "survey": false
+    },
+    {
+      "id": "oa-W3176779063",
+      "title": "Few-Shot Class-Incremental Learning via Relation Knowledge Distillation",
+      "authors": "Songlin Dong, Xiaopeng Hong, Xiaoyu Tao, Xinyuan Chang, Xing Wei, Yihong Gong",
+      "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "date": "2021-05-18",
+      "url": "https://doi.org/10.1609/aaai.v35i2.16213",
+      "topics": [
+        "continual-learning",
+        "distillation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W3176779063",
+      "citations": 251,
+      "survey": false
+    },
+    {
+      "id": "oa-W4319653544",
+      "title": "Continual Pre-training of Language Models",
+      "authors": "Zixuan Ke, Yijia Shao, Haowei Lin, Tatsuya Konishi, Gyuhak Kim, Bing Liu",
+      "venue": "International Conference on Learning Representations",
+      "date": "2023-05-01",
+      "url": "https://openreview.net/forum?id=m_GDIItaI3o",
+      "topics": [
+        "continual-learning"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4319653544",
+      "citations": 302,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2302.03241"
+    },
+    {
+      "id": "oa-W4402683765",
+      "title": "Efficient Continual Pre-training for Building Domain Specific Large Language Models",
+      "authors": "Yong Xie, Karan Aggarwal, Aitzaz Ahmad",
+      "venue": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)",
+      "date": "2024-01-01",
+      "url": "https://doi.org/10.18653/v1/2024.findings-acl.606",
+      "topics": [
+        "continual-learning"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4402683765",
+      "citations": 138,
+      "survey": false
+    },
+    {
+      "id": "oa-W4415796491",
+      "title": "D-CPT Law: Domain-specific Continual Pre-Training Scaling Law for Large Language Models",
+      "authors": "Haoran Que, Jiaheng Liu, Ge Zhang, Chenchen Zhang, Xingwei Qu, Yinghao Ma, Feiyu Duan, Zhiqi Bai, Jiakai Wang, Yuanxing Zhang, Xu Tan, Jie Fu, Jiamang Wang, Lin Qu, Wenbo Su, Bo Rui Zheng",
+      "venue": "neural information processing systems",
+      "date": "2024-01-01",
+      "url": "https://doi.org/10.52202/079017-2867",
+      "topics": [
+        "continual-learning"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4415796491",
+      "citations": 94,
+      "survey": false
+    },
+    {
+      "id": "oa-W4415963275",
+      "title": "MemoryBench: A Benchmark for Memory and Continual Learning in LLM Systems",
+      "authors": "Qingyao Ai, Yichen Tang, Changyue Wang, Jianming Long, Weihang Su, Yiqun Liu",
+      "venue": "International Conference on Machine Learning",
+      "date": "2026-09-29",
+      "url": "https://proceedings.mlr.press/v306/ai26e.html",
+      "topics": [
+        "continual-learning",
+        "agents",
+        "evaluation"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4415963275",
+      "citations": 74,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2510.17281"
+    },
+    {
+      "id": "oa-W4417248796",
+      "title": "Sculpting Subspaces: Constrained Full Fine-Tuning in LLMs for Continual Learning",
+      "authors": "Nikhil Shivakumar Nayak, Krishnateja Killamsetty, Ligong Han, Abhishek Bhandwaldar, Prateek Chanda, Kai Xu, Hao Wang, Aldo Pareja, Oleg Silkin, Mustafa Eyceoz, Akash Srivastava",
+      "venue": "International Conference on Learning Representations",
+      "date": "2026-04-20",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/22620cccae29bbb3f18d226ea0320ff5-Abstract-Conference.html",
+      "topics": [
+        "continual-learning"
+      ],
+      "sourceIds": [
+        "mit"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4417248796",
+      "citations": 29,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2504.07097"
+    },
+    {
+      "id": "oa-W7125787811",
+      "title": "Just-In-Time Reinforcement Learning: Continual Learning in LLM Agents Without Gradient Updates",
+      "authors": "Yibo Li, Zijie Lin, Ailin Deng, Xuan Zhang, Yufei He, Shuo Ji, Tri Cao, Bryan Hooi",
+      "venue": "International Conference on Machine Learning",
+      "date": "2026-09-29",
+      "url": "https://proceedings.mlr.press/v306/li26cv.html",
+      "topics": [
+        "continual-learning",
+        "post-training",
+        "agents"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W7125787811",
+      "citations": 27,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2601.18510"
+    },
+    {
+      "id": "oa-W4411119945",
+      "title": "Multi-Stage LLM Fine-Tuning with a Continual Learning Setting",
+      "authors": "Changhao Guan, Chao Huang, Hongliang Li, You Li, Ning Cheng, Zihe Liu, Yufeng Chen, Jinan Xu, Jian Liu",
+      "venue": "Findings of the Association for Computational Linguistics: NAACL",
+      "date": "2025-01-01",
+      "url": "https://doi.org/10.18653/v1/2025.findings-naacl.303",
+      "topics": [
+        "continual-learning",
+        "post-training"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W4411119945",
+      "citations": 19,
+      "survey": false
+    },
+    {
+      "id": "oa-W7134851167",
+      "title": "Adaptive Collaboration with Humans: Metacognitive Policy Optimization for Multi-Agent LLMs with Continual Learning",
+      "authors": "Wei Yang, Defu Cao, Jiacheng Pang, Muyan Weng, Yan Liu",
+      "venue": "International Conference on Learning Representations",
+      "date": "2026-04-20",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/688964ef60e83fb3c3efebdffe2f06f7-Abstract-Conference.html",
+      "topics": [
+        "continual-learning",
+        "agents"
+      ],
+      "sourceIds": [
+        "openalex"
+      ],
+      "kind": "Indexed work",
+      "evidenceUrl": "https://openalex.org/W7134851167",
+      "citations": 17,
+      "survey": false,
+      "indexedDoi": "https://doi.org/10.48550/arxiv.2603.07972"
     }
   ]
 }
