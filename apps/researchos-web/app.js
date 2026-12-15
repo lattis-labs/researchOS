@@ -913,6 +913,7 @@ function toast(msg) {
 const searchIndex = [
   ["Papers", newest(R.papers).map(p => ["papers/" + p.id, p.title, `${venue(p)}, ${firstAuthor(p)}`, paperText(p)])],
   ["Researchers", [...teamPeople, ...allPeople].map(r => ["researchers/" + r.id, r.name, r.areas.map(t => topics[t].name).join(", "), r.name])],
+  ["Models", allModels().map(m => ["models?q=" + encodeURIComponent(m.name), m.name, `${m.company} · ${archName(m.arch)}`, [m.name, m.company, m.arch, ...m.features].join(" ")])],
   ["Research areas", R.topics.map(t => ["topics/" + t.id, t.name, "", [t.name, ...t.sub, ...subtopicOptions(t.id).map(([name]) => name)].join(" ")])],
   ["Hypotheses", R.ideas.map(i => ["ideas/" + i.id, i.title, "", i.title + " " + i.hypothesis])],
   ["Sources", R.sources.map(s => ["sources/" + s.id, s.name, "", s.name])],
@@ -943,12 +944,12 @@ function pick(delta) {
 }
 
 /* ---------- Render ---------- */
-const NAV = [["overview", "Map"], ["topics", "Areas"], ["papers", "Papers"], ["researchers", "Researchers"], ["venues", "Submit"], ["workflow", "About"]];
+const NAV = [["overview", "Map"], ["topics", "Areas"], ["papers", "Papers"], ["researchers", "Researchers"], ["models", "Models"], ["venues", "Submit"], ["workflow", "About"]];
 const ABOUT = [["workflow", "How it works"], ["agents", "Agents"], ["ideas", "Hypotheses"], ["sources", "Sources"], ["runs", "Simulation"]];
 const PAGE_NAMES = Object.fromEntries([...NAV, ...ABOUT, ["topics", "Research areas"], ["reviewers", "Call for reviewers"], ["tracker", "Submission tracker"], ["experiments", "Experiments"], ["publications", "Publications"]]);
 const inAbout = page => ABOUT.some(([k]) => k === page) || ["experiments", "publications"].includes(page);
 const navKey = page => ["reviewers", "tracker"].includes(page) ? "venues" : inAbout(page) ? "workflow" : page;
-const WIDE = ["topics", "workflow", "agents", "venues", "reviewers", "papers", "researchers", "tracker"];
+const WIDE = ["topics", "workflow", "agents", "venues", "reviewers", "papers", "researchers", "tracker", "models"];
 const notFound = () => head("Page not found", "That link does not match anything in this workspace.", link("overview", "Go home", "btn"));
 const views = {
   overview: () => homePage(), workflow, experiments, publications, runs: runHistory,
@@ -957,6 +958,7 @@ const views = {
   reviewers: reviewerPage,
   researchers: id => id ? researcherDetail(id) : researcherPage(),
   tracker: () => trackerPage(),
+  models: () => modelsPage(),
   topics: id => id ? topicDetail(id) : topicPage(),
   ideas: id => id ? ideaDetail(id) : ideaPage(),
   sources: id => id ? sourceDetail(id) : sourcePage(),
