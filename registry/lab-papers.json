@@ -1,0 +1,349 @@
+{
+  "asOf": "2026-12-14",
+  "scope": "Curated recent conference presentations and lab research; not a comprehensive six-month inventory.",
+  "papers": [
+    {
+      "id": "current-year",
+      "title": "Do Language Models Consistently Encode the Current Year?",
+      "authors": "Suze van Adrichem, Aditi Bhaskar, Diyi Yang, Christopher Potts, Jing Huang",
+      "venue": "COLM 2026 · Pre-proceedings",
+      "date": "October 2026",
+      "url": "https://proceedings.colm.cc/paper_files/paper/2026/hash/9923cc71dc1dc96c3e3bb336d0f69c18-Abstract-Conference.html",
+      "topics": [
+        "continual-learning",
+        "evaluation",
+        "retrieval"
+      ],
+      "summary": "Investigates distinct internal representations of time and how difficult they are to update together.",
+      "method": "Temporal probing, fine-tuning and weight editing.",
+      "question": "Can temporal knowledge be updated consistently across different forms of recall?",
+      "sourceIds": [
+        "stanford"
+      ],
+      "evidenceUrl": "https://ai.stanford.edu/blog/colm-2026/",
+      "sourceRelation": "Stanford AI Lab conference roundup; specific CRFM affiliation not established.",
+      "kind": "Conference",
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "skillrl",
+      "title": "SkillRL: Evolving Agents via Recursive Skill-Augmented Reinforcement Learning",
+      "authors": "Peng Xia et al.",
+      "venue": "NeurIPS 2026",
+      "date": "December 2026",
+      "url": "https://arxiv.org/abs/2602.08234",
+      "topics": [
+        "agents",
+        "continual-learning",
+        "post-training",
+        "distillation"
+      ],
+      "summary": "Distills agent experience into reusable skills that evolve alongside the policy.",
+      "method": "Hierarchical skill store, adaptive retrieval and reinforcement learning.",
+      "question": "How can an agent continually refine useful skills without accumulating noisy trajectories?",
+      "sourceIds": [
+        "berkeley"
+      ],
+      "evidenceUrl": "https://bair.berkeley.edu/blog/2026/12/04/bair-at-neurips-2026/",
+      "sourceRelation": "Listed in BAIR's NeurIPS 2026 roundup; preprint first appeared in February.",
+      "kind": "Conference",
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "introspective-coupling",
+      "title": "Introspective Coupling: Self-Explanation Training Tracks Behavioral Change Despite Fixed Supervision",
+      "authors": "Zifan Carl Guo, Laura Ruis, Jacob Andreas, Belinda Z. Li",
+      "venue": "NeurIPS 2026",
+      "date": "December 2026",
+      "url": "https://arxiv.org/abs/2606.32038",
+      "topics": [
+        "post-training",
+        "evaluation",
+        "reasoning"
+      ],
+      "summary": "Studies whether explanations trained using fixed supervisory data track subsequent changes in model behavior.",
+      "method": "Counterfactual input modifications and explanation supervision during post-training.",
+      "question": "Can fixed explanation data support faithful introspection as behavior changes?",
+      "sourceIds": [
+        "mit"
+      ],
+      "evidenceUrl": "https://lingo.csail.mit.edu/research.html",
+      "sourceRelation": "MIT CSAIL Language and Intelligence group's publication list.",
+      "kind": "Conference",
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "behavior-priming",
+      "title": "Beneficial Reasoning Behaviors in Agentic Search and Effective Training Methods to Obtain Them",
+      "authors": "Jiahe Jin, Abhijay Sai Paladugu, Chenyan Xiong",
+      "venue": "Findings of ACL 2026",
+      "date": "July 2026",
+      "url": "https://aclanthology.org/2026.findings-acl.1400/",
+      "topics": [
+        "agents",
+        "reasoning",
+        "retrieval",
+        "post-training"
+      ],
+      "summary": "Identifies useful search behaviors and trains agents on them before reinforcement learning.",
+      "method": "Behavior-focused supervised fine-tuning followed by RL.",
+      "question": "Which reasoning practices enable effective search in small open models?",
+      "sourceIds": [
+        "cmu"
+      ],
+      "evidenceUrl": "https://aclanthology.org/2026.findings-acl.1400.pdf",
+      "sourceRelation": "Paper identifies the authors' affiliation as CMU Language Technologies Institute.",
+      "kind": "Proceedings",
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "aggagent",
+      "title": "Agentic Aggregation for Parallel Scaling of Long-Horizon Agentic Tasks",
+      "authors": "Yoonsang Lee, Howard Yen, Xi Ye, Danqi Chen",
+      "venue": "COLM 2026 · Pre-proceedings",
+      "date": "October 2026",
+      "url": "https://proceedings.colm.cc/paper_files/paper/2026/hash/f26119b4ffe38c24d97e4c49d334b99e-Abstract-Conference.html",
+      "topics": [
+        "agents",
+        "reasoning",
+        "efficiency"
+      ],
+      "summary": "Aggregates multiple long-running agent trajectories without placing all intermediate steps in one context.",
+      "method": "An aggregation agent searches and inspects candidate trajectories on demand.",
+      "question": "How can multiple research-agent runs be combined efficiently?",
+      "sourceIds": [
+        "princeton"
+      ],
+      "evidenceUrl": "https://pli.dais.princeton.edu/blog/2026/princeton-language-and-intelligence-pli-colm",
+      "sourceRelation": "Princeton Language and Intelligence roundup; preprint first appeared in April.",
+      "kind": "Conference",
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "flip-rm",
+      "title": "Small Reward Models via Backward Inference",
+      "authors": "Yike Wang, Faeze Brahman, Shangbin Feng, Teng Xiao, Hannaneh Hajishirzi, Yulia Tsvetkov",
+      "venue": "EMNLP 2026 · Main conference",
+      "date": "October 2026",
+      "url": "https://aclanthology.org/2026.emnlp-main.2629/",
+      "topics": [
+        "post-training",
+        "evaluation",
+        "efficiency"
+      ],
+      "summary": "Reconstructs a likely instruction from a model response to assess its suitability without requiring a reference answer.",
+      "method": "Backward prompt inference and comparison to the original instruction.",
+      "question": "Can inexpensive reward models replace some large-model judging workloads?",
+      "sourceIds": [
+        "uw",
+        "ai2"
+      ],
+      "evidenceUrl": "https://aclanthology.org/2026.emnlp-main.2629.pdf",
+      "sourceRelation": "Paper credits the University of Washington and Allen Institute for AI.",
+      "kind": "Proceedings",
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "testsuitebench",
+      "title": "TestSuiteBench: Coding Agents Struggle to Generate Strong Test Suites from Specifications",
+      "authors": "Kazuki Egashira, Niels Mündler-Sasahara, Mark Niklas Müller, Martin Vechev",
+      "venue": "arXiv · Acceptance not verified",
+      "date": "October 9, 2026",
+      "url": "https://arxiv.org/abs/2610.13065",
+      "topics": [
+        "agents",
+        "evaluation"
+      ],
+      "summary": "Benchmarks coding agents that generate full test suites from software requirements.",
+      "method": "Open-source applications with specifications, reference implementations and mutation tests.",
+      "question": "Can agent-generated tests reliably catch implementation defects?",
+      "sourceIds": [
+        "eth"
+      ],
+      "evidenceUrl": "https://www.sri.inf.ethz.ch/publications/egashira2026testsuitebench",
+      "sourceRelation": "ETH Zürich SRI Lab's publication page.",
+      "kind": "Preprint",
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "trace-overthinking",
+      "title": "Towards Structural Understanding of LLM Overthinking",
+      "authors": "Xinliang Frederick Zhang et al.",
+      "venue": "ACL 2026",
+      "date": "July 2, 2026",
+      "url": "https://deepmind.google/research/publications/203490/",
+      "topics": [
+        "reasoning",
+        "efficiency",
+        "evaluation"
+      ],
+      "summary": "Analyzes why reasoning models spend unnecessary inference effort on straightforward problems.",
+      "method": "TRACE decomposes reasoning sequences into a graph of linked reasoning segments.",
+      "question": "Can structural indicators predict when additional reasoning is wasteful?",
+      "sourceIds": [
+        "deepmind"
+      ],
+      "evidenceUrl": "https://deepmind.google/research/publications/203490/",
+      "sourceRelation": "Official Google DeepMind publication entry names ACL 2026.",
+      "kind": "Conference",
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "research-acceleration",
+      "title": "Research acceleration: The jagged frontier",
+      "authors": "OpenAI",
+      "venue": "OpenAI research report",
+      "date": "November 18, 2026",
+      "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+      "topics": [
+        "agents",
+        "evaluation"
+      ],
+      "summary": "Reports internal measurements of research coding agents and where their autonomy remains uneven.",
+      "method": "Task-level assessment of AI research and engineering workflows.",
+      "question": "Which research tasks should be automated, and which still need expert review?",
+      "sourceIds": [
+        "openai"
+      ],
+      "evidenceUrl": "https://openai.com/index/research-acceleration-jagged-frontier/",
+      "sourceRelation": "Official OpenAI research report; not a conference paper.",
+      "kind": "Research report",
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "provable-inference",
+      "title": "Progress on provable inference for large language models",
+      "authors": "Roy Rinberg, Alex Allain et al.",
+      "venue": "Anthropic technical report",
+      "date": "November 2, 2026",
+      "url": "https://www.anthropic.com/research/provable-inference",
+      "topics": [
+        "evaluation",
+        "efficiency"
+      ],
+      "summary": "Describes a prototype that supports mathematical verification of a restricted inference computation.",
+      "method": "Integer-model greedy decoding and a formally specified proof protocol.",
+      "question": "Can inference integrity be checked without rerunning the complete computation?",
+      "sourceIds": [
+        "anthropic"
+      ],
+      "evidenceUrl": "https://www.anthropic.com/research/provable-inference",
+      "sourceRelation": "Official Anthropic report; formal proof scope and implementation limitations apply.",
+      "kind": "Research report",
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "rpl",
+      "title": "Learning to Program Retrievals: Composing Search Primitives via Reinforcement Learning",
+      "authors": "Kyuyoung Kim, Zilin Xiao, Zhiyuan Wang, Avinash Atreya, Ke Yang, Jinwoo Shin, Kecheng Hao",
+      "venue": "arXiv · Acceptance not verified",
+      "date": "October 20, 2026",
+      "url": "https://ai.meta.com/research/publications/learning-to-program-retrievals-composing-search-primitives-via-reinforcement-learning",
+      "topics": [
+        "retrieval",
+        "agents",
+        "post-training"
+      ],
+      "summary": "Learns programmable search strategies rather than fixed sequences of retrieval operations.",
+      "method": "Policy-generated search programs, execution-checked mutations and distillation.",
+      "question": "Can structured retrieval programs improve multi-hop search at smaller context budgets?",
+      "sourceIds": [
+        "meta"
+      ],
+      "evidenceUrl": "https://ai.meta.com/research/publications/learning-to-program-retrievals-composing-search-primitives-via-reinforcement-learning",
+      "sourceRelation": "Meta AI research publication; specific FAIR affiliation not established.",
+      "kind": "Preprint",
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "ssm-gating",
+      "title": "On the Importance of Gating: Memorization vs. In-Context Learning in State Space Models",
+      "authors": "William L. Tong, Aryo Lotfi, Emmanuel Abbe, Kostas Vaggelakos et al.",
+      "venue": "NeurIPS 2026",
+      "date": "November 2026",
+      "url": "https://machinelearning.apple.com/research/gating-memorization-in-context",
+      "topics": [
+        "architecture",
+        "reasoning",
+        "continual-learning"
+      ],
+      "summary": "Studies how recurrent-network gating influences memorization, learning from context and length generalization.",
+      "method": "Theoretical analysis and controlled experiments on state space architectures.",
+      "question": "Can architecture and training changes encourage contextual learning rather than memorization?",
+      "sourceIds": [
+        "apple"
+      ],
+      "evidenceUrl": "https://machinelearning.apple.com/research/gating-memorization-in-context",
+      "sourceRelation": "Apple Machine Learning Research page identifies NeurIPS and authorship details.",
+      "kind": "Conference",
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "draft-calibration",
+      "title": "Draft Calibration for Speculative Decoding: Accelerating LLM Serving by Matching Draft and Target Distributions",
+      "authors": "Yuxing Liu, Wei Zuo, Walid Krichene, Tong Zhang, Li Zhang",
+      "venue": "arXiv · Acceptance not verified",
+      "date": "November 2026",
+      "url": "https://www.microsoft.com/en-us/research/publication/draft-calibration-for-speculative-decoding-accelerating-llm-serving-by-matching-draft-and-target-distributions/?lang=zh-cn",
+      "topics": [
+        "efficiency",
+        "evaluation"
+      ],
+      "summary": "Studies calibrating a draft model to better match the target model in speculative decoding.",
+      "method": "Post-hoc temperature and tokenwise calibration.",
+      "question": "Can aligning predictive distributions yield more accepted draft tokens at minimal expense?",
+      "sourceIds": [
+        "microsoft"
+      ],
+      "evidenceUrl": "https://www.microsoft.com/en-us/research/publication/draft-calibration-for-speculative-decoding-accelerating-llm-serving-by-matching-draft-and-target-distributions/?lang=zh-cn",
+      "sourceRelation": "Microsoft Research publication page labels this arXiv work.",
+      "kind": "Preprint",
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "old-ideas",
+      "title": "Old Ideas, Novel Problems",
+      "authors": "Ai2 research team",
+      "venue": "Research paper · Acceptance not verified",
+      "date": "October 27, 2026",
+      "url": "https://allenai.org/blog/novelty-bench",
+      "topics": [
+        "evaluation",
+        "agents"
+      ],
+      "summary": "Studies the reliability of language models when judging novelty in scientific research proposals.",
+      "method": "Benchmark and automated construction pipeline for novelty evaluation.",
+      "question": "Can a research-agent critic distinguish genuine novelty from rediscovered ideas?",
+      "sourceIds": [
+        "ai2"
+      ],
+      "evidenceUrl": "https://allenai.org/blog/novelty-bench",
+      "sourceRelation": "Official Ai2 launch page links the paper, data and code.",
+      "kind": "Research paper",
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "statebench",
+      "title": "StateBench: Testing how language models track state changes over long documents",
+      "authors": "Ai2 research team",
+      "venue": "Ai2 technical report",
+      "date": "November 3, 2026",
+      "url": "https://allenai.org/blog/statebench",
+      "topics": [
+        "reasoning",
+        "evaluation",
+        "retrieval"
+      ],
+      "summary": "Evaluates whether models keep track of changing entity states over long documents.",
+      "method": "A long-context state tracking benchmark with successive updates.",
+      "question": "How reliably do models maintain the state of evolving entities?",
+      "sourceIds": [
+        "ai2"
+      ],
+      "evidenceUrl": "https://allenai.org/blog/statebench",
+      "sourceRelation": "Official Ai2 technical report and benchmark announcement.",
+      "kind": "Research report",
+      "verifiedOn": "2026-12-14"
+    }
+  ]
+}
