@@ -9,6 +9,9 @@ on:
 permissions:
   contents: read
 
+env:
+  AWS_CLI_IMAGE: public.ecr.aws/aws-cli/aws-cli:2.43.7
+
 jobs:
   test:
     name: Test ResearchOS
@@ -33,6 +36,11 @@ jobs:
         run: |
           for file in apps/researchos-web/*.js; do node --check "$file"; done
           python scripts/package_web.py "$RUNNER_TEMP/researchos.zip"
+      - name: Verify Amplify CLI support without credentials
+        run: |
+          docker run --rm "$AWS_CLI_IMAGE" amplifygen3 app get help >/dev/null
+          docker run --rm "$AWS_CLI_IMAGE" amplifygen3 deploy help > "$RUNNER_TEMP/deploy-help"
+          grep -q prebuilt "$RUNNER_TEMP/deploy-help"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: github.event_name == 'push' && vars.AMPLIFY_DEPLOY_ENABLED == 'true'
         with:
@@ -81,5 +89,12 @@ jobs:
         if: steps.head.outputs.current == 'true'
         working-directory: ${{ runner.temp }}
         run: |
-          aws amplifygen3 app get --app researchos --output json >/dev/null
-          aws amplifygen3 deploy --app researchos --env production --prebuilt "$RUNNER_TEMP/researchos.zip"
+          amplify_cli() {
+            docker run --rm \
+              -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_SESSION_TOKEN \
+              -e AWS_REGION -e AWS_DEFAULT_REGION -e CI=true \
+              -v "$RUNNER_TEMP/researchos.zip:/tmp/researchos.zip:ro" \
+              "$AWS_CLI_IMAGE" amplifygen3 "$@"
+          }
+          amplify_cli app get --app researchos --output json >/dev/null
+          amplify_cli deploy --app researchos --env production --prebuilt /tmp/researchos.zip
