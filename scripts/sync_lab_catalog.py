@@ -1,6 +1,10 @@
-"""Generate the frontend lab overlay from the canonical lab registry."""
+"""Generate the frontend catalog overlay from the lab and ACL registries."""
 import json
+import re
 from pathlib import Path
+
+from published_library import select_library
+from scan_acl import catalog, normalized
 
 ROOT = Path(__file__).resolve().parents[1]
 LABS = json.loads((ROOT / "registry/labs.json").read_text(encoding="utf-8"))
@@ -12,14 +16,47 @@ for paper in PAPERS:
     assert set(paper["sourceIds"]) <= ids, f"Unknown source in {paper['id']}"
     assert paper["url"].startswith("https://"), f"Invalid paper URL in {paper['id']}"
     assert paper["evidenceUrl"].startswith("https://"), f"Invalid evidence URL in {paper['id']}"
+rows = catalog()
+acl = json.loads((ROOT / "registry/acl-papers.json").read_text(encoding="utf-8"))["papers"]
+data = (ROOT / "apps/researchos-web/data.js").read_text(encoding="utf-8")
+topics = set(re.findall(r'id:"([^"]+)"', data.split(" topics:[", 1)[1].split("\n ]", 1)[0]))
+for key in ("url", "id"):
+    if len({p[key].rstrip("/") for p in rows}) != len(rows):
+        raise ValueError(f"Duplicate catalog {key}")
+for paper in acl:
+    key = paper["id"]
+    if (not re.fullmatch(r"\d{4}\.acl-long\.[1-9]\d*", key)
+            or paper["url"] != f"https://aclanthology.org/{key}/"
+            or paper["doi"] != f"10.18653/v1/{key}"
+            or paper["sourceIds"] != ["acl"] or paper["kind"] != "Proceedings"
+            or paper["dateKind"] != "proceedings-month"
+            or not paper["topics"] or not set(paper["topics"]) <= topics
+            or any(not paper[field].strip() for field in
+                   ("title", "authors", "date", "venue", "question", "method", "summary"))
+            or sum(normalized(p["title"]) == normalized(paper["title"]) for p in rows) != 1):
+        raise ValueError(f"Check ACL record {key}")
+snapshot = json.loads((ROOT / "registry/openalex.json").read_text(encoding="utf8"))
+indexed = snapshot["papers"]
+for paper in indexed:
+    if (not set(paper["topics"]) <= topics or not paper["sourceIds"]
+            or not set(paper["sourceIds"]) <= ids | {"openalex"}
+            or not paper["url"].startswith("https://")
+            or paper["evidenceUrl"] != "https://openalex.org/" + paper["id"][3:]):
+        raise ValueError(f"Invalid OpenAlex metadata for {paper['id']}")
+publication_data = json.loads((ROOT / "registry/publications.json").read_text(encoding="utf8"))
+selected = select_library(indexed, publication_data["works"])
+if not selected:
+    raise ValueError("No eligible publications. Check publication evidence before regenerating.")
+LABS.append(dict(id="openalex", group="Indexes", name="OpenAlex",
+                 url="https://openalex.org/", desc="Topic search results without a matched institution in this catalog."))
 output = (
-    "/* Generated from registry/labs.json and registry/lab-papers.json. */\n"
-    "window.RS.sources = window.RS.sources.filter(s => !['Academic labs','Industry labs'].includes(s.group)).concat("
+    "/* Generated from registry by scripts/sync_lab_catalog.py. */\n"
+    f"window.RS.citationDate = {json.dumps(snapshot['asOf'])};\n"
+    "window.RS.sources = window.RS.sources.filter(s => !['Academic labs','Industry labs','Preprints'].includes(s.group)).concat("
     + json.dumps(LABS, ensure_ascii=False)
     + ");\n"
-    "window.RS.papers = window.RS.papers.map(p=>({...p,kind:'Proceedings',sourceIds:['acl']})).concat("
-    + json.dumps(PAPERS, ensure_ascii=False)
-    + ");\n"
+    "window.RS.papers = " + json.dumps(selected, ensure_ascii=False) + ";\n"
+    "window.RS.ideas.forEach(i => {i.papers = i.papers.filter(id => window.RS.papers.some(p => p.id === id));});\n"
 )
 (ROOT / "apps/researchos-web/lab-data.js").write_text(output, encoding="utf-8")
-print(f"Generated catalog: {len(LABS)} lab sources, {len(PAPERS)} lab-paper records")
+print(f"Generated catalog: {len(selected)} published papers by top-cited authors")

@@ -1,157 +1,831 @@
 "use strict";
-const R=window.RS;
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const get=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem("rs:"+key));return v??fallback}catch{return fallback}};
-const put=(key,value)=>{try{localStorage.setItem("rs:"+key,JSON.stringify(value))}catch{}};
-const navGroups=[["Workspace",[["overview","◉","Overview"],["agents","◎","Agent directory"],["workflow","⌘","Workflow architecture"],["runs","◷","Run history"]]],["Research",[["topics","◈","Research areas"],["papers","▤","Paper library"],["ideas","✳","Idea inventory"],["sources","⊞","Research sources"]]],["Research pipeline",[["experiments","◇","Experiments"],["publications","▧","Publications"]]]];
-let state={phase:"all",topic:"all",paperQuery:"",ideaStatus:"all",sourceGroup:"all",paperSource:"all",paperKind:"all",sourceConfig:{...Object.fromEntries(R.sources.map(s=>[s.id,true])),...get("sources",{})},ideaDecisions:get("ideas",{}),run:get("run",null),history:get("history",[])};
-let timer=null;
-const phases=Object.fromEntries(R.phases.map(x=>[x.id,x]));
-const agents=Object.fromEntries(R.agents.map(x=>[x.id,x]));
-const topics=Object.fromEntries(R.topics.map(x=>[x.id,x]));
-const papers=Object.fromEntries(R.papers.map(x=>[x.id,x]));
-const sources=Object.fromEntries(R.sources.map(x=>[x.id,x]));
-const ideas=Object.fromEntries(R.ideas.map(x=>[x.id,x]));
-const route=()=>location.hash.slice(1).split("/").filter(Boolean);
-const go=(path)=>{if(location.hash==="#"+path){render()}else location.hash=path;$("#sidebar").classList.remove("open")};
-const href=(path,label,cls="")=>'<a class="'+cls+'" href="#'+esc(path)+'">'+esc(label)+'</a>';
-const badge=(t,c="")=>'<span class="tag '+esc(c)+'">'+esc(t)+'</span>';
-const buttons=(label,act,cls="secondary",attr="")=>'<button class="'+cls+'" data-action="'+esc(act)+'" '+attr+'>'+esc(label)+'</button>';
-const section=(title,desc="",right="")=>'<div class="section-header"><div><h2>'+esc(title)+'</h2>'+(desc?'<p>'+esc(desc)+'</p>':"")+'</div>'+right+'</div>';
-const head=(k,title,desc,actions="")=>'<div class="page-heading"><div><div class="eyebrow">'+esc(k)+'</div><h1>'+esc(title)+'</h1><p class="intro">'+esc(desc)+'</p></div>'+actions+'</div>';
-const note=(s,cls="")=>'<div class="notice '+cls+'">'+s+'</div>';
-const panel=(title,body,extra="")=>'<section class="panel"><div class="panel-head"><h2>'+esc(title)+'</h2>'+extra+'</div>'+body+'</section>';
-const list=arr=>'<ul class="clean-list">'+arr.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>';
-const taglist=arr=>'<div class="tags">'+arr.map(x=>badge(x)).join("")+'</div>';
-const topicCount=id=>R.papers.filter(p=>p.topics.includes(id)).length;
-const ideaStatus=id=>state.ideaDecisions[id]||"Candidate";
-const sourceCount=()=>Object.values(state.sourceConfig).filter(Boolean).length;
-const stat=(name,val,hint,symbol)=>'<div class="panel stat"><div class="stat-head">'+esc(name)+'<span class="stat-icon">'+esc(symbol)+'</span></div><div class="stat-value">'+esc(val)+'</div><div class="stat-hint">'+esc(hint)+'</div></div>';
-function toast(msg){const e=$("#toast");e.textContent=msg;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3300)}
-function closeModal(){$("#overlay").hidden=true;$("#overlay").innerHTML=""}
-function modal(title,content){$("#overlay").innerHTML='<section class="modal" role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><div class="modal-head"><h2>'+esc(title)+'</h2><button class="iconbutton" data-action="close" aria-label="Close">×</button></div>'+content+'</section>';$("#overlay").hidden=false;const el=$("#overlay input");if(el) el.focus()}
-function renderNav(current){$("#nav").innerHTML=navGroups.map(([group,links])=>'<div class="nav-group"><div class="nav-heading">'+esc(group)+'</div>'+links.map(([id,ic,t])=>'<a href="#'+id+'" class="nav-item '+(current===id?'active':'')+'"><span class="nav-icon">'+ic+'</span>'+esc(t)+'</a>').join("")+'</div>').join("")}
-function agentCard(a){let p=phases[a.phase];return '<a class="agent-card" href="#agents/'+a.id+'"><div class="agent-top"><span class="agent-symbol '+p.color+'">'+esc(a.symbol)+'</span>'+badge("Specification")+'</div><h3>'+esc(a.name)+'</h3><p>'+esc(a.description)+'</p><div class="agent-meta"><span>'+esc(p.label)+'</span><span>'+a.outputs.length+' outputs</span></div></a>'}
-function paperCard(p){return '<article class="paper-card"><div class="paper-top">'+badge(p.kind,p.kind==="Proceedings"||p.kind==="Conference"?"green":"amber")+badge(p.venue)+'</div><a class="paper-title" href="#papers/'+p.id+'">'+esc(p.title)+'</a><span class="meta">'+esc(p.authors)+' · '+esc(p.date)+'</span><div class="paper-sources">'+p.sourceIds.map(id=>href('sources/'+id,sources[id].name,'tag')).join('')+'</div><p>'+esc(p.summary)+'</p>'+taglist(p.topics.map(id=>topics[id].name))+'<div class="paper-actions">'+href("papers/"+p.id,"Analysis")+'<a href="'+esc(p.url)+'" target="_blank" rel="noopener">Original paper</a></div></article>'}
-function topicCard(t){return '<a class="topic-card" href="#topics/'+t.id+'"><div class="agent-top"><span class="agent-symbol '+t.color+'">'+esc(t.symbol)+'</span>'+badge(topicCount(t.id)+' papers','blue')+'</div><h3>'+esc(t.name)+'</h3><p>'+esc(t.description)+'</p><div class="meta">'+esc(t.sub.slice(0,3).join(" · "))+'</div></a>'}
-function flowMap(){return R.phases.map(p=>'<div class="flow-stage"><div class="phase-label">'+esc(p.name)+'</div><div class="flow-nodes">'+R.agents.filter(a=>a.phase===p.id).map(a=>'<a class="flow-node" href="#agents/'+a.id+'"><strong>'+esc(a.name)+'</strong><small>'+esc(a.role)+'</small></a>').join("")+'</div></div>').join("")}
-function overview(){
- let top=R.topics.filter(t=>topicCount(t.id)>0).sort((a,b)=>topicCount(b.id)-topicCount(a.id));
- return head("Research organization","Research control center","A single workspace for discovery, ideation, scientific execution and publication.",badge("Architecture prototype","amber"))+
- '<div class="grid cols-4">'+stat("Agent specifications",R.agents.length,"Across four research departments","◎")+stat("Research areas",R.topics.length,"Seed taxonomy","◈")+stat("Seed papers",R.papers.length,"Source-linked starter collection","▤")+stat("Candidate ideas",R.ideas.length,"Novelty review pending","✳")+'</div>'+
- '<div class="hero section"><div><div class="eyebrow">Workflow architecture</div><h2>From literature to validated research.</h2><p>A deterministic orchestrator coordinates specialist agents, evidence contracts and approval gates. Every stage has a defined responsibility and output.</p>'+href("workflow","Explore workflow","secondary")+'</div><div class="hero-map"><div class="hero-node supervisor">ResearchOS Orchestrator</div><div class="connector-line"></div><div class="hero-node-row"><div class="hero-node">Discovery</div><div class="hero-node">Ideation</div><div class="hero-node">Execution</div></div><div class="connector-line"></div><div class="hero-node store">Research knowledge store</div><div class="connector-line"></div><div class="hero-node">Human review & publication</div></div></div>'+
- '<div class="section">'+section("Research agent directory","Specialized agents with documented inputs, outputs, tools and gates.",href("agents","All 12 agents","linklike"))+'<div class="grid cols-3">'+R.agents.slice(0,6).map(agentCard).join("")+'</div></div>'+
- '<div class="grid wide-split section">'+panel("Research areas in the starter catalog",top.map(t=>'<div class="bar-row"><div class="bar-top">'+href("topics/"+t.id,t.name)+'<strong>'+topicCount(t.id)+'</strong></div><div class="progress"><div style="width:'+Math.round(topicCount(t.id)/Math.max(...top.map(x=>topicCount(x.id)))*100)+'%"></div></div></div>').join("")+'<p class="small-note">Counts reflect only the curated seed papers, not a complete six-month corpus or trend ranking.</p>',href("topics","Explore","linklike"))+
- panel("Recent activity",state.history.length?state.history.slice(-3).reverse().map(r=>'<div class="list-row"><div><strong>Simulated research scan</strong><small>'+esc(new Date(r.started).toLocaleString())+'</small></div>'+badge(r.status,r.status==="Complete"?"green":"amber")+'</div>').join(""):'<div class="empty"><h3>No workflow runs yet</h3><p>Run a local simulation to inspect the agent handoff sequence.</p>'+buttons("Run simulation","run","primary")+'</div>')+'</div>'+
- '<div class="section">'+section("Starter paper library","Curated proceedings, preprints and research reports with direct source links.",href("papers","All papers","linklike"))+'<div class="grid cols-2">'+R.papers.slice(0,4).map(paperCard).join("")+'</div></div>'
+const R = window.RS;
+if (!R.citationDate || !R.papers.every(p => p.leaders && ["Journal","Proceedings"].includes(p.kind))) {
+  throw new Error("Published catalog unavailable. Refresh the page to load the latest data.");
 }
-function agentDirectory(){const filtered=R.agents.filter(a=>state.phase==="all"||a.phase===state.phase);return head("Agent architecture","Research agents","Explore the responsibilities, tools, contracts and decision gates of every specialized agent.")+
- '<div class="filters">'+[["all","All agents"],...R.phases.map(p=>[p.id,p.label])].map(([id,label])=>'<button class="filter '+(state.phase===id?'active':'')+'" data-phase="'+id+'">'+esc(label)+'</button>').join("")+'</div><div class="grid cols-3">'+filtered.map(agentCard).join("")+'</div>'}
-function agentDetail(id){const a=agents[id];if(!a)return notFound();const p=phases[a.phase];const prev=R.agents.filter(x=>x.next.includes(a.id));return href("agents","All research agents","crumb-link")+'<div class="detail-header"><span class="agent-symbol '+p.color+'">'+esc(a.symbol)+'</span><div><div class="eyebrow">'+esc(p.name)+'</div><h1>'+esc(a.name)+'</h1><div class="tags">'+badge(a.role,"blue")+badge("Architecture specification")+'</div></div></div><p class="detail-description">'+esc(a.description)+'</p>'+
- '<div class="grid cols-2">'+panel("Input contract",list(a.inputs))+panel("Output contract",list(a.outputs))+'</div>'+
- '<div class="grid wide-split section">'+panel("Execution plan",'<ol class="pipeline">'+a.steps.map((s,i)=>'<li><span class="step-circle">'+(i+1)+'</span><div><h4>'+esc(s)+'</h4></div></li>').join("")+'</ol>')+panel("Scientific and operational gates",list(a.gates))+'</div>'+
- '<div class="grid cols-2 section">'+panel("Tools and integrations",'<div class="list">'+a.tools.map(t=>'<div class="list-row"><strong>'+esc(t)+'</strong>'+badge("Planned")+'</div>').join("")+'</div>')+
- panel("Workflow connections",'<h4>Upstream</h4><div class="list">'+(prev.length?prev.map(x=>'<div class="list-row">'+href("agents/"+x.id,x.name,"linklike")+'</div>').join(""):'<div class="list-row"><span class="meta">Source registry / scan trigger</span></div>')+'</div><h4 style="margin-top:15px">Downstream</h4><div class="list">'+a.next.map(id=>'<div class="list-row">'+href("agents/"+id,agents[id].name,"linklike")+'</div>').join("")+'</div>')+'</div>'+
- '<div class="section">'+panel("Agent message schema",'<pre class="contract">'+esc(JSON.stringify({agent_id:a.id,run_id:"<workflow-run-id>",read_from:a.inputs,write_to:a.outputs,quality_gates:a.gates,execution_status:"planned"},null,2))+'</pre><p class="small-note" style="margin-top:12px">Illustrative contract. Live provider integration is not connected.</p>')+'</div>'
+const selectionNote = "Published journals and conference proceedings only. At least one author ranks in the top 20% for this area in the catalog. Each paper’s citations are divided among its authors, then summed separately for surveys and research papers. Ties are included.";
+
+/* ---------- Helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const get = (key, fallback) => { try { return JSON.parse(localStorage.getItem("rs:" + key)) ?? fallback; } catch { return fallback; } };
+const put = (key, value) => { try { localStorage.setItem("rs:" + key, JSON.stringify(value)); } catch {} };
+const byId = rows => Object.fromEntries(rows.map(x => [x.id, x]));
+const each = (rows, fn) => rows.map(fn).join("");
+const plural = (n, word) => n.toLocaleString("en-US") + " " + word + (n === 1 ? "" : "s");
+const stamp = t => new Date(t).toLocaleString(undefined, {dateStyle: "medium", timeStyle: "short"});
+
+const phases = byId(R.phases), agents = byId(R.agents), topics = byId(R.topics);
+const papers = byId(R.papers), sources = byId(R.sources), ideas = byId(R.ideas);
+const ALL_SCOPE = "All LLM research areas";
+const GROUPS = ["Conferences", "Academic labs", "Industry labs", "Indexes"];
+const STATUSES = ["Candidate", "Shortlisted", "Archived"];
+
+// Compare calendar dates, including overlapping years and months with partial dates.
+function dateBounds(value) {
+  if (/^\d{4}$/.test(value)) return [value + "-01-01", value + "-12-31"];
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return [value, value];
+  const [month, ...parts] = value.replace(",", "").split(" ");
+  const index = "January February March April May June July August September October November December".split(" ").indexOf(month);
+  const d = new Date(Date.UTC(Number(parts.at(-1)), index, parts.length === 2 ? Number(parts[0]) : 1));
+  const start = d.toISOString().slice(0, 10);
+  if (!/^[a-z]+ \d{4}$/i.test(value)) return [start, start];
+  d.setUTCMonth(d.getUTCMonth() + 1, 0);
+  return [start, d.toISOString().slice(0, 10)];
 }
-function workflow(){return head("Agent architecture","Research workflow","A controlled, evidence-linked pipeline rather than agents holding an unstructured conversation.",buttons("Run simulation","run","primary"))+
- '<div class="grid wide-split">'+panel("Agent execution map",'<div class="notice"><strong>Orchestrator:</strong> handles stage routing, persistence, retries, budget controls and human approval.</div>'+flowMap()+'<div class="notice" style="margin-top:16px;margin-bottom:0"><strong>Feedback loop:</strong> Portfolio Reviewer can return an idea to the Research Scientist; Scientific Auditor can return a protocol to the Experiment Designer; publication reviewers can return a manuscript to the Paper Author.</div>')+
- panel("Control plane",list(["Deterministic state transitions","Structured JSON input/output contracts","Shared evidence and artifact store","Bounded critic revision loops","Human approval before compute and submission","Explicit errors, costs and audit trail"])+ '<div class="notice amber" style="margin-top:17px;margin-bottom:0"><strong>Current scope:</strong> architecture and local simulation only. The production workflow is not connected to tools or compute.</div>')+'</div>'+
- '<div class="section">'+panel("Workflow decision gates",'<div class="grid cols-3">'+[{n:"Advance",c:"green",d:"Scientific validation passes and an authorized human approves."},{n:"Revise",c:"amber",d:"The independent reviewer finds issues. The originating agent receives structured feedback."},{n:"Reject",c:"red",d:"Insufficient evidence, missing novelty, infeasibility, or exhausted revision budget."}].map(x=>'<div class="panel" style="box-shadow:none">'+badge(x.n,x.c)+'<p style="font-size:14px;margin:12px 0 0;color:#53647d">'+esc(x.d)+'</p></div>').join("")+'</div>')+'</div>'
+const dates = new Map(R.papers.map(p => [p, dateBounds(p.date)]));
+const timestamps = new Map(R.papers.map(p => [p, Date.parse(dates.get(p)[0] + "T12:00")]));
+const when = p => timestamps.get(p);
+const inRange = (p, {from, to}) => (!from || dates.get(p)[1] >= from) && (!to || dates.get(p)[0] <= to);
+const reversed = f => f.from && f.to && f.from > f.to;
+const rankedPapers = rows => rows.filter(p => Number.isInteger(p.citations)).sort((a,b) => b.citations - a.citations || when(b) - when(a));
+const dateFields = (f, attr) => ["from","to"].map(key =>
+  `<label>${key === "from" ? "From" : "To"}<input type="date" class="field" data-${attr}="${key}" aria-label="Publication date ${key}" value="${esc(f[key])}"></label>`).join("");
+const dateHint = "Includes overlapping months and years when exact dates are unavailable.";
+const newest = rows => rows.slice().sort((a, b) => when(b) - when(a));
+const inTopic = id => R.papers.filter(p => p.topics.includes(id));
+const inSource = id => R.papers.filter(p => p.sourceIds.includes(id));
+const hasVenue = p => ["Proceedings", "Journal"].includes(p.kind);
+const asOf = () => {
+  const d = R.papers.map(p => p.verifiedOn).filter(Boolean).sort().pop();
+  return d ? new Date(d + "T12:00").toLocaleDateString("en-US", {dateStyle: "long"}) : "";
+};
+
+const state = {
+  filters: {q: "", topic: "", subtopic: "", source: "", kind: "", from: "", to: "", category: "", order: ""},
+  ideaStatus: "all",
+  listY: 0,
+  sourceConfig: {...Object.fromEntries(R.sources.map(s => [s.id, true])), ...get("sources", {})},
+  ideaDecisions: get("ideas", {}),
+  run: get("run", null),
+  history: get("history", []),
+};
+let timer = null;
+const ideaStatus = id => state.ideaDecisions[id] || "Candidate";
+
+/* ---------- Routing ---------- */
+const route = () => {
+  const [path, query = ""] = location.hash.slice(1).split("?");
+  const [page = "overview", id] = path.split("/").filter(Boolean);
+  return {page, id, query: new URLSearchParams(query)};
+};
+const go = path => { if (location.hash === "#" + path) render(); else location.hash = path; };
+const papersPath = f => {
+  const q = new URLSearchParams(Object.entries(f).filter(([, v]) => v)).toString();
+  return "papers" + (q ? "?" + q : "");
+};
+
+/* ---------- Shared pieces ---------- */
+const link = (path, label, cls = "link") => `<a class="${cls}" href="#${esc(path)}">${esc(label)}</a>`;
+const out = (url, label, cls = "link") => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} <span aria-hidden="true">↗</span></a>`;
+const action = (label, act, cls = "btn", attrs = "") => `<button class="${cls}" data-action="${act}" data-k="${act}" ${attrs}>${esc(label)}</button>`;
+const links = (kind, rows) => `<span class="inline">${each(rows, x => `<a href="#${kind}/${esc(x.id)}">${esc(x.name)}</a>`)}</span>`;
+const head = (title, desc, side = "") => `<header class="head"><div><h1>${esc(title)}</h1>${desc ? `<p>${esc(desc)}</p>` : ""}</div>${side}</header>`;
+const section = (title, body, side = "", desc = "") => `<section class="sec"><div class="sec-head"><div><h2>${esc(title)}</h2>${desc ? `<p>${esc(desc)}</p>` : ""}</div>${side}</div>${body}</section>`;
+const lines = rows => `<ul class="lines">${each(rows, x => `<li>${esc(x)}</li>`)}</ul>`;
+const empty = (text, button = "") => `<div class="empty"><p>${esc(text)}</p>${button}</div>`;
+const defs = rows => `<dl class="defs">${each(rows.filter(Boolean), ([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`)}</dl>`;
+
+const firstAuthor = p => { const a = p.authors.split(", "); return a.length > 1 ? a[0] + " et al." : a[0]; };
+/* The dot separates confirmed venues from the rest, so it only appears when the catalog has both. */
+const mixedVenues = R.papers.some(p => !hasVenue(p));
+const marker = p => mixedVenues ? `<span class="mk${hasVenue(p) ? " ok" : ""}"></span>` : "";
+/* Index records use long proceedings titles. Rows show the common short name and the reader shows the full one. */
+const SHORT_VENUES = [[/^findings .*emnlp/i, "Findings of EMNLP"], [/^findings .*\bacl\b/i, "Findings of ACL"], [/neural information processing systems/i, "NeurIPS"], [/conference on learning representations/i, "ICLR"], [/international conference on machine learning$/i, "ICML"], [/NAACL/, "NAACL"], [/\(EMNLP\)/, "EMNLP"], [/^proceedings of the conference - association for computational linguistics/i, "ACL"], [/^ieee computer society conference on computer vision/i, "CVPR"], [/^transactions on machine learning research/i, "TMLR"]];
+const venue = p => SHORT_VENUES.find(([re]) => re.test(p.venue))?.[1] || p.venue.split(" · ")[0];
+/* January 1 in the index usually means only the year is known. */
+const showDate = p => !/^\d{4}-\d{2}-\d{2}$/.test(p.date) ? p.date : p.date.endsWith("-01-01") ? p.date.slice(0, 4) : new Date(p.date + "T12:00").toLocaleDateString("en-US", {dateStyle: "medium"});
+const cites = p => p.citations == null ? "" : ` · <span class="cites">${plural(p.citations, "citation")}</span>`;
+const paperRow = (p, selected, dated) => `<a class="row" href="#papers/${esc(p.id)}" data-k="p-${esc(p.id)}"${selected ? ' aria-current="true"' : ""}>
+  <span class="t">${esc(p.title)}</span>
+  <span class="m" title="${esc(p.venue)}">${marker(p)}${esc([venue(p), firstAuthor(p), dated && showDate(p)].filter(Boolean).join(", "))}${cites(p)}</span></a>`;
+const paperList = rows => rows.length ? each(newest(rows), p => paperRow(p, false, true)) : empty("No papers in the catalog yet.");
+const venueKey = '<p class="key">Published journals and conference proceedings</p>';
+const ideaMini = i => `<a class="mini" href="#ideas/${esc(i.id)}"><h3>${esc(i.title)}</h3><span class="mute small">${esc(ideaStatus(i.id))}, ${i.papers.length ? plural(i.papers.length, "supporting paper") : "no supporting papers yet"}</span></a>`;
+const decide = id => `<div class="seg" role="group" aria-label="Portfolio status">${each(STATUSES, s => `<button data-action="decide" data-id="${esc(id)}" data-status="${s}" data-k="d-${esc(id)}-${s}" aria-pressed="${ideaStatus(id) === s}">${s}</button>`)}</div>`;
+
+/* ---------- Home ---------- */
+function matrix() {
+  const cols = R.topics.slice().sort((a, b) => inTopic(b.id).length - inTopic(a.id).length);
+  const groups = GROUPS.map(g => R.sources.filter(s => s.group === g && inSource(s.id).length)).filter(g => g.length);
+  const cell = (s, t) => {
+    const n = inSource(s.id).filter(p => p.topics.includes(t.id)).length;
+    if (!n) return "<td></td>";
+    return `<td class="v${n < 3 ? 1 : n < 6 ? 2 : 3}"><a href="#${esc(papersPath({topic: t.id, source: s.id}))}" data-cell="${esc(s.id)}|${esc(t.id)}" aria-label="${esc(`${s.name}, ${t.name}: ${plural(n, "paper")}`)}">${n}</a></td>`;
+  };
+  const row = s => `<tr><th scope="row">${link("sources/" + s.id, s.name, "")}</th>${each(cols, t => cell(s, t))}<td class="tot">${inSource(s.id).length}</td></tr>`;
+  return `<div class="scroll"><table class="matrix" id="matrix">
+    <thead><tr><th scope="col">Source</th>${each(cols, t => `<th scope="col" data-col="${esc(t.id)}"><a href="#topics/${esc(t.id)}">${each(t.name.split(/(?<!&) /), w => `<span>${esc(w)}</span> `)}</a></th>`)}<th scope="col" class="tot">Papers</th></tr></thead>
+    <tbody>${groups.map(g => each(g, row)).join('<tr class="gap" aria-hidden="true"><td></td></tr>')}</tbody>
+    <tfoot><tr><th scope="row">All papers</th>${each(cols, t => `<td>${inTopic(t.id).length}</td>`)}<td class="tot">${R.papers.length}</td></tr></tfoot>
+  </table></div>`;
 }
-function topicPage(){return head("Research intelligence","Research areas","Explore the initial LLM research taxonomy and its source-linked paper inventory.")+note("<strong>Seed taxonomy:</strong> the research areas are not a measured ranking. Paper counts reflect the starter collection only.")+'<div class="grid cols-3">'+R.topics.map(topicCard).join("")+'</div>'}
-function topicDetail(id){const t=topics[id];if(!t)return notFound();const pp=R.papers.filter(p=>p.topics.includes(id));const ii=R.ideas.filter(i=>i.topic===id);return href("topics","All research areas","crumb-link")+head("Research area",t.name,t.description,badge(pp.length+" seed papers","blue"))+
- '<div class="grid cols-2">'+panel("Subtopics",taglist(t.sub))+panel("Research coverage",'<p>Starter papers: <strong>'+pp.length+'</strong></p><p>Candidate hypotheses: <strong>'+ii.length+'</strong></p><p class="small-note">Coverage is not comprehensive; live ingestion is not connected.</p>')+'</div>'+
- '<div class="section">'+section("Related publications","Source-linked conference records, preprints and reports.")+(pp.length?'<div class="grid cols-2">'+pp.map(paperCard).join("")+'</div>':'<div class="empty"><h3>Research collection pending</h3><p>This area is defined in the taxonomy. No sample papers have been added yet.</p></div>')+'</div>'+
- '<div class="section">'+section("Candidate research ideas","Follow-up hypotheses, not established findings.")+(ii.length?ii.map(ideaCard).join(""):'<div class="empty">No candidate proposals yet.</div>')+'</div>'
+const byCoverage = () => R.topics.slice().sort((a, b) => inTopic(b.id).length - inTopic(a.id).length);
+
+/* ---------- Where to submit ---------- */
+const DAY = 864e5;
+const closes = d => Date.parse(d + "T23:59:59-12:00"); /* Anywhere on Earth */
+const day = (d, opts = {month: "short", day: "numeric"}) => new Date(d + "T12:00").toLocaleDateString("en-US", opts);
+const monthOf = d => day(d, {month: "long", year: "numeric"});
+const horizon = () => { const d = new Date(); d.setMonth(d.getMonth() + 6); return d.getTime(); };
+const nextStep = v => v.steps.find(([, d]) => closes(d) > Date.now());
+/* A venue is open until its paper deadline passes. `due` marks the paper step when it is not the last one. */
+const paperDue = v => v.steps[v.due ?? v.steps.length - 1][1];
+const openVenues = () => R.venues.open.filter(v => closes(paperDue(v)) > Date.now() && closes(nextStep(v)[1]) < horizon())
+  .sort((a, b) => closes(nextStep(a)[1]) - closes(nextStep(b)[1]));
+const daysLeft = d => { const n = Math.floor((closes(d) - Date.now()) / DAY); return n < 1 ? "Last day" : `${plural(n, "day")} left`; };
+function venueRow(v) {
+  const [, date] = nextStep(v);
+  return `<article class="venue">
+    <div class="date"><b>${esc(day(date))}</b><span>${v.suggested ? "Suggested" : v.cutoffUnknown ? "Time TBA" : daysLeft(date)}</span></div>
+    <div><h3>${esc(v.name)}</h3><div class="venue-tags">${v.ca ? "<span>California</span>" : ""}${v.workshop ? "<span>Workshop</span>" : ""}${v.short ? `<span>Short paper${v.short === true ? "" : " · " + esc(v.short)}</span>` : ""}</div><p>${esc(v.scope)}</p><p>${esc(v.place)}, ${esc(v.dates)}</p>${v.note ? `<p class="warn">${esc(v.note)}</p>` : ""}<div class="venue-links">${out(v.url, v.suggested ? "Workshop guidance" : "Call for papers")}${v.schedule ? out(v.schedule,"Dates") : ""}${v.submit ? out(v.submit,"Submit") : ""}</div></div>
+    <dl>${each([...v.steps, ["Decision", v.decision]], ([k, d]) => `<div${closes(d) < Date.now() ? ' class="past"' : ""}><dt>${esc(k)}</dt><dd>${esc(day(d))}</dd></div>`)}</dl>
+  </article>`;
 }
-function filteredPapers(){
- return R.papers.filter(p=>(state.topic==="all"||p.topics.includes(state.topic))&&(state.paperSource==="all"||p.sourceIds.includes(state.paperSource))&&(state.paperKind==="all"||p.kind===state.paperKind)&&(!state.paperQuery||[p.title,p.authors,p.venue,p.summary,...p.sourceIds.map(id=>sources[id].name)].join(" ").toLowerCase().includes(state.paperQuery.toLowerCase()))).sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0));
+function monthStrip(open, expected) {
+  const now = new Date(), months = Array.from({length: 7}, (_, i) => new Date(now.getFullYear(), now.getMonth() + i, 1));
+  const same = (d, m) => { const x = new Date(d + "T12:00"); return x.getMonth() === m.getMonth() && x.getFullYear() === m.getFullYear(); };
+  const guess = v => { const x = new Date(v.last + "T12:00"); x.setFullYear(x.getFullYear() + 1); return x; };
+  return `<div class="scroll"><ol class="months">${each(months, m => {
+    const a = open.filter(v => same(paperDue(v), m)).sort((x, y) => closes(paperDue(x)) - closes(paperDue(y))), b = expected.filter(v => guess(v).getMonth() === m.getMonth() && guess(v).getFullYear() === m.getFullYear());
+    return `<li><h3>${m.toLocaleDateString("en-US", {month: "short"})}</h3>${each(a, v => `<span class="chip">${esc(v.name.replace(/ 20\d\d/, ""))}<small>${v.suggested ? "Suggested " : ""}${esc(day(paperDue(v)))}</small></span>`)}${each(b, v => `<span class="chip maybe">${esc(v.name.replace(/ 20\d\d/, ""))}<small>Not announced</small></span>`)}</li>`;
+  })}</ol></div><p class="key"><span><b class="chip"></b>Submission date</span>${expected.length ? `<span><b class="chip maybe"></b>Placed by last year's month</span>` : ""}</p>`;
 }
-function selectOptions(id,label,options,value){return '<select class="select" id="'+id+'" aria-label="'+esc(label)+'"><option value="all">'+esc(label)+'</option>'+options.map(([v,t])=>'<option value="'+esc(v)+'" '+(value===v?'selected':'')+'>'+esc(t)+'</option>').join("")+'</select>'}
-function paperLibrary(){
- const pp=filteredPapers();
- return head("Research intelligence","Paper library","Search recent LLM research by lab, publication status, topic or research question.")+
- '<div class="grid cols-4">'+stat("Catalog records",R.papers.length,"Curated, not exhaustive","▤")+stat("Lab sources",R.sources.filter(s=>s.group.endsWith("labs")).length,"Academic and industry","⊞")+stat("Conference records",R.papers.filter(p=>["Proceedings","Conference"].includes(p.kind)).length,"Source-confirmed venue","✓")+stat("Other research",R.papers.filter(p=>!["Proceedings","Conference"].includes(p.kind)).length,"Preprints and reports","◈")+'</div>'+
- '<div class="section">'+note("<strong>Catalog as of December 14, 2026:</strong> selected recent publications and conference presentations. Preprints and reports are not counted as conference acceptances; some accepted papers first appeared earlier.")+
- '<div class="searchbar"><input class="input" id="paperSearch" placeholder="Search title, author, lab, method…" value="'+esc(state.paperQuery)+'" aria-label="Search papers">'+selectOptions("topicFilter","All research areas",R.topics.map(t=>[t.id,t.name]),state.topic)+selectOptions("sourceFilter","All sources",R.sources.map(t=>[t.id,t.name]),state.paperSource)+selectOptions("kindFilter","All publication types",Array.from(new Set(R.papers.map(p=>p.kind))).map(k=>[k,k]),state.paperKind)+'<span class="meta" id="paperCount">'+pp.length+' of '+R.papers.length+' papers</span></div>'+
- '<div class="grid cols-2" id="papersGrid">'+(pp.length?pp.map(paperCard).join(""):'<div class="empty">No matching papers.</div>')+'</div></div>';
+function venuePage() {
+  const options = [["ca","California"],["workshop","Workshops"],["short","Short papers"]];
+  const active = options.map(([k]) => k).filter(k => route().query.get(k) === "1");
+  const all = openVenues();
+  const matches = keys => all.filter(v => keys.every(k => v[k]));
+  const open = matches(active), months = [...new Set(open.map(v => monthOf(nextStep(v)[1])))];
+  const simple = (v, side) => `<article class="venue simple"><div><h3>${esc(v.name)}</h3><div class="venue-tags">${v.ca ? "<span>California</span>" : ""}${v.workshop ? "<span>Workshop</span>" : ""}${v.short ? `<span>Short paper${v.short === true ? "" : " · " + esc(v.short)}</span>` : ""}</div><p>${esc(v.scope)}</p></div><div><p>${esc(v.known)}</p>${out(v.url, "Website")}</div>${side}</article>`;
+  const filters = each(options, ([k,label]) => {
+    const on = active.includes(k);
+    const keys = on ? active.filter(x => x !== k) : [...active,k];
+    const path = "venues" + (keys.length ? "?" + keys.map(x => x+"=1").join("&") : "");
+    return `<a href="#${esc(path)}" class="venue-filter${on?" active":""}" aria-label="${on?"Remove":"Add"} ${label} filter">${on?"✓ ":""}${label} <span>${matches([...active,k]).length}</span></a>`;
+  });
+  return head("Where to submit", `AI conferences and workshops with submission dates in the next six months. Checked ${day(R.venues.checkedOn, {dateStyle: "long"})}. Deadlines use 23:59 Anywhere on Earth unless marked otherwise. Confirm details with the organizers.`) +
+    `<nav class="venue-filters" aria-label="Combine venue filters"><a href="#venues" class="venue-filter${active.length?"":" active"}">All <span>${all.length}</span></a>${filters}</nav>` +
+    (open.length ? section("Six months at a glance", monthStrip(open, active.length ? [] : R.venues.expected)) : empty("No matching calls in the next six months.", link("venues","Show all"))) +
+    each(months, m => section(m, each(open.filter(v => monthOf(nextStep(v)[1]) === m), v => venueRow(v)))) +
+    (active.length ? "" : section("Not announced yet", each(R.venues.expected, v => simple(v, `<p>Last year's deadline<br><b>${esc(day(v.last, {dateStyle: "medium"}))}</b></p>`)), "", "Last year's dates are a planning guide only.") +
+    section("Rolling submissions", each(R.venues.rolling, v => simple(v, ""))));
 }
-function paperDetail(id){const p=papers[id];if(!p)return notFound();return href("papers","Paper library","crumb-link")+head("Paper analysis",p.title,p.authors+" · "+p.venue+" · "+p.date,'<a class="primary" href="'+esc(p.url)+'" target="_blank" rel="noopener">Read original paper</a>')+
- note("<strong>Reading coverage:</strong> abstract-level summary. Findings, limitations and novelty claims require full-paper review.")+
- '<div class="grid cols-2">'+panel("Core research idea","<p>"+esc(p.summary)+"</p>")+panel("Scientific question","<p>"+esc(p.question)+"</p>")+panel("Method","<p>"+esc(p.method)+"</p>")+panel("Topic mapping",'<div class="tags">'+p.topics.map(t=>href("topics/"+t,topics[t].name,"tag blue")).join("")+'</div>')+'</div>'+
- '<div class="section">'+panel("Evidence and provenance",'<div class="list-row"><div><strong>Publication source</strong><small>'+esc(p.venue)+'</small></div>'+badge(p.kind,["Proceedings","Conference"].includes(p.kind)?"green":"amber")+'</div><div class="list-row"><a href="'+esc(p.url)+'" target="_blank" rel="noopener">Original publication record</a></div><div class="list-row"><div><strong>Tracked sources</strong><div class="tags">'+p.sourceIds.map(id=>href("sources/"+id,sources[id].name,"tag blue")).join("")+'</div></div></div>'+(p.evidenceUrl?'<div class="list-row"><div><a href="'+esc(p.evidenceUrl)+'" target="_blank" rel="noopener">Institution or affiliation evidence</a><small>'+esc(p.sourceRelation)+'</small></div></div>':'')+'<p class="small-note">No independent replication or complete literature-gap assessment has been performed.</p>' )+'</div>'+
- '<div class="section">'+section("Linked research hypotheses")+(R.ideas.filter(i=>i.papers.includes(p.id)).map(ideaCard).join("")||'<div class="empty">No candidate hypothesis linked to this paper yet.</div>')+'</div>'
+
+/* Subtopics are scoped to their parent. Papers can match several methods or domains. */
+const subtopicRules = {
+  "continual-learning": {
+    "Memory replay": /replay|episodic memor|rainbow memory|dark experience|GDumb|maximally interfered|sample selection/i,
+    "Forgetting & plasticity": /forgetting|plasticity|synaptic intelligence|hebbian/i,
+    "Online & streaming learning": /online|streaming|task-free/i,
+    "LLMs & language tasks": /language model|language processing|LLMs?|SLoRA/i,
+    "PEFT & LoRA": /adapter|LoRA|parameter.efficient|PEFT/i,
+    "Prompt tuning": /prompt/i,
+    "Gradient & subspace methods": /gradient|orthogonal|subspace|null.space/i,
+    "Knowledge transfer & distillation": /distillation|knowledge fusion|progress & compress|reuse and compose|SkillRL/i,
+    "Federated & edge learning": /federated|edge AI|edge-AI|edge devices|non-centralized|digital twin/i,
+    "Vision & multimodal learning": /vision|image|imaging|multimodal/i,
+    "Medicine & health": /medicin|medical|physiological/i,
+    "Graphs & time series": /graph|time series/i,
+    "Architectures & representations": /hypernetwork|neuromorphic|transformer|state space|contrastive|neural network|context-dependent/i,
+    "Robotics & industrial applications": /robotics|smart city|maintenance|energy management/i,
+    "Task settings & supervision": /incremental|supervised|scenarios|meta-learning|task-free/i,
+    "Knowledge updates & retrieval": /current year|RAG to memory/i
+  },
+  reasoning: {
+    "Chain of thought": /chain.of.thought|\bCoT\b|step.by.step/i,
+    "Test-time scaling": /test.time|inference.time|scaling|self.consistency|parallel/i,
+    "Verifiers": /verif|critic|self.correct|reward model/i,
+    "Long-context reasoning": /long.context|long.horizon/i,
+    "Reasoning distillation": /distill/i,
+    "Mathematical reasoning": /math|theorem|arithmetic|symbolic/i,
+    "Multimodal reasoning": /visual|vision|multimodal/i,
+    "Agents & planning": /agent|planning|tool use/i
+  },
+  "post-training": {
+    "Supervised & instruction tuning": /instruction|supervised fine|\bSFT\b/i,
+    "Preference optimization": /preference|\bDPO\b/i,
+    "Reinforcement learning": /reinforcement|RLHF|human feedback|\bRL\b/i,
+    "Reward modeling": /reward|rewarding/i,
+    "Alignment": /align|safety|harmless/i,
+    "Efficient fine-tuning": /LoRA|PEFT|parameter.efficient|adapter/i,
+    "Fine-tuning": /fine.tun/i
+  },
+  distillation: {
+    "Reasoning distillation": /reason|chain.of.thought/i,
+    "On-policy distillation": /on.policy/i,
+    "Self-distillation": /self.distill|self.knowledge distill|own teacher/i,
+    "Teachers & students": /teacher|student|mentor/i,
+    "Language models": /LLM|language model|BERT|MiniLM/i,
+    "Vision & object detection": /image|vision|visual|object detection|segmentation|CNN/i,
+    "Graph distillation": /graph/i,
+    "Federated & edge distillation": /federated|edge learning/i,
+    "Compression": /compression|compact|quantiz|lightweight|small(er)? model/i,
+    "Data-free distillation": /data.free|without data/i
+  },
+  efficiency: {
+    "Routing": /rout|mixture.of.experts/i, "Quantization": /quantiz|low.bit|4.bit/i,
+    "Speculative decoding": /speculative|draft model/i, "KV cache": /cache|memory management|pagedattention/i,
+    "Pruning": /prun|spars/i, "Serving & inference": /serving|inference|decoding/i,
+    "Model compression": /compress|distill/i, "Efficient training": /training|fine.tun/i
+  },
+  agents: {
+    "Agent memory": /memory|experience|skillrl/i, "Planning": /plan|reasoning|decision.making/i,
+    "Tool use": /tool|function call/i, "Continual agents": /continual|lifelong|evolving/i,
+    "Multi-agent systems": /multi.agent|collaborat|cooperat/i, "Coding agents": /code|coding|software/i,
+    "Evaluation & safety": /evaluat|benchmark|safety|security|trustworth/i, "Web agents": /web|browser/i
+  },
+  evaluation: {
+    "LLM as judge": /judge|evaluator|automated evaluation/i, "Calibration": /calibrat|uncertainty/i,
+    "Benchmarks": /bench|dataset|leaderboard/i, "Robustness": /robust|adversarial/i,
+    "Hallucinations & factuality": /hallucinat|factual|truthful/i, "Bias & safety": /bias|fairness|safety|harmful|trustworth/i,
+    "Clinical evaluation": /medic|health|clinical/i, "Code evaluation": /cod(e|ing)|programming/i
+  },
+  personalization: {
+    "User alignment": /user|alignment/i, "Few-shot adaptation": /few.shot|in.context/i,
+    "Privacy": /privacy|private/i, "Preference learning": /preference|feedback/i,
+    "Recommender systems": /recommend/i, "Personas & dialogue": /persona\b|role.play|dialog|chatbot/i,
+    "Personalized education": /education|student|tutoring|personalized learning/i
+  },
+  retrieval: {
+    "RAG": /retrieval.augmented|\bRAG\b/i, "Long context": /long.context/i,
+    "Knowledge editing": /knowledge edit|knowledge updat|current year/i,
+    "Retrieval evaluation": /evaluat|bench|hallucinat|assess/i, "Graph retrieval": /graph/i,
+    "Question answering": /question answering|open.domain/i, "Medical retrieval": /clinical|medic|health/i,
+    "Multimodal retrieval": /multimodal|vision|visual/i
+  },
+  architecture: {
+    "Mixture of experts": /mixture.of.experts|MoE/i, "Attention": /attention/i,
+    "Scaling laws": /scaling|scale/i, "Architecture optimization": /efficient|optimization|compress|sparse/i,
+    "Transformers": /transformer|BERT/i, "State space models": /state.space|mamba/i,
+    "Interpretability": /interpret|explain/i
+  }
+};
+const subtopicMap = new Map();
+const subtopicsFor = (p, id) => subtopicMap.get(p)?.[id] || [];
+for (const p of R.papers) {
+  const labels = {};
+  for (const id of p.topics) {
+    const matches = Object.entries(subtopicRules[id] || {}).filter(([, rule]) => rule.test(p.title));
+    labels[id] = matches.length ? matches.map(([name]) => name) : ["General & other"];
+  }
+  subtopicMap.set(p, labels);
 }
-function ideaCard(i){let status=ideaStatus(i.id);return '<article class="panel idea-card"><div><div class="tags" style="margin-bottom:8px">'+badge(status,status==="Shortlisted"?"green":status==="Archived"?"":"amber")+badge(topics[i.topic].name,"purple")+'</div><a href="#ideas/'+i.id+'"><h3>'+esc(i.title)+'</h3></a><p>'+esc(i.hypothesis)+'</p><div class="idea-summary"><span class="meta">'+i.papers.length+' related papers</span><span class="meta">'+esc(i.compute)+'</span></div></div>'+href("ideas/"+i.id,"View dossier","secondary")+'</article>'}
-function ideaPage(){let arr=R.ideas.filter(i=>state.ideaStatus==="all"||ideaStatus(i.id)===state.ideaStatus);return head("Research strategy","Idea inventory","Track research hypotheses and scientific due-diligence status.")+
- note("<strong>All three initial ideas are illustrative candidates.</strong> Novelty assessments and experiment approvals are not complete. Shortlisting is a local planning decision, not scientific validation.")+
- '<div class="filters">'+["all","Candidate","Shortlisted","Archived"].map(x=>'<button class="filter '+(state.ideaStatus===x?'active':'')+'" data-idea-filter="'+x+'">'+(x==="all"?"All ideas":x)+'</button>').join("")+'</div><div class="ideas">'+(arr.length?arr.map(ideaCard).join(""):'<div class="empty">No ideas in this category.</div>')+'</div>'}
-function ideaDetail(id){const i=ideas[id];if(!i)return notFound();return href("ideas","Idea inventory","crumb-link")+head("Research idea",i.title,i.hypothesis,badge(ideaStatus(id),"amber"))+
- note("<strong>Novelty unverified.</strong> This is a planning hypothesis. Shortlisting does not authorize an experiment or publication.")+
- '<div class="grid cols-2">'+panel("Proposed baseline","<p>"+esc(i.baseline)+"</p>")+panel("Evaluation metrics","<p>"+esc(i.metric)+"</p>")+panel("Pilot scope","<p>"+esc(i.compute)+"</p>")+panel("Risks and uncertainties","<p>"+esc(i.risk)+"</p>")+'</div>'+
- '<div class="section">'+panel("Research decision",'<p>Track your local portfolio decision. Full scientific review comes before implementation.</p><div class="split-actions">'+buttons("Shortlist idea","shortlist","primary",'data-id="'+id+'"')+buttons("Archive idea","archive","secondary",'data-id="'+id+'"')+buttons("Reset to candidate","reset-idea","secondary",'data-id="'+id+'"')+'</div>')+'</div>'+
- '<div class="section">'+section("Supporting papers")+'<div class="grid cols-2">'+i.papers.map(id=>paperCard(papers[id])).join("")+'</div></div>'
+const subtopicOptions = id => {
+  const counts = new Map();
+  for (const p of inTopic(id)) for (const name of subtopicsFor(p, id)) {
+    counts.set(name, (counts.get(name) || 0) + 1);
+  }
+  return [...counts].sort(([a,n],[b,m]) => a === "General & other" ? 1 : b === "General & other" ? -1 : m-n || a.localeCompare(b));
+};
+function subtopicPicker(id, value, attr) {
+  if (!id || !Object.hasOwn(topics,id)) return "";
+  return `<select class="field${value ? " set" : ""}" aria-label="Subtopic" data-${attr}="subtopic" data-k="subtopic">
+    <option value="">All subtopics (${inTopic(id).length})</option>
+    ${each(subtopicOptions(id), ([name,n]) => `<option value="${esc(name)}"${value === name ? " selected" : ""}>${esc(name)} (${n})</option>`)}</select>`;
 }
-function sourcePage(){
- const groups=["All sources","Academic labs","Industry labs","Conferences","Preprints"];
- const ss=R.sources.filter(s=>state.sourceGroup==="all"||s.group===state.sourceGroup);
- return head("Research intelligence","Research sources","Track research from seven academic labs, seven industry labs, and publication indexes.")+
- note("<strong>Curated catalog:</strong> select a source to browse its papers. Source toggles control simulation configuration only; scheduled ingestion is not connected.")+
- '<div class="filters">'+groups.map(x=>'<button class="filter '+(state.sourceGroup===(x==="All sources"?"all":x)?"active":"")+'" data-source-group="'+esc(x==="All sources"?"all":x)+'">'+esc(x)+'</button>').join("")+'</div><div class="grid cols-2">'+ss.map(s=>'<div class="panel source-card"><div><div class="tags" style="margin-bottom:8px">'+badge(s.group)+badge(R.papers.filter(p=>p.sourceIds.includes(s.id)).length+" records","blue")+'</div><h3>'+href("sources/"+s.id,s.name)+'</h3><span class="meta">'+esc(s.desc)+'</span><div class="paper-actions">'+href("sources/"+s.id,"Browse papers")+'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">Official source</a></div></div><button class="switch '+(state.sourceConfig[s.id]?"on":"")+'" role="switch" aria-checked="'+!!state.sourceConfig[s.id]+'" aria-label="Select '+esc(s.name)+'" data-action="source-toggle" data-id="'+esc(s.id)+'"></button></div>').join("")+'</div>'
+function subtopicLinks(p) {
+  return each(p.topics, id => `<span class="inline">${each(subtopicsFor(p,id), subtopic =>
+    link(papersPath({topic:id, subtopic}), subtopic))}</span>`);
 }
-function sourceDetail(id){
- const s=sources[id];if(!s)return notFound();const pp=R.papers.filter(p=>p.sourceIds.includes(id)).sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0));const ts=R.topics.filter(t=>pp.some(p=>p.topics.includes(t.id)));
- return href("sources","All research sources","crumb-link")+head(s.group,s.name,s.desc,'<a class="primary" href="'+esc(s.url)+'" target="_blank" rel="noopener">Official research source</a>')+
- '<div class="grid cols-3">'+stat("Curated records",pp.length,"Source-linked","▤")+stat("Research areas",ts.length,"Topic coverage","◈")+stat("Conference records",pp.filter(p=>["Proceedings","Conference"].includes(p.kind)).length,"Conference verified","✓")+'</div>'+
- '<div class="section">'+panel("Research coverage",ts.length?'<div class="tags">'+ts.map(t=>href("topics/"+t.id,t.name,"tag blue")).join("")+'</div>':'<p class="small-note">No topic coverage yet.</p>')+'</div>'+
- '<div class="section">'+section("Research inventory","Source relationships and publication status are documented on each paper.")+(pp.length?'<div class="grid cols-2">'+pp.map(paperCard).join("")+'</div>':'<div class="empty">No curated papers yet.</div>')+'</div>';
+
+/* ---------- Papers ---------- */
+const paperText = p => [p.title, p.authors, p.venue, p.summary, p.method, p.question, ...p.topics.flatMap(id => subtopicsFor(p,id)), ...p.sourceIds.map(id => sources[id].name)].join(" ").toLowerCase();
+const filteredPapers = () => {
+  const {q, topic, subtopic, source, kind, category, order} = state.filters;
+  if (reversed(state.filters)) return [];
+  const sort = order === "cited" ? rankedPapers : newest;
+  return sort(R.papers.filter(p => inRange(p, state.filters) &&
+    (!category || (category === "survey" ? p.survey : !p.survey)) && (!topic || p.topics.includes(topic)) && (!subtopic || subtopicsFor(p, topic).includes(subtopic)) && (!source || p.sourceIds.includes(source)) &&
+    (!kind || p.kind === kind) && (!q || paperText(p).includes(q.trim().toLowerCase()))));
+};
+const hasFilters = () => Object.values(state.filters).some(Boolean);
+const select = (key, label, options) => `<select class="field${state.filters[key] ? " set" : ""}" id="f-${key}" data-filter="${key}" data-k="f-${key}" aria-label="${esc(label)}">
+  <option value="">${esc(label)}</option>${each(options, ([v, t]) => `<option value="${esc(v)}"${state.filters[key] === v ? " selected" : ""}>${esc(t)}</option>`)}</select>`;
+const monthLabel = new Intl.DateTimeFormat("en-US", {month: "long", year: "numeric"});
+function paperRows(selected) {
+  const rows = filteredPapers();
+  if (reversed(state.filters)) return empty("From must be on or before To.", action("Clear filters", "clear-filters"));
+  if (state.filters.order === "cited" && rows.length) return each(rows, p => paperRow(p, p.id === selected, true));
+  if (!rows.length) return empty("No papers match these filters.", action("Clear filters", "clear-filters"));
+  let month = "";
+  return each(rows, p => {
+    const m = monthLabel.format(when(p));
+    const label = /^\d{4}$/.test(p.date) ? p.date + ", month not recorded" : m;
+    const heading = label === month ? "" : `<h2>${esc(label)}</h2>`;
+    month = label;
+    return heading + paperRow(p, p.id === selected);
+  });
 }
-function experiments(){return head("Research execution","Experiment lab","Controlled experimentation, compute management and evidence verification.")+note("<strong>Not connected:</strong> no compute jobs or experiments have been run. This page defines the next implementation layer.")+'<div class="grid cols-3">'+R.agents.filter(a=>a.phase==="execution").slice(0,3).map(agentCard).join("")+'</div><div class="section">'+panel("Experiment lifecycle",'<div class="grid cols-3">'+[{n:"Protocol",d:"Approved hypothesis, budget and baseline"},{n:"Pilot",d:"Small model, smoke test and controlled comparison"},{n:"Validation",d:"Reproduction, ablations and claim review"}].map(x=>'<div class="panel" style="box-shadow:none"><h3>'+x.n+'</h3><p class="small-note" style="margin-top:7px">'+x.d+'</p></div>').join("")+'</div><div class="empty" style="margin-top:16px"><h3>No experiments yet</h3><p>Start by validating and approving a research idea.</p>'+href("ideas","Review idea inventory","primary")+'</div>')+'</div>'}
-function publications(){return head("Scientific publication","Publication studio","Evidence-backed manuscripts, independent peer review and venue preparation.")+note("<strong>Planned:</strong> no manuscript has been generated, no scientific claims have been validated, and no conference submissions have been made.")+'<div class="grid cols-2">'+R.agents.filter(a=>a.phase==="publication").map(agentCard).join("")+'</div><div class="section">'+panel("Manuscript readiness",list(["Validated experiment results and reproducibility report","Verified bibliography and evidence-backed claims","Independent internal review and revisions","Current venue-specific disclosure and formatting requirements","Human authorization before submission"]))+'</div>'}
-const simSteps=[{name:"Research Scout",desc:"Inspect selected source registry (simulation).",agent:"scout"},{name:"Paper Intelligence",desc:"Pass sample paper records to analysis.",agent:"paper-intelligence"},{name:"Topic Intelligence",desc:"Map sample records to seed taxonomy.",agent:"topic-intelligence"},{name:"Gap Discovery",desc:"Prepare an illustrative gap dossier.",agent:"gap-discovery"},{name:"Research Scientist",desc:"Use a candidate hypothesis as a handoff example.",agent:"research-scientist"},{name:"Portfolio Reviewer",desc:"Stop at human review; no novelty clearance.",agent:"portfolio-reviewer"}];
-function runHistory(){
- const r=state.run;
- return head("Agent operations","Run history","Inspect the local orchestration simulation and its handoff sequence.",buttons(r&&r.status==="Running"?"View current run":"Run simulation",r&&r.status==="Running"?"view-run":"run","primary"))+
- note("<strong>Simulation mode:</strong> this demonstrates the agent sequence only. No external research sources or language models are queried during these runs.")+
- (r?'<div class="grid wide-split">'+panel("Current run",'<div class="tags" style="margin-bottom:15px">'+badge(r.status,r.status==="Complete"?"green":"amber")+badge("Simulation")+'<span class="meta">'+esc(new Date(r.started).toLocaleString())+'</span></div><ol class="pipeline">'+simSteps.map((s,i)=>'<li><span class="step-circle '+(i<r.step?"done":i===r.step&&r.status==="Running"?"running":"")+'">'+(i<r.step?"✓":i+1)+'</span><div><h4>'+href("agents/"+s.agent,s.name)+'</h4><p>'+esc(s.desc)+'</p></div></li>').join("")+'</ol><div class="split-actions" style="margin-top:18px">'+(r.status==="Running"?buttons("Pause simulation","pause","secondary"):r.status==="Paused"?buttons("Resume simulation","resume","primary"):"")+'</div>')+panel("Run context",'<div class="list"><div class="list-row"><strong>Workflow</strong><span class="meta">Discovery to review</span></div><div class="list-row"><strong>Research scope</strong><span class="meta">'+esc(r.scope)+'</span></div><div class="list-row"><strong>Selected sources</strong><span class="meta">'+r.sourceIds.length+'</span></div><div class="list-row"><strong>Paper inventory</strong><span class="meta">'+ (r.scope==="All LLM research areas"?R.papers.length:R.papers.filter(p=>p.topics.some(id=>topics[id].name===r.scope)).length) +' matching seed records</span></div><div class="list-row"><strong>External compute</strong><span class="meta">None</span></div><div class="list-row"><strong>Approval</strong>'+badge("Not granted","amber")+'</div></div>')+'</div>':'<div class="empty"><h3>No runs yet</h3><p>Test the workflow handoff sequence using the starter catalog.</p>'+buttons("Run simulation","run","primary")+'</div>')+
- '<div class="section">'+panel("Previous simulations",state.history.length?'<div class="table-wrap"><table class="table"><thead><tr><th>Started</th><th>Workflow</th><th>State</th><th>Mode</th></tr></thead><tbody>'+state.history.slice().reverse().map(x=>'<tr><td>'+esc(new Date(x.started).toLocaleString())+'</td><td>Research discovery</td><td>'+badge(x.status,"green")+'</td><td>Local simulation</td></tr>').join("")+'</tbody></table></div>':'<p class="small-note">Completed simulations will appear here.</p>')+'</div>'
+const countText = () => (hasFilters() ? filteredPapers().length.toLocaleString("en-US") + " of " : "") + R.papers.length.toLocaleString("en-US");
+/* Position among this catalog's papers in the same area, by citations. */
+const areaRank = p => p.topics[0] ? `<div><dt>Rank in ${esc(topics[p.topics[0]].name)}</dt><dd>${rankedPapers(inTopic(p.topics[0])).indexOf(p) + 1}<small> of ${inTopic(p.topics[0]).length}</small></dd></div>` : "";
+function related(p) {
+  const people = q => new Set(Object.values(q.leaders || {}).flat().map(a => a.id)), mine = people(p);
+  const same = rankedPapers(R.papers.filter(q => q !== p && [...people(q)].some(id => mine.has(id)))).slice(0, 3);
+  const near = p.topics[0] ? rankedPapers(inTopic(p.topics[0]).filter(q => q !== p && !same.includes(q))).slice(0, 4) : [];
+  return (same.length ? section("More from these authors", each(same, q => paperRow(q, false, true))) : "") +
+    (near.length ? section(`Most cited in ${topics[p.topics[0]].name}`, each(near, q => paperRow(q, false, true)), link("topics/" + p.topics[0], "See the area")) : "");
 }
-function startRunModal(){if(state.run?.status==="Running"||state.run?.status==="Paused"){go("runs");return}
- modal("Run research workflow",'<p>Demonstrate the six discovery and ideation handoffs using the starter research collection. No live agent network requests are made.</p><div class="form-row"><label>Research scope</label><select class="select" id="scope"><option>All LLM research areas</option>'+R.topics.map(x=>'<option>'+esc(x.name)+'</option>').join("")+'</select></div><p class="small-note">'+sourceCount()+' source entries selected in the registry. The run uses existing sample data, not fresh downloads.</p><div class="split-actions">'+buttons("Start simulation","start-simulation","primary")+buttons("Cancel","close","secondary")+'</div>')
+function reader(p) {
+  if (!p) return '<div class="sec"><p class="mute">Choose a paper to see its details.</p></div>';
+  const linked = R.ideas.filter(i => i.papers.includes(p.id));
+  return `<article>
+    <a class="back" href="#${esc(papersPath(state.filters))}">← Papers</a>
+    <section class="sec"><p class="mute">${marker(p)}${esc(p.venue)}, ${esc(showDate(p))}</p>
+      <h1>${esc(p.title)}</h1><p class="authors">${esc(p.authors)}</p>
+      <div class="actions">${out(p.url, "Read paper", "btn main")}${p.evidenceUrl && p.evidenceUrl !== p.url ? out(p.evidenceUrl, p.citations != null ? "OpenAlex" : "Lab evidence", "btn") : ""}</div></section>
+    ${p.summary ? section("Summary", `<p class="big">${esc(p.summary)}</p>`, "", "From the abstract only. Not a full review.") : ""}
+    ${p.question && p.method ? `<div class="pair">${section("Question", `<p>${esc(p.question)}</p>`)}${section("Method", `<p>${esc(p.method)}</p>`)}</div>` : ""}
+    ${p.citations != null ? `<dl class="facts"><div><dt>Citations</dt><dd>${p.citations.toLocaleString("en-US")}</dd></div>${areaRank(p)}<div><dt>Type</dt><dd>${p.survey ? "Survey" : "Research"}</dd></div></dl>` : ""}
+    ${related(p)}
+    ${section("Details", defs([
+      p.topics.length && ["Research areas", links("topics", p.topics.map(id => topics[id]))],
+      p.topics.length && ["Subtopics", subtopicLinks(p)],
+      ["Qualifying authors", each(p.topics, t => `<details><summary>${esc(topics[t].name)} · ${p.leaders[t].length}</summary>${each(p.leaders[t], a => `<p>${out("https://openalex.org/" + a.id, a.name)} · ${a.score.toLocaleString()} fractional citations</p>`)}</details>`)],
+      ["Sources", links("sources", p.sourceIds.map(id => sources[id])) + (p.sourceRelation ? `<p class="mute small">${esc(p.sourceRelation)}</p>` : "")],
+      ["Publication", `${p.kind === "Indexed work" ? "Indexed by OpenAlex" : esc(p.kind)}${hasVenue(p) ? "" : '<span class="warn">, venue not checked</span>'}${p.dateKind === "proceedings-month" ? '<p class="mute small">The date shown is the proceedings month. Acceptance date is unknown.</p>' : ""}`],
+      p.doi && ["DOI", out("https://doi.org/" + p.doi, p.doi)],
+      p.verifiedOn && ["Record checked", esc(p.verifiedOn)],
+      p.citations != null && ["Data", `OpenAlex, ${esc(R.citationDate)}. Areas and paper types are inferred from titles.`],
+    ]))}
+    ${linked.length ? section("Hypotheses citing this paper", each(linked, ideaMini)) : ""}
+  </article>`;
 }
-function tick(){
- if(state.run?.status!=="Running")return;
- state.run.step++;
- if(state.run.step>=simSteps.length){state.run.step=simSteps.length;state.run.status="Complete";state.history.push({...state.run});put("history",state.history);toast("Simulation complete. Awaiting human review.")}
- put("run",state.run);if(route()[0]==="runs")render();if(state.run.status==="Running")timer=setTimeout(tick,1000)
+const selectedPaper = id => papers[id] || filteredPapers()[0];
+function paperPage(id) {
+  if (id && !papers[id]) return notFound();
+  const p = selectedPaper(id);
+  const used = R.sources.filter(s => inSource(s.id).length);
+  return `<div class="split${id ? " sel" : ""}">
+    <section class="list-pane" aria-label="Paper list">
+      <div class="filters">
+        <h1>Papers <span id="paperCount" class="num" role="status">${countText()}</span></h1>
+        <p class="range-note">Published work by top-cited researchers</p>
+        <input class="field" type="search" id="f-q" data-filter="q" data-k="f-q" placeholder="Title, author, lab or method" aria-label="Filter papers" value="${esc(state.filters.q)}" autocomplete="off">
+        <div class="main-filters">
+          ${select("topic", "All areas", R.topics.map(t => [t.id, t.name]))}
+          ${select("order", "Newest first", [["cited","Most cited"]])}
+        </div>
+        <div id="paper-subtopics">${subtopicPicker(state.filters.topic, state.filters.subtopic, "filter")}</div>
+        <details${["source", "kind", "category", "from", "to"].some(k => state.filters[k]) ? " open" : ""}><summary>More filters</summary>
+          ${select("source", "All sources", used.map(s => [s.id, s.name]))}
+          <div class="main-filters">
+            ${select("category", "Surveys and research", [["survey","Surveys"],["research","Other research"]])}
+            ${select("kind", "All types", [...new Set(R.papers.map(x => x.kind))].map(k => [k, k]))}
+          </div>
+          <div class="dates">${dateFields(state.filters, "filter")}</div>
+          <p class="range-note">${dateHint} Researcher rankings use fractional citations within each area.</p>
+          ${action("Reset all","clear-filters","link")}
+        </details>
+      </div>
+      <div class="rows" id="rows">${paperRows(p?.id)}</div>
+      <p class="keys"><kbd>j</kbd> <kbd>k</kbd> to move through papers</p>
+    </section>
+    <section class="reader" id="reader" aria-label="Paper details">${reader(p)}</section>
+  </div>`;
 }
-function startSim(){let scope=$("#scope")?.value||"All LLM research areas";state.run={id:Date.now(),started:Date.now(),scope,sourceIds:R.sources.filter(s=>state.sourceConfig[s.id]).map(s=>s.id),status:"Running",step:0};put("run",state.run);closeModal();go("runs");clearTimeout(timer);timer=setTimeout(tick,900)}
-function searchModal(){modal("Search ResearchOS",'<input id="globalSearch" class="input" aria-label="Search all research assets" placeholder="Search agents, topics, papers, ideas…" autocomplete="off"><div id="globalResults" style="margin-top:13px"></div>');globalSearch("")}
-function globalSearch(q){const all=[...R.agents.map(a=>({title:a.name,kind:"Agent",id:"agents/"+a.id})),...R.topics.map(t=>({title:t.name,kind:"Research area",id:"topics/"+t.id})),...R.papers.map(p=>({title:p.title,kind:"Paper",id:"papers/"+p.id})),...R.ideas.map(i=>({title:i.title,kind:"Candidate idea",id:"ideas/"+i.id})),...R.sources.map(s=>({title:s.name,kind:"Research source",id:"sources/"+s.id}))];const out=all.filter(x=>x.title.toLowerCase().includes(q.toLowerCase())).slice(0,12);$("#globalResults").innerHTML=out.length?out.map(x=>'<a class="modal-result" href="#'+esc(x.id)+'" data-action="search-result"><strong>'+esc(x.title)+'</strong><small>'+esc(x.kind)+'</small></a>').join(""):'<p class="small-note">No matching item.</p>'}
-function notFound(){return head("ResearchOS","Page not found","Choose another section from the navigation.")}
-function render(){
- let [p,id]=route();p=p||"overview";const names=Object.fromEntries(navGroups.flatMap(x=>x[1].map(([id,ic,n])=>[id,n])));
- const views={overview,agents:()=>id?agentDetail(id):agentDirectory(),workflow,topics:()=>id?topicDetail(id):topicPage(),papers:()=>id?paperDetail(id):paperLibrary(),ideas:()=>id?ideaDetail(id):ideaPage(),sources:()=>id?sourceDetail(id):sourcePage(),experiments,publications,runs:runHistory};
- renderNav(p);$("#breadcrumb").textContent="ResearchOS / "+(names[p]||"Page");$("#main").innerHTML='<div class="page">'+(views[p]||notFound)()+'</div>';document.title=(names[p]||"ResearchOS")+" · ResearchOS";
+/* Filter edits update the list in place so the search box keeps focus and caret. */
+function applyFilters() {
+  history.replaceState(null, "", "#" + papersPath(state.filters));
+  const p = filteredPapers()[0];
+  $(".split").classList.remove("sel");
+  $("#rows").innerHTML = paperRows(p?.id);
+  $("#rows").scrollTop = 0;
+  $("#reader").innerHTML = reader(p);
+  $("#paperCount").textContent = countText();
+  document.querySelectorAll("select[data-filter]").forEach(el => el.classList.toggle("set", !!el.value));
 }
-$("#menuButton").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));$("#runButton").addEventListener("click",startRunModal);$("#searchButton").addEventListener("click",searchModal);
-$("#nav").addEventListener("click",()=>$("#sidebar").classList.remove("open"));window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0);$("#sidebar").classList.remove("open")});
-document.addEventListener("click",e=>{
- const b=e.target.closest("[data-action],[data-phase],[data-idea-filter],[data-source-group]");if(!b)return;
- if(b.dataset.phase){state.phase=b.dataset.phase;render();return}if(b.dataset.ideaFilter){state.ideaStatus=b.dataset.ideaFilter;render();return}if(b.dataset.sourceGroup){state.sourceGroup=b.dataset.sourceGroup;render();return}
- const act=b.dataset.action,id=b.dataset.id;
- if(act==="run")startRunModal();if(act==="view-run")go("runs");if(act==="start-simulation")startSim();if(act==="close")closeModal();if(act==="search-result")closeModal();
- if(act==="source-toggle"){state.sourceConfig[id]=!state.sourceConfig[id];put("sources",state.sourceConfig);render()}
- if(["shortlist","archive","reset-idea"].includes(act)){state.ideaDecisions[id]=act==="shortlist"?"Shortlisted":act==="archive"?"Archived":"Candidate";put("ideas",state.ideaDecisions);render();toast("Local idea status updated.")}
- if(act==="pause"){clearTimeout(timer);state.run.status="Paused";put("run",state.run);render()}
- if(act==="resume"){state.run.status="Running";put("run",state.run);render();clearTimeout(timer);timer=setTimeout(tick,800)}
+function stepPaper(delta) {
+  const rows = filteredPapers(), current = $("#rows [aria-current]")?.dataset.k.slice(2);
+  const next = rows[Math.max(0, Math.min(rows.length - 1, rows.findIndex(p => p.id === current) + delta))];
+  if (!next || next.id === current) return;
+  history.replaceState(null, "", "#papers/" + next.id);
+  render();
+  $("#rows [aria-current]")?.scrollIntoView({block: "nearest"});
+}
+
+/* ---------- Research areas ---------- */
+function topicPage() {
+  const labs = R.sources.filter(x => x.group.endsWith("labs")).length;
+  return head("Research areas", "Explore published papers by top-cited researchers in ten areas. Choose an area to browse its surveys, research papers and authors.") +
+    `<div class="cards">${each(byCoverage(), t => `<a class="sec card" href="#topics/${esc(t.id)}"><div class="sec-head"><h2>${esc(t.name)}</h2><span class="count">${plural(inTopic(t.id).length, "paper")}</span></div><p>${esc(t.description)}</p><p class="mute small">${esc(subtopicOptions(t.id).slice(0,4).map(([name]) => name).join(", "))}</p></a>`)}</div>` +
+    section("Coverage by source", matrix() + '<p class="caveat">Papers can span several areas and institutions. Counts reflect the selected publications.</p>', "", `Papers across ${labs} institutions and OpenAlex. Institution matches may extend beyond the named labs. Select a number to see the papers.`);
+}
+function topList(title, rows) {
+  const top = rankedPapers(rows).slice(0, 20);
+  return section(title, top.length ? `<ol class="ranked">${each(top, p => `<li>${paperRow(p, false, true)}</li>`)}</ol>` : empty("No indexed papers in this period."), `<span class="num">${top.length}</span>`);
+}
+function researcherList(id, rows) {
+  const groups = [true,false].map(survey => {
+    const authors = new Map();
+    for (const p of rows.filter(p => p.survey === survey)) {
+      for (const a of p.leaders[id]) {
+        if (!authors.has(a.id)) authors.set(a.id, {...a, works:[]});
+        authors.get(a.id).works.push(p);
+      }
+    }
+    const sorted = [...authors.values()].sort((a,b) => b.score - a.score || a.name.localeCompare(b.name));
+    return section(survey ? "Survey authors" : "Research authors",
+      each(sorted, a => `<details class="lab-group"><summary>${esc(a.name)} · ${a.score.toLocaleString()} fractional citations</summary>
+      ${out("https://openalex.org/"+a.id,"OpenAlex profile")}${paperList(a.works)}</details>`) || empty("No matching authors."));
+  });
+  return `<p class="caveat">Scores cover the entire area. Expand an author to see papers matching the current filters.</p><div class="rank-grid">${groups.join("")}</div>`;
+}
+function topicResults(id, f) {
+  if (reversed(f)) return empty("From must be on or before To.");
+  const rows = inTopic(id).filter(p => (f.tab !== "surveys" || p.survey) && (f.tab !== "research" || !p.survey) && inRange(p, f) && (!f.subtopic || subtopicsFor(p,id).includes(f.subtopic)));
+  if (!rows.length) return empty("No papers in this period.");
+  if (f.tab === "researchers") return researcherList(id, rows);
+  if (f.view === "latest") return section("Newest first", paperList(rows), String(rows.length));
+  if (f.view === "labs") {
+    const groups = R.sources.filter(s => s.group.endsWith("labs"));
+    const grouped = groups.map(s => [s.name, rows.filter(p => p.sourceIds.includes(s.id))]);
+    grouped.push(["Other sources", rows.filter(p => !p.sourceIds.some(k => sources[k].group.endsWith("labs")))]);
+    return each(grouped.filter(([,pp]) => pp.length), ([name,pp]) =>
+      `<details class="lab-group"><summary>${esc(name)} · ${pp.length}</summary>${paperList(pp)}</details>`);
+  }
+  if (f.tab === "surveys" || f.tab === "research") {
+    const ranked = rankedPapers(rows);
+    return section(f.tab === "surveys" ? "Surveys" : "Research papers",
+      each(ranked, p => paperRow(p, false, true)), String(ranked.length));
+  }
+  const surveys = rows.filter(p => p.survey), other = rows.filter(p => !p.survey);
+  const shown = new Set([surveys,other].flatMap(g => rankedPapers(g).slice(0,20)));
+  const rest = rows.filter(p => !shown.has(p));
+  return `<div class="rank-grid">${topList("Top surveys", surveys)}${topList("Top research papers", other)}</div>` +
+    (rest.length ? section("Remaining papers · newest first", paperList(rest), String(rest.length)) : "");
+}
+function subtopicPills(id, selected) {
+  const options = [["", inTopic(id).length], ...subtopicOptions(id)];
+  return `<div class="subtopic-pills" role="group" aria-label="Quick subtopic filters">
+    ${each(options, ([name, count]) => `<button type="button" data-action="subtopic" data-value="${esc(name)}"
+      data-k="sub-${esc(name)}" aria-pressed="${selected === name}" aria-controls="topic-results">${esc(name || "All")} <span>${count}</span></button>`)}
+  </div>`;
+}
+function topicDetail(id) {
+  const t = topics[id];
+  if (!t) return notFound();
+  const linked = R.ideas.filter(i => i.topic === id);
+  const q = route().query;
+  const f = {tab:q.get("tab") || "overview", subtopic:q.get("subtopic") || "", from:q.get("from") || "", to:q.get("to") || "", view:q.get("view") || "top"};
+  const tabs = [["overview","Overview"],["surveys","Surveys"],["research","Research papers"],["researchers","Researchers"]];
+  const category = {surveys:"survey",research:"research"}[f.tab] || "";
+  const tabLink = ([key,label]) => {
+    const params = new URLSearchParams(Object.entries({...f,tab:key}).filter(([,v])=>v));
+    return `<a href="#topics/${id}?${esc(params.toString())}"${key===f.tab?' aria-current="page"':""}>${label}</a>`;
+  };
+  return `<nav class="area-trail" aria-label="Breadcrumb">${link("overview","Map")} / ${link("topics","Areas")} / ${esc(t.name)}</nav>` +
+    head(t.name, t.description, link(papersPath({topic:id,category,subtopic:f.subtopic,from:f.from,to:f.to}), "Open in reader","btn")) +
+    `<nav class="area-tabs" aria-label="Area views">${each(tabs,tabLink)}</nav>
+    <input type="hidden" data-browse="tab" value="${esc(f.tab)}">
+    ${subtopicPills(id, f.subtopic)}
+    <div class="topic-controls${f.tab==="researchers" ? " authors-view" : ""}">
+    <label hidden>Subtopic${subtopicPicker(id,f.subtopic,"browse")}</label>
+    ${f.tab==="researchers" ? `<input type="hidden" data-browse="view" value="${esc(f.view)}">` : `<label>View<select class="field" data-browse="view">${each([["top","Top cited"],["latest","Newest first"],["labs","By institution"]], ([k,n]) => `<option value="${k}"${f.view===k?" selected":""}>${n}</option>`)}</select></label>`}
+    ${dateFields(f,"browse")}${link("topics/"+id+"?tab="+encodeURIComponent(f.tab),"Reset")}</div>
+    <details class="ranking-note"><summary>Published papers only · How researchers are selected</summary>
+    <p class="caveat">${selectionNote} OpenAlex snapshot from ${R.citationDate}. Paper rankings use total citations. Subtopics and survey labels are inferred from titles. Counts cover the whole area and may overlap. ${dateHint}</p></details>
+    <div id="topic-results">${topicResults(id,f)}</div>` +
+    (f.tab === "overview" && linked.length ? section("Hypotheses", each(linked, ideaMini)) : "");
+}
+
+/* ---------- Ideas ---------- */
+const ideaFacts = i => [["Baseline", i.baseline], ["Measured by", i.metric], ["Pilot", i.compute], ["Main risk", i.risk]];
+function ideaPage() {
+  const rows = R.ideas.filter(i => state.ideaStatus === "all" || ideaStatus(i.id) === state.ideaStatus);
+  return head("Hypotheses", "Illustrative proposals drawn from the catalog. Novelty is unverified, and shortlisting is a planning note that does not approve an experiment.",
+    `<div class="seg" role="group" aria-label="Filter by status">${each(["all", ...STATUSES], s => `<button data-idea-filter="${s}" data-k="i-${s}" aria-pressed="${state.ideaStatus === s}">${s === "all" ? "All" : s}</button>`)}</div>`) +
+    (rows.length ? each(rows, i => `<article class="sec idea"><div class="sec-head"><h2>${link("ideas/" + i.id, i.title, "")}</h2>${decide(i.id)}</div>
+      <p class="big">${esc(i.hypothesis)}</p>
+      <dl class="meta">${each(ideaFacts(i), ([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`)}</dl></article>`) : `<div class="sec">${empty(`No hypotheses are ${state.ideaStatus.toLowerCase()}.`)}</div>`);
+}
+function ideaDetail(id) {
+  const i = ideas[id];
+  if (!i) return notFound();
+  return link("ideas", "← Hypotheses", "back") +
+    `<header class="head"><div><h1>${esc(i.title)}</h1><p class="lead">${esc(i.hypothesis)}</p></div>${decide(id)}</header>
+    <p class="warn">Novelty unverified. A literature review and human approval come before any experiment.</p>
+    <div class="two">${section("Proposed study", defs([...ideaFacts(i).map(([k, v]) => [k, esc(v)]), ["Research area", links("topics", [topics[i.topic]])]]))}
+    ${section("Supporting papers", i.papers.length ? paperList(i.papers.map(x => papers[x])) : empty("No supporting papers meet the current publication and author criteria."))}</div>`;
+}
+
+/* ---------- Sources ---------- */
+function sourcePage() {
+  const on = R.sources.filter(s => state.sourceConfig[s.id]).length;
+  return head("Sources", `Labs, proceedings and indexes behind the catalog. ${on} of ${R.sources.length} are included in simulated runs, and the switches affect nothing else. ACL scans produce a separate review queue before catalog updates.`) +
+    each(GROUPS, g => {
+      const rows = R.sources.filter(x => x.group === g);
+      return rows.length ? section(g, `<table class="tbl src"><thead><tr><th>Source</th><th>Papers</th><th class="r">In simulation</th></tr></thead><tbody>${each(rows, x => {
+        const n = inSource(x.id).length;
+        return `<tr><td>${link("sources/" + x.id, x.name, "name")}<p>${esc(x.desc)}</p></td>
+          <td class="num" data-l="Papers">${n ? link(papersPath({source: x.id}), n) : '<span class="mute">0</span>'}</td>
+          <td class="r" data-l="In simulation"><button class="switch" role="switch" aria-checked="${!!state.sourceConfig[x.id]}" aria-label="Include ${esc(x.name)} in simulated runs" data-action="source-toggle" data-id="${esc(x.id)}" data-k="s-${esc(x.id)}"></button></td></tr>`;
+      })}</tbody></table>`) : "";
+    });
+}
+function sourceDetail(id) {
+  const s = sources[id];
+  if (!s) return notFound();
+  const rows = inSource(id);
+  const lab = s.group.endsWith("labs");
+  const top = new Set(rankedPapers(rows).slice(0,20));
+  const others = lab ? rows.filter(p => !top.has(p)) : rows;
+  const ts = R.topics.map(t => [t, rows.filter(p => p.topics.includes(t.id)).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+  return link("sources", "← Sources", "back") + head(s.name, s.desc + (lab ? " Papers are ordered by OpenAlex citations within this catalog. Affiliations may cover the wider institution." : ""), out(s.url, "Official site", "btn")) +
+    `<div class="two"><div>${lab ? topList("Top papers", rows) : ""}${others.length ? section(lab ? "Remaining papers" : plural(rows.length, "paper"), paperList(others) + venueKey) : ""}${rows.length ? link(papersPath({source:id}), "All " + rows.length + " in reader") : ""}</div>
+    ${section("Research areas", ts.length ? `<ul class="lines">${each(ts, ([t, n]) => `<li style="display:flex;justify-content:space-between">${link("topics/" + t.id, t.name)}<span class="num">${n}</span></li>`)}</ul>` : empty("No coverage yet."))}</div>`;
+}
+
+/* ---------- Agents and workflow ---------- */
+const agentTable = rows => `<table class="tbl agt"><thead><tr><th>Agent</th><th>Produces</th><th>Hands off to</th></tr></thead><tbody>${each(rows, a => `<tr>
+  <td>${link("agents/" + a.id, a.name, "name")}<p>${esc(a.description)}</p></td><td data-l="Produces"><div>${each(a.outputs, o => `<div>${esc(o)}</div>`)}</div></td><td data-l="Hands off to">${links("agents", a.next.map(n => agents[n]))}</td></tr>`)}</tbody></table>`;
+const inPhase = id => R.agents.filter(a => a.phase === id);
+const agentDirectory = () => head("Agents", `${R.agents.length} specified roles, each with fixed inputs, outputs and gates. None are connected to live models.`) +
+  each(R.phases, p => section(p.name, agentTable(inPhase(p.id)), "", p.description));
+function agentDetail(id) {
+  const a = agents[id];
+  if (!a) return notFound();
+  const prev = R.agents.filter(x => x.next.includes(id));
+  const contract = {agent_id: a.id, run_id: "<workflow-run-id>", read_from: a.inputs, write_to: a.outputs, quality_gates: a.gates, execution_status: "planned"};
+  return link("agents", "← Agents", "back") + head(a.name, a.description) +
+    section("At a glance", defs([["Role", esc(a.role)], ["Phase", esc(phases[a.phase].name)],
+      ["Receives from", prev.length ? links("agents", prev) : "Source registry or scan trigger"],
+      ["Hands off to", links("agents", a.next.map(n => agents[n]))],
+      ["Planned tools", esc(a.tools.join(", "))]])) +
+    `<div class="half">${section("Inputs", lines(a.inputs))}${section("Outputs", lines(a.outputs))}</div>
+    <div class="half">${section("Procedure", `<ol class="steps">${each(a.steps, s => `<li><span>${esc(s)}</span></li>`)}</ol>`)}${section("Gates", lines(a.gates))}</div>
+    <details class="sec"><summary>Message contract</summary><pre>${esc(JSON.stringify(contract, null, 2))}</pre><p class="caveat">Illustrative. No live provider is connected.</p></details>`;
+}
+
+/* Drawn from each agent's phase and `next` list, so it stays true to data.js. */
+function workflowGraph() {
+  const X = [1, 300, 650, 970], W = 220, H = 60, STEP = 96, TOP = 40;
+  const pos = {};
+  R.phases.forEach((p, c) => inPhase(p.id).forEach((a, r) => { pos[a.id] = {c, r, x: X[c], y: TOP + r * STEP}; }));
+  const edges = R.agents.flatMap(a => a.next.map(n => [pos[a.id], pos[n]]));
+  const edge = ([a, b]) => {
+    if (a.c === b.c && b.r > a.r) return `<path class="e" marker-end="url(#ah)" d="M${a.x + W / 2} ${a.y + H}V${b.y - 2}"/>`;
+    if (a.c === b.c) {
+      const right = a.c === X.length - 1, x = right ? a.x + W : a.x, bulge = x + (right ? 38 : -38);
+      return `<path class="e back-edge" marker-end="url(#ab)" d="M${x} ${a.y + H / 2}C${bulge} ${a.y + H / 2} ${bulge} ${b.y + H / 2 + 12} ${x + (right ? 2 : -2)} ${b.y + H / 2 + 12}"/>`;
+    }
+    const x1 = a.x + W, y1 = a.y + H / 2, x2 = b.x - 2, y2 = b.y + H / 2 - (b.c > 1 ? 8 : 0), m = (x1 + x2) / 2;
+    return `<path class="e" marker-end="url(#ah)" d="M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}"/>`;
+  };
+  const node = a => { const p = pos[a.id]; return `<a href="#agents/${a.id}" aria-label="${esc(a.name + ", " + a.role)}"><rect x="${p.x}" y="${p.y}" width="${W}" height="${H}" rx="6"/><text x="${p.x + 14}" y="${p.y + 26}">${esc(a.name)}</text><text class="ro" x="${p.x + 14}" y="${p.y + 46}">${esc(a.role)}</text></a>`; };
+  const gate = (x, y, w, rows) => `<g class="gate"><rect x="${x}" y="${y}" width="${w}" height="${rows.length * 18 + 14}" rx="6"/>${each(rows, (t, i) => `<text x="${x + w / 2}" y="${y + 21 + i * 18}">${t}</text>`)}</g>`;
+  const lastCol = inPhase(R.phases[3].id).length, endY = TOP + lastCol * STEP;
+  return `<div class="scroll"><svg class="graph" viewBox="0 0 1240 ${TOP + 3 * STEP + H + 4}" role="group" aria-label="Agent handoffs by phase">
+    <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" style="fill:var(--mute);stroke:none"/></marker><marker id="ab" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" style="fill:var(--acc);stroke:none"/></marker></defs>
+    ${R.phases.map((p, c) => `<text class="ph" x="${X[c]}" y="20">${esc(p.name)}</text>`).join("")}
+    ${each(edges, edge)}<path class="e" marker-end="url(#ah)" d="M${X[3] + W / 2} ${endY - STEP + H}V${endY - 2}"/>
+    ${each(R.agents, node)}${gate(538, TOP + STEP + 5, 74, ["Human", "approval"])}${gate(X[3], endY, W, ["Human authorizes submission"])}
+  </svg></div>`;
+}
+const workflow = () => head("How ResearchOS works", "An orchestrator routes evidence between agents, saves every handoff and stops for a person before compute is spent or a paper is submitted.", action("Run simulation", "run", "btn main")) +
+  section("How agents hand off work", workflowGraph() + `<p class="key"><span><i></i>Handoff</span><span><i class="d"></i>Returned for revision</span><span><i class="g"></i>Human decision</span></p>`, "", "Select an agent to see its inputs, outputs and gates.") +
+  `<div class="half">${section("Review outcomes", defs([["Advance", "Scientific validation passes and an authorized person approves."], ["Revise", "The reviewer finds issues and the originating agent gets structured feedback."], ["Reject", "Evidence is insufficient, novelty is missing, the study is infeasible, or the revision budget is spent."]]))}
+  ${section("What the orchestrator enforces", lines(["Deterministic state transitions", "Structured JSON input and output contracts", "A shared evidence and artifact store", "Bounded revision loops", "Explicit errors, costs and audit trail"]))}</div>
+  <section class="sec"><div class="sec-head"><h2>What is live today</h2></div>${defs([["Live", "The paper map, the library and the submission calendar."], ["Simulated", `The agent workflow. ${link("runs", "Step through a run")}`], ["Not started", `${link("experiments", "Experiments")} and ${link("publications", "publications")}. No compute is connected and nothing has been submitted.`]])}</section>`;
+
+/* ---------- Experiments and publications ---------- */
+const experiments = () => head("Experiments", "No experiments have been run and no compute is connected. This is the process a hypothesis will follow once it is approved.", link("ideas", "Review hypotheses", "btn")) +
+  section("Stages", defs([["Protocol", "Approved hypothesis, budget and baseline."], ["Pilot", "Small model, smoke test and controlled comparison."], ["Validation", "Reproduction, ablations and claim review."]])) +
+  section("Responsible agents", agentTable(inPhase("execution")));
+const publications = () => head("Publications", "No manuscript has been drafted and nothing has been submitted.", link("venues", "See where to submit", "btn")) +
+  section("Required before submission", lines(["Validated experiment results and reproducibility report", "Verified bibliography and evidence-backed claims", "Independent internal review and revisions", "Current venue-specific disclosure and formatting requirements", "Human authorization"])) +
+  section("Responsible agents", agentTable(inPhase("publication")));
+
+/* ---------- Simulated runs ---------- */
+const simSteps = [
+  ["scout", "Inspects the selected sources."],
+  ["paper-intelligence", "Passes catalog records to analysis."],
+  ["topic-intelligence", "Maps records to the taxonomy."],
+  ["gap-discovery", "Prepares an illustrative gap dossier."],
+  ["research-scientist", "Uses an existing hypothesis as the handoff."],
+  ["portfolio-reviewer", "Stops for human review. Novelty is not cleared."],
+];
+function runHistory() {
+  const r = state.run, active = r && r.status !== "Complete";
+  const scoped = r && (r.scope === ALL_SCOPE ? R.papers : R.papers.filter(p => p.topics.some(id => topics[id].name === r.scope)));
+  const control = !active ? action("Run simulation", "run", "btn main") : r.status === "Running" ? action("Pause", "pause") : action("Resume", "resume", "btn main");
+  return head("Runs", "Simulations replay the agent handoffs on catalog data. They query no sources and call no models.", control) +
+    (r ? `<div class="two">${section(r.status === "Complete" ? "Latest run, complete" : `Current run, ${r.status.toLowerCase()}`, `<ol class="steps">${each(simSteps.map((s, i) => [...s, i]), ([id, text, i]) => `<li class="${i < r.step ? "done" : i === r.step ? "now" : "todo"}"><div>${link("agents/" + id, agents[id].name, "")}<p>${esc(text)}</p></div></li>`)}</ol>`)}
+      ${section("Run details", defs([["Started", esc(stamp(r.started))], ["Scope", esc(r.scope)], ["Sources", r.sourceIds.length], ["Matching papers", scoped.length], ["Compute", "None"], ["Human approval", '<span class="warn">Not granted</span>']]))}</div>`
+      : `<div class="sec">${empty("No runs yet. Run a simulation to step through the first six handoffs.")}</div>`) +
+    (state.history.length ? section("Completed runs", `<table class="tbl"><thead><tr><th>Started</th><th>Scope</th><th class="r">Sources</th></tr></thead><tbody>${each(state.history.slice().reverse(), x => `<tr><td>${esc(stamp(x.started))}</td><td>${esc(x.scope)}</td><td class="r num" data-l="Sources">${x.sourceIds?.length ?? ""}</td></tr>`)}</tbody></table>`) : "");
+}
+function startRunDialog() {
+  if (state.run && state.run.status !== "Complete") return go("runs");
+  const n = R.sources.filter(s => state.sourceConfig[s.id]).length;
+  openDialog("Run simulation", `<form class="form" id="runForm"><h2>Run simulation</h2>
+    <p class="mute">Steps through the six discovery and ideation handoffs using the ${R.papers.length} catalog papers and ${plural(n, "selected source")}. Nothing is fetched and no model is called.</p>
+    <label>Research area<select class="field" id="scope"><option>${ALL_SCOPE}</option>${each(R.topics, t => `<option>${esc(t.name)}</option>`)}</select></label>
+    <div class="actions"><button class="btn main" type="submit">Start</button><button class="btn" type="button" data-action="close">Cancel</button></div></form>`);
+}
+function tick() {
+  const r = state.run;
+  if (r?.status !== "Running") return;
+  r.step++;
+  if (r.step >= simSteps.length) {
+    r.step = simSteps.length;
+    r.status = "Complete";
+    state.history.push({...r});
+    put("history", state.history);
+    toast("Simulation complete. Waiting for human review.");
+  }
+  put("run", r);
+  if (route().page === "runs") render();
+  if (r.status === "Running") timer = setTimeout(tick, 1000);
+}
+function startRun(scope) {
+  state.run = {id: Date.now(), started: Date.now(), scope, sourceIds: R.sources.filter(s => state.sourceConfig[s.id]).map(s => s.id), status: "Running", step: 0};
+  put("run", state.run);
+  $("#dialog").close();
+  go("runs");
+  clearTimeout(timer);
+  timer = setTimeout(tick, 900);
+}
+
+/* ---------- Dialog, search, toast ---------- */
+function openDialog(label, html) {
+  const d = $("#dialog");
+  d.setAttribute("aria-label", label);
+  d.innerHTML = html;
+  if (!d.open) d.showModal();
+}
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => { el.hidden = true; }, 3300);
+}
+const searchIndex = [
+  ["Papers", newest(R.papers).map(p => ["papers/" + p.id, p.title, `${venue(p)}, ${firstAuthor(p)}`, paperText(p)])],
+  ["Research areas", R.topics.map(t => ["topics/" + t.id, t.name, "", [t.name, ...t.sub, ...subtopicOptions(t.id).map(([name]) => name)].join(" ")])],
+  ["Hypotheses", R.ideas.map(i => ["ideas/" + i.id, i.title, "", i.title + " " + i.hypothesis])],
+  ["Sources", R.sources.map(s => ["sources/" + s.id, s.name, "", s.name])],
+  ["Where to submit", [...R.venues.open, ...R.venues.expected, ...R.venues.rolling].map(v => ["venues", v.name, v.scope, v.name + " " + v.scope])],
+  ["Agents", R.agents.map(a => ["agents/" + a.id, a.name, "", a.name + " " + a.role])],
+];
+function openSearch() {
+  openDialog("Search", `<input class="pal-in" id="globalSearch" type="text" role="combobox" aria-expanded="true" aria-controls="results" aria-label="Search everything" placeholder="Search papers, labs, topics, agents" autocomplete="off"><div class="results" id="results" role="listbox" aria-label="Results"></div>`);
+  globalSearch("");
+}
+function globalSearch(q) {
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  let n = 0;
+  $("#results").innerHTML = searchIndex.map(([group, rows]) => {
+    const hits = rows.filter(r => words.every(w => r[3].toLowerCase().includes(w))).slice(0, q ? 6 : 3);
+    return hits.length ? `<p>${group}</p>` + each(hits, ([path, title, sub]) => `<a role="option" tabindex="-1" id="opt-${n}" aria-selected="${!n++}" href="#${esc(path)}" data-action="search-result">${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ""}</a>`) : "";
+  }).join("") || "<p>Nothing matches.</p>";
+  pick(0);
+}
+function pick(delta) {
+  const opts = [...document.querySelectorAll("#results [role=option]")];
+  if (!opts.length) return $("#globalSearch").removeAttribute("aria-activedescendant");
+  const next = (opts.findIndex(o => o.ariaSelected === "true") + delta + opts.length) % opts.length;
+  opts.forEach((o, i) => o.setAttribute("aria-selected", i === next));
+  $("#globalSearch").setAttribute("aria-activedescendant", opts[next].id);
+  if (delta) opts[next].scrollIntoView({block: "nearest"});
+}
+
+/* ---------- Render ---------- */
+const NAV = [["overview", "Map"], ["papers", "Papers"], ["venues", "Submit"], ["workflow", "About"]];
+const ABOUT = [["workflow", "How it works"], ["agents", "Agents"], ["ideas", "Hypotheses"], ["sources", "Sources"], ["runs", "Simulation"]];
+const PAGE_NAMES = Object.fromEntries([...NAV, ...ABOUT, ["topics", "Areas"], ["experiments", "Experiments"], ["publications", "Publications"]]);
+const inAbout = page => ABOUT.some(([k]) => k === page) || ["experiments", "publications"].includes(page);
+const navKey = page => page === "topics" ? "overview" : inAbout(page) ? "workflow" : page;
+const WIDE = ["topics", "workflow", "agents", "venues"];
+const notFound = () => head("Page not found", "That link does not match anything in this workspace.", link("overview", "Go home", "btn"));
+const views = {
+  overview: () => homePage(), workflow, experiments, publications, runs: runHistory,
+  papers: paperPage,
+  venues: venuePage,
+  topics: id => id ? topicDetail(id) : topicPage(),
+  ideas: id => id ? ideaDetail(id) : ideaPage(),
+  sources: id => id ? sourceDetail(id) : sourcePage(),
+  agents: id => id ? agentDetail(id) : agentDirectory(),
+};
+function render() {
+  const {page, id, query} = route();
+  if (page === "papers") {
+    if (!id) Object.keys(state.filters).forEach(k => { state.filters[k] = query.get(k) || ""; });
+    else if (papers[id] && !filteredPapers().includes(papers[id])) Object.keys(state.filters).forEach(k => { state.filters[k] = ""; });
+  }
+  const focused = document.activeElement?.dataset?.k, scroll = $("#rows")?.scrollTop;
+  $("#nav").innerHTML = each(NAV, ([key, label]) => `<a href="#${key}"${key === navKey(page) ? ' aria-current="page"' : ""}>${label}</a>`);
+  const view = Object.hasOwn(views, page) ? views[page] : notFound;
+  const html = view(id);
+  const tabs = inAbout(page) && !id ? `<nav class="area-tabs" aria-label="About ResearchOS">${each(ABOUT, ([key, label]) => `<a href="#${key}"${key === page ? ' aria-current="page"' : ""}>${label}</a>`)}</nav>` : "";
+  $("#main").innerHTML = /^<div class="(split|home)/.test(html) ? html : `<div class="page${WIDE.includes(page) ? " wide" : ""}">${tabs}${html}</div>`;
+  startMap();
+  $("#tip").hidden = true;
+  if (scroll && $("#rows")) $("#rows").scrollTop = scroll;
+  if (focused) document.querySelector(`[data-k="${CSS.escape(focused)}"]`)?.focus({preventScroll: true});
+  const name = (id && {papers, topics, ideas, sources, agents}[page]?.[id]) || null;
+  const label = PAGE_NAMES[page] || "Not found";
+  document.title = (name ? name.title || name.name : label) + " · ResearchOS";
+}
+
+/* ---------- Events ---------- */
+$("#searchButton").addEventListener("click", openSearch);
+$("#skip").addEventListener("click", e => { e.preventDefault(); $("#main").focus(); });
+
+let lastPage = route();
+window.addEventListener("hashchange", () => {
+  const next = route();
+  if (lastPage.page === "papers" && !lastPage.id) state.listY = window.scrollY;
+  render();
+  window.scrollTo(0, next.page === "papers" && !next.id && lastPage.page === "papers" ? state.listY : 0);
+  lastPage = next;
 });
-document.addEventListener("input",e=>{if(e.target.id==="globalSearch")globalSearch(e.target.value);if(e.target.id==="paperSearch"){state.paperQuery=e.target.value;const pp=filteredPapers();$("#papersGrid").innerHTML=pp.length?pp.map(paperCard).join(""):'<div class="empty">No matching papers.</div>';$("#paperCount").textContent=pp.length+" of "+R.papers.length+" papers";}});
-document.addEventListener("change",e=>{const filters={topicFilter:"topic",sourceFilter:"paperSource",kindFilter:"paperKind"};if(filters[e.target.id]){state[filters[e.target.id]]=e.target.value;render()}});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();$("#sidebar").classList.remove("open")}if(e.key==="/"&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)){e.preventDefault();searchModal()}});
-$("#overlay").addEventListener("click",e=>{if(e.target===$("#overlay"))closeModal()});
-if(state.run?.status==="Running"){state.run.status="Paused";put("run",state.run)}
-if(!location.hash)location.hash="overview";
+
+document.addEventListener("click", e => {
+  if (e.target === $("#dialog")) return $("#dialog").close();
+  const b = e.target.closest("[data-action],[data-idea-filter]");
+  if (!b) return;
+  if (b.dataset.ideaFilter) { state.ideaStatus = b.dataset.ideaFilter; return render(); }
+  const {action: act, id, status} = b.dataset;
+  if (act === "subtopic") {
+    const picker = $('select[data-browse="subtopic"]');
+    picker.value = b.dataset.value;
+    updateTopicFilters();
+    $('.subtopic-pills [aria-pressed="true"]')?.focus({preventScroll:true});
+    return;
+  }
+  if (act === "run") startRunDialog();
+  if (act === "close" || act === "search-result") $("#dialog").close();
+  if (act === "clear-filters") go("papers");
+  if (act === "source-toggle") { state.sourceConfig[id] = !state.sourceConfig[id]; put("sources", state.sourceConfig); render(); }
+  if (act === "decide") { state.ideaDecisions[id] = status; put("ideas", state.ideaDecisions); render(); toast(`Marked as ${status.toLowerCase()} in this browser.`); }
+  if (act === "pause") { clearTimeout(timer); state.run.status = "Paused"; put("run", state.run); render(); }
+  if (act === "resume") { state.run.status = "Running"; put("run", state.run); render(); clearTimeout(timer); timer = setTimeout(tick, 800); }
+});
+function updateTopicFilters() {
+  const {page,id} = route();
+  const q = new URLSearchParams();
+  document.querySelectorAll("[data-browse]").forEach(el => {
+    if (el.value && el.value !== "top") q.set(el.dataset.browse,el.value);
+  });
+  history.replaceState(null, "", "#" + page + "/" + id + (q.toString() ? "?" + q : ""));
+  render();
+  const active = $('.subtopic-pills [aria-pressed="true"]');
+  if (active) active.parentElement.scrollLeft = active.offsetLeft - active.parentElement.clientWidth / 2 + active.offsetWidth / 2;
+}
+document.addEventListener("change", e => {
+  if (!e.target.dataset.browse) return;
+  updateTopicFilters();
+  document.querySelector('[data-browse="' + e.target.dataset.browse + '"]')?.focus({preventScroll:true});
+});
+document.addEventListener("submit", e => {
+  if (e.target.id === "runForm") { e.preventDefault(); startRun($("#scope").value); }
+});
+document.addEventListener("input", e => {
+  if (e.target.id === "globalSearch") globalSearch(e.target.value);
+  const key = e.target.dataset.filter;
+  if (key) {
+    state.filters[key] = e.target.value;
+    if (key === "topic") {
+      state.filters.subtopic = "";
+      $("#paper-subtopics").innerHTML = subtopicPicker(state.filters.topic, "", "filter");
+    }
+    applyFilters();
+  }
+});
+document.addEventListener("keydown", e => {
+  if (e.target.id === "globalSearch") {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); pick(e.key === "ArrowDown" ? 1 : -1); }
+    if (e.key === "Enter") { e.preventDefault(); $("#results [aria-selected=true]")?.click(); }
+    return;
+  }
+  if (e.key === "Escape") $("#tip").hidden = true;
+  if ($("#dialog").open) return;
+  if (e.key === "k" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); return openSearch(); }
+  if (e.metaKey || e.ctrlKey || e.altKey || ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+  if (e.key === "/") { e.preventDefault(); openSearch(); }
+  if ((e.key === "j" || e.key === "k") && $(".split") && getComputedStyle($(".split")).display === "grid") stepPaper(e.key === "j" ? 1 : -1);
+});
+
+/* Matrix tooltip: names the papers behind a cell. */
+function showTip(e) {
+  const tip = $("#tip"), a = e.target.closest?.("[data-cell]");
+  document.querySelectorAll("#matrix .on").forEach(el => el.classList.remove("on"));
+  if (!a) { tip.hidden = true; return; }
+  const [s, t] = a.dataset.cell.split("|"), hits = inSource(s).filter(p => p.topics.includes(t));
+  a.closest("tr").classList.add("on");
+  document.querySelector(`#matrix [data-col="${CSS.escape(t)}"]`).classList.add("on");
+  tip.innerHTML = `<b>${esc(sources[s].name)}</b>, ${esc(topics[t].name)}<ul>${each(hits.slice(0, 4), p => `<li>${esc(p.title)}</li>`)}</ul>${hits.length > 4 ? `<p class="mute">and ${hits.length - 4} more</p>` : ""}`;
+  tip.hidden = false;
+  const c = a.getBoundingClientRect(), b = tip.getBoundingClientRect();
+  tip.style.left = Math.max(8, Math.min(innerWidth - b.width - 8, c.left + c.width / 2 - b.width / 2)) + "px";
+  tip.style.top = (c.bottom + b.height + 12 > innerHeight ? c.top - b.height - 8 : c.bottom + 8) + "px";
+}
+document.addEventListener("pointerover", showTip);
+document.addEventListener("focusin", showTip);
+window.addEventListener("scroll", () => { $("#tip").hidden = true; }, {passive: true, capture: true});
+
+if (state.run?.status === "Running") { state.run.status = "Paused"; put("run", state.run); }
 render();

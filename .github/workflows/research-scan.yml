@@ -1,0 +1,31 @@
+name: ACL research scan
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 * * 1'
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check catalog and scanner
+        run: |
+          python -m unittest discover -s tests -v
+          python scripts/sync_lab_catalog.py
+          git diff --exit-code -- apps/researchos-web/lab-data.js
+      - name: Collect ACL review candidates
+        run: python scripts/scan_acl.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acl-review
+          path: acl-review.json
+          if-no-files-found: error
