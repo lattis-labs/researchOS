@@ -308,19 +308,19 @@ const paperText = p => [p.title, p.authors, p.venue, p.summary, p.method, p.ques
 const filteredPapers = () => {
   const {q, topic, subtopic, source, kind, category, order} = state.filters;
   if (reversed(state.filters)) return [];
-  const sort = order === "cited" ? rankedPapers : newest;
-  return sort(R.papers.filter(p => inRange(p, state.filters) &&
+  return sortPapers(R.papers.filter(p => inRange(p, state.filters) &&
     (!category || (category === "survey" ? p.survey : !p.survey)) && (!topic || p.topics.includes(topic)) && (!subtopic || subtopicsFor(p, topic).includes(subtopic)) && (!source || p.sourceIds.includes(source)) &&
-    (!kind || p.kind === kind) && (!q || paperText(p).includes(q.trim().toLowerCase()))));
+    (!kind || p.kind === kind) && (!q || paperText(p).includes(q.trim().toLowerCase()))), order || "newest");
 };
-const hasFilters = () => Object.values(state.filters).some(Boolean);
+/* Sorting alone does not narrow the list. */
+const hasFilters = () => Object.entries(state.filters).some(([k, v]) => v && k !== "order");
 const select = (key, label, options) => `<select class="field${state.filters[key] ? " set" : ""}" id="f-${key}" data-filter="${key}" data-k="f-${key}" aria-label="${esc(label)}">
   <option value="">${esc(label)}</option>${each(options, ([v, t]) => `<option value="${esc(v)}"${state.filters[key] === v ? " selected" : ""}>${esc(t)}</option>`)}</select>`;
 const monthLabel = new Intl.DateTimeFormat("en-US", {month: "long", year: "numeric"});
 function paperRows(selected) {
   const rows = filteredPapers();
   if (reversed(state.filters)) return empty("From must be on or before To.", action("Clear filters", "clear-filters"));
-  if (state.filters.order === "cited" && rows.length) return each(rows, p => paperRow(p, p.id === selected, true));
+  if (state.filters.order && rows.length) return each(rows, p => paperRow(p, p.id === selected, true));
   if (!rows.length) return empty("No papers match these filters.", action("Clear filters", "clear-filters"));
   let month = "";
   return each(rows, p => {
@@ -368,18 +368,19 @@ function reader(p) {
 }
 const selectedPaper = id => papers[id] || filteredPapers()[0];
 function paperPage(id) {
-  if (id && !papers[id]) return notFound();
+  if (!id) return libraryPage();
+  if (!papers[id]) return notFound();
   const p = selectedPaper(id);
   const used = R.sources.filter(s => inSource(s.id).length);
-  return `<div class="split${id ? " sel" : ""}">
+  return `<div class="split sel">
     <section class="list-pane" aria-label="Paper list">
       <div class="filters">
         <h1>Papers <span id="paperCount" class="num" role="status">${countText()}</span></h1>
-        <p class="range-note">Published work by top-cited researchers</p>
+        <a class="link to-table" href="#${esc(papersPath(state.filters))}">← Back to table</a>
         <input class="field" type="search" id="f-q" data-filter="q" data-k="f-q" placeholder="Title, author, lab or method" aria-label="Filter papers" value="${esc(state.filters.q)}" autocomplete="off">
         <div class="main-filters">
           ${select("topic", "All areas", R.topics.map(t => [t.id, t.name]))}
-          ${select("order", "Newest first", [["cited","Most cited"]])}
+          ${select("order", "Newest first", SORT_MENU)}
         </div>
         <div id="paper-subtopics">${subtopicPicker(state.filters.topic, state.filters.subtopic, "filter")}</div>
         <details${["source", "kind", "category", "from", "to"].some(k => state.filters[k]) ? " open" : ""}><summary>More filters</summary>
@@ -401,14 +402,24 @@ function paperPage(id) {
 }
 /* Filter edits update the list in place so the search box keeps focus and caret. */
 function applyFilters() {
-  history.replaceState(null, "", "#" + papersPath(state.filters));
+  document.querySelectorAll("select[data-filter]").forEach(el => {
+    const value = state.filters[el.dataset.filter];
+    if (el.dataset.filter === "order" && value && ![...el.options].some(o => o.value === value)) el.add(new Option(SORTS[value][0], value));
+    el.value = value;
+    el.classList.toggle("set", !!value);
+  });
+  if ($("#library")) {
+    history.replaceState(null, "", "#" + papersPath(state.filters));
+    $("#library").innerHTML = libraryTable();
+    $("#paperCount").textContent = libraryCount();
+    return;
+  }
   const p = filteredPapers()[0];
-  $(".split").classList.remove("sel");
+  if (p) history.replaceState(null, "", "#papers/" + p.id);
   $("#rows").innerHTML = paperRows(p?.id);
   $("#rows").scrollTop = 0;
   $("#reader").innerHTML = reader(p);
   $("#paperCount").textContent = countText();
-  document.querySelectorAll("select[data-filter]").forEach(el => el.classList.toggle("set", !!el.value));
 }
 function stepPaper(delta) {
   const rows = filteredPapers(), current = $("#rows [aria-current]")?.dataset.k.slice(2);
@@ -451,6 +462,7 @@ function topicResults(id, f) {
   const rows = inTopic(id).filter(p => (f.tab !== "surveys" || p.survey) && (f.tab !== "research" || !p.survey) && inRange(p, f) && (!f.subtopic || subtopicsFor(p,id).includes(f.subtopic)));
   if (!rows.length) return empty("No papers in this period.");
   if (f.tab === "researchers") return researcherList(id, rows);
+  if (["surveys", "research"].includes(f.tab) && f.view !== "labs") return section(plural(rows.length, f.tab === "surveys" ? "survey" : "research paper"), paperTable(rows, f.order, true));
   if (f.view === "latest") return section("Newest first", paperList(rows), String(rows.length));
   if (f.view === "labs") {
     const groups = R.sources.filter(s => s.group.endsWith("labs"));
@@ -458,11 +470,6 @@ function topicResults(id, f) {
     grouped.push(["Other sources", rows.filter(p => !p.sourceIds.some(k => sources[k].group.endsWith("labs")))]);
     return each(grouped.filter(([,pp]) => pp.length), ([name,pp]) =>
       `<details class="lab-group"><summary>${esc(name)} · ${pp.length}</summary>${paperList(pp)}</details>`);
-  }
-  if (f.tab === "surveys" || f.tab === "research") {
-    const ranked = rankedPapers(rows);
-    return section(f.tab === "surveys" ? "Surveys" : "Research papers",
-      each(ranked, p => paperRow(p, false, true)), String(ranked.length));
   }
   const surveys = rows.filter(p => p.survey), other = rows.filter(p => !p.survey);
   const shown = new Set([surveys,other].flatMap(g => rankedPapers(g).slice(0,20)));
@@ -482,9 +489,11 @@ function topicDetail(id) {
   if (!t) return notFound();
   const linked = R.ideas.filter(i => i.topic === id);
   const q = route().query;
-  const f = {tab:q.get("tab") || "overview", subtopic:q.get("subtopic") || "", from:q.get("from") || "", to:q.get("to") || "", view:q.get("view") || "top"};
+  const f = {tab:q.get("tab") || "overview", subtopic:q.get("subtopic") || "", from:q.get("from") || "", to:q.get("to") || "", view:q.get("view") || "top", order:SORTS[q.get("order")] ? q.get("order") : "cited"};
   const tabs = [["overview","Overview"],["surveys","Surveys"],["research","Research papers"],["researchers","Researchers"]];
-  const category = {surveys:"survey",research:"research"}[f.tab] || "";
+  const category = {surveys:"survey",research:"research"}[f.tab] || "", isTable = !!category;
+  const orders = [["newest", SORTS.newest[0]], ...SORT_MENU];
+  if (!orders.some(([k]) => k === f.order)) orders.push([f.order, SORTS[f.order][0]]);
   const tabLink = ([key,label]) => {
     const params = new URLSearchParams(Object.entries({...f,tab:key}).filter(([,v])=>v));
     return `<a href="#topics/${id}?${esc(params.toString())}"${key===f.tab?' aria-current="page"':""}>${label}</a>`;
@@ -493,10 +502,12 @@ function topicDetail(id) {
     head(t.name, t.description, link(papersPath({topic:id,category,subtopic:f.subtopic,from:f.from,to:f.to}), "Open in reader","btn")) +
     `<nav class="area-tabs" aria-label="Area views">${each(tabs,tabLink)}</nav>
     <input type="hidden" data-browse="tab" value="${esc(f.tab)}">
+    ${f.tab === "overview" ? explainer(id) : ""}
     ${subtopicPills(id, f.subtopic)}
     <div class="topic-controls${f.tab==="researchers" ? " authors-view" : ""}">
     <label hidden>Subtopic${subtopicPicker(id,f.subtopic,"browse")}</label>
-    ${f.tab==="researchers" ? `<input type="hidden" data-browse="view" value="${esc(f.view)}">` : `<label>View<select class="field" data-browse="view">${each([["top","Top cited"],["latest","Newest first"],["labs","By institution"]], ([k,n]) => `<option value="${k}"${f.view===k?" selected":""}>${n}</option>`)}</select></label>`}
+    ${f.tab==="researchers" ? `<input type="hidden" data-browse="view" value="${esc(f.view)}">` : `<label>View<select class="field" data-browse="view">${each(isTable ? [["top","Table"],["labs","By institution"]] : [["top","Top cited"],["latest","Newest first"],["labs","By institution"]], ([k,n]) => `<option value="${k}"${f.view===k?" selected":""}>${n}</option>`)}</select></label>`}
+    ${isTable ? `<label>Sort<select class="field" data-browse="order">${each(orders, ([k,n]) => `<option value="${k}"${f.order===k?" selected":""}>${n}</option>`)}</select></label>` : ""}
     ${dateFields(f,"browse")}${link("topics/"+id+"?tab="+encodeURIComponent(f.tab),"Reset")}</div>
     <details class="ranking-note"><summary>Published papers only · How researchers are selected</summary>
     <p class="caveat">${selectionNote} OpenAlex snapshot from ${R.citationDate}. Paper rankings use total citations. Subtopics and survey labels are inferred from titles. Counts cover the whole area and may overlap. ${dateHint}</p></details>
@@ -937,7 +948,7 @@ const ABOUT = [["workflow", "How it works"], ["agents", "Agents"], ["ideas", "Hy
 const PAGE_NAMES = Object.fromEntries([...NAV, ...ABOUT, ["topics", "Research areas"], ["reviewers", "Call for reviewers"], ["tracker", "Submission tracker"], ["experiments", "Experiments"], ["publications", "Publications"]]);
 const inAbout = page => ABOUT.some(([k]) => k === page) || ["experiments", "publications"].includes(page);
 const navKey = page => ["reviewers", "tracker"].includes(page) ? "venues" : inAbout(page) ? "workflow" : page;
-const WIDE = ["topics", "workflow", "agents", "venues", "reviewers", "researchers", "tracker"];
+const WIDE = ["topics", "workflow", "agents", "venues", "reviewers", "papers", "researchers", "tracker"];
 const notFound = () => head("Page not found", "That link does not match anything in this workspace.", link("overview", "Go home", "btn"));
 const views = {
   overview: () => homePage(), workflow, experiments, publications, runs: runHistory,

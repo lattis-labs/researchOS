@@ -5,3 +5,5 @@ __pycache__/
 
 /acl-review.json
 .venv/
+
+/apps/researchos-web/dist/

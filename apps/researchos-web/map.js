@@ -35,7 +35,7 @@ function areaList(detailed) {
   return `<div class="areas">${each(byCoverage(), t => {
     const rows = inTopic(t.id), top = rankedPapers(rows)[0], surveys = rows.filter(p => p.survey).length;
     const subs = subtopicOptions(t.id).map(([name]) => name).filter(name => name !== "General & other").slice(0, 4);
-    return `<a href="#topics/${esc(t.id)}"><h3>${esc(t.name)}</h3><p>${esc(t.description)}</p>${detailed ? `<span>${plural(rows.length, "paper")}, ${plural(surveys, "survey")}${subs.length ? `. ${esc(subs.join(", "))}` : ""}</span>` : ""}${top ? `<span>Most cited: ${esc(shortName(top) || top.title)}</span>` : ""}</a>`;
+    return `<a href="#topics/${esc(t.id)}"><h3>${esc(t.name)}</h3><p>${esc(EXPLAIN[t.id]?.question || t.description)}</p>${detailed ? `<span>${plural(rows.length, "paper")}, ${plural(surveys, "survey")}${subs.length ? `. ${esc(subs.join(", "))}` : ""}</span>` : ""}${top ? `<span>Most cited: ${esc(shortName(top) || top.title)}</span>` : ""}</a>`;
   })}</div>`;
 }
 
