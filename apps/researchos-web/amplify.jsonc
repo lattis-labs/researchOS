@@ -1,0 +1,14 @@
+{
+  // AWS Amplify build settings. The site is plain files, so there is nothing to install.
+  // The build only copies what the browser needs into dist.
+  "name": "researchos",
+  "deploy": {
+    "install": "echo No packages to install",
+    "build": "mkdir -p dist && cp index.html *.css *.js dist/ && cp -R fonts dist/",
+    "output_directory": "dist"
+  },
+  "env": {
+    "production": {},
+    "preview": {}
+  }
+}
