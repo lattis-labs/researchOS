@@ -1,0 +1,14 @@
+{
+  // AWS Amplify build settings. They match Amplify's defaults on purpose:
+  // deployments from GitHub ran npm install even when another install command was set here.
+  "name": "researchos",
+  "deploy": {
+    "install": "npm install",
+    "build": "npm run build",
+    "output_directory": "dist"
+  },
+  "env": {
+    "production": {},
+    "preview": {}
+  }
+}

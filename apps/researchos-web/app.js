@@ -290,7 +290,7 @@ function subtopicLinks(p) {
 }
 
 /* ---------- Call for reviewers ---------- */
-const submitTabs = page => `<nav class="area-tabs" aria-label="Submit and review">${each([["venues", "Submit a paper"], ["reviewers", "Call for reviewers"]], ([k, n]) => `<a href="#${k}"${k === page ? ' aria-current="page"' : ""}>${n}</a>`)}</nav>`;
+const submitTabs = page => `<nav class="area-tabs" aria-label="Submit and review">${each([["venues", "Submit a paper"], ["tracker", "Submission tracker"], ["reviewers", "Call for reviewers"]], ([k, n]) => `<a href="#${k}"${k === page ? ' aria-current="page"' : ""}>${n}</a>`)}</nav>`;
 function reviewerPage() {
   const row = c => `<article class="venue call" id="call-${esc(c.id)}">
     <div><h3>${esc(c.name)}</h3><p>${esc(c.scope)}</p><div class="venue-tags"><span>${esc(c.role)}</span></div>
@@ -356,7 +356,7 @@ function reader(p) {
     ${section("Details", defs([
       p.topics.length && ["Research areas", links("topics", p.topics.map(id => topics[id]))],
       p.topics.length && ["Subtopics", subtopicLinks(p)],
-      ["Qualifying authors", each(p.topics, t => `<details><summary>${esc(topics[t].name)} · ${p.leaders[t].length}</summary>${each(p.leaders[t], a => `<p>${out("https://openalex.org/" + a.id, a.name)} · ${a.score.toLocaleString()} fractional citations</p>`)}</details>`)],
+      ["Qualifying authors", each(p.topics, t => `<details><summary>${esc(topics[t].name)} · ${p.leaders[t].length}</summary>${each(p.leaders[t], a => `<p>${person(a)} · ${a.score.toLocaleString()} fractional citations</p>`)}</details>`)],
       ["Sources", links("sources", p.sourceIds.map(id => sources[id])) + (p.sourceRelation ? `<p class="mute small">${esc(p.sourceRelation)}</p>` : "")],
       ["Publication", `${p.kind === "Indexed work" ? "Indexed by OpenAlex" : esc(p.kind)}${hasVenue(p) ? "" : '<span class="warn">, venue not checked</span>'}${p.dateKind === "proceedings-month" ? '<p class="mute small">The date shown is the proceedings month. Acceptance date is unknown.</p>' : ""}`],
       p.doi && ["DOI", out("https://doi.org/" + p.doi, p.doi)],
@@ -453,7 +453,7 @@ function researcherList(id, rows) {
     const sorted = [...authors.values()].sort((a,b) => b.score - a.score || a.name.localeCompare(b.name));
     return section(survey ? "Survey authors" : "Research authors",
       each(sorted, a => `<details class="lab-group"><summary>${esc(a.name)} · ${a.score.toLocaleString()} fractional citations</summary>
-      ${out("https://openalex.org/"+a.id,"OpenAlex profile")}${paperList(a.works)}</details>`) || empty("No matching authors."));
+      ${link("researchers/"+a.id,"Research profile")} · ${out("https://openalex.org/"+a.id,"OpenAlex profile")}${paperList(a.works)}</details>`) || empty("No matching authors."));
   });
   return `<p class="caveat">Scores cover the entire area. Expand an author to see papers matching the current filters.</p><div class="rank-grid">${groups.join("")}</div>`;
 }
@@ -513,6 +513,229 @@ function topicDetail(id) {
     <p class="caveat">${selectionNote} OpenAlex snapshot from ${R.citationDate}. Paper rankings use total citations. Subtopics and survey labels are inferred from titles. Counts cover the whole area and may overlap. ${dateHint}</p></details>
     <div id="topic-results">${topicResults(id,f)}</div>` +
     (f.tab === "overview" && linked.length ? section("Hypotheses", each(linked, ideaMini)) : "");
+}
+
+/* ---------- Researchers ---------- */
+/* Built from each paper's qualifying authors, so a profile covers this catalog's papers, not a full publication record.
+   Scores are area-wide fractional citations, the same on every paper in that area. */
+const people = new Map();
+for (const p of R.papers) for (const [t, rows] of Object.entries(p.leaders)) for (const a of rows) {
+  if (!people.has(a.id)) people.set(a.id, {id: a.id, name: a.name, scores: {}, works: []});
+  const r = people.get(a.id);
+  r.scores[t] = a.score;
+  if (!r.works.includes(p)) r.works.push(p);
+}
+for (const r of people.values()) {
+  r.areas = Object.keys(r.scores).sort((a, b) => r.scores[b] - r.scores[a]);
+  r.total = Object.values(r.scores).reduce((s, n) => s + n, 0);
+}
+const allPeople = [...people.values()].sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
+const yearOf = p => Number(dates.get(p)[0].slice(0, 4));
+const person = a => `<a class="link" href="#researchers/${esc(a.id)}">${esc(a.name)}</a>`;
+const tally = values => [...values.reduce((m, v) => m.set(v, (m.get(v) || 0) + 1), new Map())].sort(([a, n], [b, m]) => m - n || String(a).localeCompare(b));
+/* Team members' profiles come from team.js, outside the catalog. Their works can include preprints. */
+const teamPeople = (R.team?.people || []).map(t => {
+  const areas = tally([...t.works.flatMap(w => w.topics), ...(t.focus || [])]).map(([id]) => id);
+  return {...t, team: true, areas, total: t.works.reduce((s, w) => s + (w.citations || 0), 0)};
+});
+const teamById = byId(teamPeople);
+/* The profile's main outside link: OpenAlex when the member has a record there, else the first link they gave. */
+const profileLink = r => r.links?.length ? r.links[0] : ["OpenAlex", "https://openalex.org/" + r.id];
+const findPerson = id => teamById[id] || people.get(id);
+
+/* Which calls suit a researcher's work. Fit is inferred from research areas and title keywords, matched to each call's scope.
+   `topics` lists matching areas, `re` matches titles, and no rule means the call accepts every area. */
+const LANGUAGE = ["reasoning", "post-training", "distillation", "efficiency", "evaluation", "personalization", "retrieval", "agents", "architecture"];
+const VENUE_FIT = {
+  "eacl-srw": {topics: LANGUAGE}, "naacl-srw": {topics: LANGUAGE},
+  wild: {topics: ["agents"]}, sais: {topics: ["agents"], re: /secur|safety|robust|adversarial|trustworth|reliab/i},
+  "hai-health": {re: /health|clinical|medic|patient|physiolog/i}, rbd: {topics: ["retrieval"], re: /tool|memory|skill|workflow/i},
+  aircom: {re: /communit|multilingual|low.resource|cultur|fairness|bias/i}, "iri-short": {topics: ["retrieval"], re: /data integration|information integration|information reuse|data reuse/i},
+  ijcai: {}, icml: {}, "iclr-ws": {}, neurips: {}, tmlr: {},
+  acl: {topics: LANGUAGE}, emnlp: {topics: LANGUAGE}, colm: {topics: LANGUAGE},
+  "sigir-full": {topics: ["retrieval", "personalization"]}, "sigir-short": {topics: ["retrieval", "personalization"]},
+  kdd: {topics: ["personalization", "retrieval"], re: /graph|time series|recommend|data mining/i},
+  colt: {re: /theor|bound|regret|sample complexity|convergence|provabl/i},
+  uai: {re: /uncertain|calibrat|probabilis|bayes|causal|markov decision/i},
+  collas: {topics: ["continual-learning"], re: /lifelong|continual/i},
+  rlj: {re: /reinforcement learning|\bRL\b|RLHF|markov decision/i},
+};
+const fitsVenue = (v, p) => {
+  const rule = VENUE_FIT[v.id];
+  if (!rule) return false;
+  if (!rule.topics && !rule.re) return true;
+  return (rule.topics || []).some(t => p.topics.includes(t)) || !!rule.re?.test(p.title + " " + (p.summary || ""));
+};
+/* Every call a paper could go to: open now, expected later, or rolling. */
+const callList = () => [...openVenues().map(v => ["open", v]), ...R.venues.expected.map(v => ["expected", v]), ...R.venues.rolling.map(v => ["rolling", v])];
+const CALL_ORDER = {open: 0, expected: 1, rolling: 2};
+function venueFit(r) {
+  const order = CALL_ORDER;
+  return callList().map(([status, v]) => ({status, v, works: r.works.filter(p => fitsVenue(v, p))}))
+    .filter(x => x.works.length)
+    .sort((a, b) => b.works.length - a.works.length || order[a.status] - order[b.status] || !!a.v.workshop - !!b.v.workshop ||
+      (a.status === "open" ? closes(nextStep(a.v)[1]) - closes(nextStep(b.v)[1]) : 0));
+}
+function researcherRows(f) {
+  const q = f.q.trim().toLowerCase();
+  const rows = allPeople.filter(r => (!f.area || r.scores[f.area]) && (!q || r.name.toLowerCase().includes(q)));
+  if (!rows.length) return empty("No researchers match.");
+  const sorted = f.area ? rows.slice().sort((a, b) => b.scores[f.area] - a.scores[f.area]) : rows;
+  return `<table class="tbl"><thead><tr><th>Researcher</th><th>Research areas</th><th class="r">Papers</th></tr></thead><tbody>${each(sorted.slice(0, 300), r => `<tr>
+    <td><a class="name" href="#researchers/${esc(r.id)}">${esc(r.name)}</a><p>${Math.round(f.area ? r.scores[f.area] : r.total).toLocaleString("en-US")} fractional citations</p></td>
+    <td data-l="Areas">${esc(r.areas.map(t => topics[t].name).join(", "))}</td><td class="r num" data-l="Papers">${r.works.length}</td></tr>`)}</tbody></table>` +
+    (sorted.length > 300 ? `<p class="caveat">Showing the top 300 of ${sorted.length.toLocaleString("en-US")}. Search by name to find others.</p>` : "");
+}
+const peopleFilters = () => Object.fromEntries(["q", "area"].map(k => [k, route().query.get(k) || ""]));
+function researcherPage() {
+  const f = peopleFilters();
+  const team = teamPeople.length ? section("Our team", `<div class="cards">${each(teamPeople, r => `<a class="sec card" href="#researchers/${esc(r.id)}"><div class="sec-head"><h2>${esc(r.name)}</h2><span class="count">${plural(r.works.length, "work")}</span></div><p>${esc(r.institution || (r.works.length ? "" : "Papers being added"))}</p><p class="mute small">${esc(r.areas.map(t => topics[t].name).join(", "))}</p></a>`)}</div>`, link("tracker", "Submission tracker"), "Profiles, planned submissions and matching calls for each team member.") : "";
+  return head("Researchers", `Our team and the ${allPeople.length.toLocaleString("en-US")} top-cited authors behind the catalog. Open a profile to see their research, recent work and the calls that match it.`) + team +
+    `<div class="topic-controls"><label>Name<input class="field" type="search" data-people="q" data-k="people-q" value="${esc(f.q)}" placeholder="Search researchers" autocomplete="off"></label>
+    <label>Area<select class="field${f.area ? " set" : ""}" data-people="area" data-k="people-area"><option value="">All areas</option>${each(R.topics, t => `<option value="${esc(t.id)}"${f.area === t.id ? " selected" : ""}>${esc(t.name)}</option>`)}</select></label></div>
+    ${teamPeople.length ? '<h2 class="sub-title">Top-cited authors</h2>' : ""}<div id="people">${researcherRows(f)}</div><p class="caveat">${selectionNote}</p>`;
+}
+const countList = rows => `<ul class="lines">${each(rows, ([n, c]) => `<li class="count-row"><span>${n}</span><span class="num mute">${c}</span></li>`)}</ul>`;
+/* Calls matching a researcher's work, one compact line each. */
+function fitSection(r) {
+  const fits = venueFit(r);
+  const line = ({status, v, works}) => {
+    const step = status === "open" && nextStep(v);
+    const when = step ? `${day(step[1])}, ${v.suggested ? "suggested" : v.cutoffUnknown ? "time TBA" : daysLeft(step[1]).toLowerCase()}` : status === "expected" ? `Not announced, last year ${day(v.last)}` : "Rolling";
+    return `<div class="fit"><div>${out(v.url, v.name)}<span class="mute small">${esc(v.scope)}${v.workshop ? " · workshop" : ""}${v.short ? ` · short papers, ${esc(v.short)}` : ""}</span></div>
+      <span class="small${step && closes(step[1]) - Date.now() < 14 * DAY ? " warn" : ""}">${esc(when)}</span><span class="small mute">${plural(works.length, "matching paper")}</span></div>`;
+  };
+  return section("Where this research can be submitted", fits.length ? `<div class="fit-list">${each(fits, line)}</div>` : empty(r.works.length ? "No current call matches these research areas." : "Matching calls appear once papers are added.", link("venues", "See all calls")),
+    link("venues", "All calls"), `Matched to areas, titles and abstracts, most matches first. Confirm scope and eligibility in each call. Dates checked ${day(R.venues.checkedOn, {dateStyle: "long"})}.`);
+}
+/* Why a suggested call fits, and its format, for the venue lists on profiles. */
+const callWhy = s => [s.areas.length && `Covers ${s.areas.map(t => topics[t].name).join(" and ")}`, s.keyword && `mentions “${s.keyword.toLowerCase()}”`].filter(Boolean).join(", ") || "Open to all areas";
+const callLine = (s, notes) => `<div><span>${out(s.v.url, s.v.name)} <span class="mute small">${esc(callWhen(s))}</span></span><span class="mute small">${esc(notes)}</span></div>`;
+/* The best calls for one unpublished paper: most relevant first, with why it fits and format notes. */
+function paperVenues(w) {
+  if (!["Preprint", "Under review", "Project report"].includes(w.kind)) return "";
+  const top = suggestCalls({title: w.title, abstract: w.summary, topics: w.topics}).slice(0, 4);
+  if (!top.length) return "";
+  const reviewed = w.kind === "Under review";
+  const notes = s => { const v = s.v; return [callWhy(s), v.workshop && "workshop", v.short && `short papers, ${v.short}`,
+    /non-archival/i.test(v.note || "") && (reviewed ? "non-archival, so it may take work under review elsewhere" : "non-archival")].filter(Boolean).join(" · "); };
+  return `<details class="fold"><summary>Best venues for this paper · ${top.length}</summary><div class="paper-venues">
+    ${reviewed ? `<p class="small warn">Under review now. Most calls forbid parallel submission, so plan these for after the decision, or pick a non-archival workshop.</p>` : ""}
+    ${each(top, s => callLine(s, notes(s)))}</div></details>`;
+}
+/* Catalog papers closest to a member's work: how many of their reading topics a title touches, then shared areas, then citations.
+   Each topic in the pattern counts once, so "agent" and "agents" are not double-counted. */
+function readingFor(r) {
+  if (!r.reading) return [];
+  const terms = r.reading.split("|").map(t => new RegExp(`\\w*(?:${t})\\w*`, "i"));
+  return R.papers.map(p => ({p, hits: terms.map(re => p.title.match(re)?.[0].toLowerCase()).filter(Boolean), shared: p.topics.filter(t => r.areas.includes(t)).length}))
+    .filter(x => x.hits.length)
+    .sort((a, b) => b.hits.length - a.hits.length || b.shared - a.shared || (b.p.citations || 0) - (a.p.citations || 0)).slice(0, 8);
+}
+const ideaText = i => [i.title, "", i.grounding, "", ...[["Problem", i.problem], ["Hypothesis", i.hypothesis], ["First experiment", i.approach], ["Evaluation", i.evaluation], ["Main risk", i.risk]].map(([k, v]) => `${k}: ${v}`),
+  "", `Areas: ${i.topics.map(t => topics[t]?.name || t).join(", ")}`, "", "Suggested in ResearchOS. Novelty not yet checked."].join("\n");
+async function shareIdea(i) {
+  const text = ideaText(i);
+  if (!navigator.share) return copyText(text);
+  try { await navigator.share({title: i.title, text}); }
+  catch (e) { if (e.name !== "AbortError") copyText(text); }
+}
+function profileIdea(r, i, n) {
+  const calls = suggestCalls({title: i.title, abstract: `${i.problem} ${i.hypothesis}`, topics: i.topics}).slice(0, 3);
+  return `<article class="plan lab-idea" id="idea-${n + 1}">
+    <div class="plan-head"><h3>${n + 1}. ${esc(i.title)}</h3><span class="chips">${each(i.topics, t => `<span>${esc(topics[t].name)}</span>`)}</span></div>
+    <p class="small mute">${esc(i.grounding)}</p>
+    <p class="idea-claim">${esc(i.hypothesis)}</p>
+    <details class="fold"><summary>Problem, first experiment, evaluation and risk</summary>
+      <dl class="defs">${each([["Problem", i.problem], ["First experiment", i.approach], ["Evaluation", i.evaluation], ["Main risk", i.risk]], ([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`)}</dl></details>
+    ${calls.length ? `<details class="fold"><summary>Best venues for this idea · ${calls.length}</summary><div class="paper-venues">${each(calls, s => callLine(s, [callWhy(s), s.v.workshop && "workshop", s.v.short && `short papers, ${s.v.short}`].filter(Boolean).join(" · ")))}</div></details>` : ""}
+    <div class="actions"><button class="btn" data-idea="${esc(r.id)}|${n}" data-do="share">Share</button><button class="btn" data-idea="${esc(r.id)}|${n}" data-do="track">Add to tracker</button></div>
+  </article>`;
+}
+/* Profiles are split into tabs so each view stays short. The tab is in the URL, so a link can open one directly. */
+function profileShell(r, header, tabs, views) {
+  const shown = tabs.filter(([, , n]) => n !== 0);
+  const want = route().query.get("tab") || "overview", active = shown.some(([k]) => k === want) ? want : "overview";
+  const nav = `<nav class="area-tabs profile-tabs" aria-label="Profile sections">${each(shown, ([k, label, n]) =>
+    `<a href="#researchers/${esc(r.id)}${k === "overview" ? "" : "?tab=" + k}"${k === active ? ' aria-current="page"' : ""}>${label}${n ? ` <span class="num">${n}</span>` : ""}</a>`)}</nav>`;
+  return `<nav class="area-trail" aria-label="Breadcrumb">${link("researchers", "Researchers")} / ${esc(r.name)}</nav>` + header + nav + `<div class="profile-view">${views[active]()}</div>`;
+}
+const tabLink = (r, tab, label) => link(`researchers/${r.id}?tab=${tab}`, label);
+const chipLinks = ids => `<span class="chips">${each(ids, t => `<a href="#topics/${esc(t)}">${esc(topics[t].name)}</a>`)}</span>`;
+const factsRow = rows => `<dl class="facts compact">${each(rows, ([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>`;
+function teamDetail(r) {
+  const year = w => Number(w.date.slice(0, 4));
+  const works = r.works.slice().sort((a, b) => b.date.localeCompare(a.date));
+  const ideas = r.ideas || [], reading = readingFor(r);
+  const workRow = w => `<div class="row">${w.url ? `<a class="t" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.title)} <span aria-hidden="true">↗</span></a>` : `<span class="t">${esc(w.title)}</span>`}
+    <span class="m">${esc([w.venue, w.kind, year(w)].join(", "))}${w.citations != null ? cites(w) : ""}${w.authors !== r.name ? " · " + esc(w.authors) : ""}</span>
+    ${w.summary ? `<p class="small">${esc(w.summary)}</p>` : ""}
+    <p class="small row-links">${w.url ? out(w.url, "Open paper") : `<span class="mute">${w.kind === "Under review" ? "Not linked while under double-blind review" : "No link yet"}</span>`}${w.alsoAt ? each(w.alsoAt, ([n, u]) => out(u, "Also on " + n)) : ""}</p>
+    ${paperVenues(w)}</div>`;
+  const brief = w => `<a class="row" href="#researchers/${esc(r.id)}?tab=papers"><span class="t">${esc(w.title)}</span><span class="m">${esc([w.venue, w.kind, year(w)].join(", "))}</span></a>`;
+  const coauthors = tally(works.flatMap(w => w.authors.split(", ").filter(a => a !== r.name)));
+  const years = works.length ? [year(works.at(-1)), year(works[0])] : [];
+  const [site, url] = profileLink(r);
+  const about = [r.role || r.institution, !r.links && `From their OpenAlex record, checked ${day(R.team.checkedOn, {dateStyle: "long"})}`].filter(Boolean).join(". ");
+  const header = head(r.name, about ? about + "." : "Team member.", `<span class="head-links">${each(r.links?.slice(1) || [], ([n, u]) => out(u, n))}${out(url, (r.links ? "" : "Full record on ") + site, "btn")}</span>`) + social("researchers/" + r.id);
+  const noPapers = empty(`${r.name.split(" ")[0]}'s papers haven't been added yet. They aren't in OpenAlex, Semantic Scholar or arXiv, so they're added from PDFs.`);
+  return profileShell(r, header, [["overview", "Overview"], ["papers", "Papers", works.length], ["ideas", "Ideas", ideas.length], ["reading", "Reading", reading.length], ["submit", "Submit"]], {
+    overview: () => factsRow([["Works", works.length], ["Citations", works.some(w => w.citations != null) ? r.total.toLocaleString("en-US") : "–"], ["Years", !years.length ? "–" : years[0] === years[1] ? years[0] : years.join("–")], ["Ideas", ideas.length]]) +
+      `<div class="two"><div>
+        ${section("Latest work", works.length ? each(works.slice(0, 3), brief) : noPapers, works.length > 3 ? tabLink(r, "papers", `All ${works.length}`) : "")}
+        ${ideas.length ? section("Ideas to work on", each(ideas, (i, n) => `<a class="row" href="#researchers/${esc(r.id)}?tab=ideas"><span class="t">${n + 1}. ${esc(i.title)}</span><span class="m">${esc(i.grounding)}</span></a>`), tabLink(r, "ideas", "Open ideas")) : ""}
+      </div><div>
+        ${section("Research areas", r.areas.length ? chipLinks(r.areas) : `<p class="mute">Added with their papers.</p>`)}
+        ${r.interests ? section("Interests", `<span class="chips">${each(r.interests, x => `<span>${esc(x)}</span>`)}</span>`) : ""}
+        ${works.length ? section("Where the work appears", countList(tally(works.map(w => w.venue)).map(([n, c]) => [esc(n), c]))) : ""}
+        ${coauthors.length ? section("Collaborators", countList(coauthors.map(([n, c]) => [esc(n), plural(c, "work")]))) : ""}
+        ${r.service ? section("Academic service", `<ul class="lines">${each(r.service, x => `<li>${esc(x)}</li>`)}</ul>`) : ""}
+      </div></div>`,
+    papers: () => section("Papers", works.length ? each(works, workRow) : noPapers, `<span class="num">${works.length}</span>`, "Newest first. Open “Best venues” under a paper to see where it could go."),
+    ideas: () => section("Ideas to work on", each(ideas, (i, n) => profileIdea(r, i, n)), "",
+      `Written by Claude from ${r.name.split(" ")[0]}'s own papers. Novelty is unverified, so check the literature before starting.`),
+    reading: () => section("Papers to read next", each(reading, ({p, hits}) => paperRow(p, false, true).replace("</a>", `<span class="m">Related: ${esc(hits.join(", "))}</span></a>`)), "",
+      "Top-cited catalog papers closest to this work, by topic words in the title and shared research areas."),
+    submit: () => section("Planned submissions", `<div data-plans="${esc(r.id)}"></div>`, `<button class="btn main" data-plan="new" data-researcher="${esc(r.id)}">Add a paper</button>`, "Shared with the team through GitHub.") + fitSection(r),
+  });
+}
+function researcherDetail(id) {
+  if (teamById[id]) return teamDetail(teamById[id]);
+  const r = people.get(id);
+  if (!r) return notFound();
+  const works = rankedPapers(r.works);
+  const latest = Math.max(...works.map(yearOf));
+  const current = newest(works.filter(p => yearOf(p) >= latest - 1));
+  const earlier = works.filter(p => !current.includes(p));
+  const focus = tally(works.flatMap(p => p.topics.flatMap(t => subtopicsFor(p, t)))).filter(([n]) => n !== "General & other");
+  const recentFocus = tally(current.flatMap(p => p.topics.flatMap(t => subtopicsFor(p, t)))).filter(([n]) => n !== "General & other");
+  /* An author can qualify in several areas of one paper, so count each paper once per collaborator. */
+  const uniqueCo = tally(works.flatMap(p => [...new Set(Object.values(p.leaders).flat().map(a => a.id))].filter(x => x !== id)))
+    .map(([aid, n]) => [people.get(aid), n]).sort(([a, n], [b, m]) => m - n || b.total - a.total).slice(0, 10);
+  const citations = works.reduce((s, p) => s + (p.citations || 0), 0);
+  const years = [Math.min(...works.map(yearOf)), latest];
+  const header = head(r.name, `Works in ${r.areas.map(t => topics[t].name).join(", ")}. This profile covers ${plural(works.length, "published paper")} in the catalog, not a complete record.`, out("https://openalex.org/" + r.id, "Full record on OpenAlex", "btn")) + social("researchers/" + r.id);
+  return profileShell(r, header, [["overview", "Overview"], ["papers", "Papers", works.length], ["submit", "Submit"]], {
+    overview: () => factsRow([["Papers here", works.length], ["Citations", citations.toLocaleString("en-US")], ["Years", years[0] === years[1] ? years[0] : years.join("–")]]) +
+      `<div class="two"><div>
+        ${section("Current research", (recentFocus.length ? `<p>Recent focus: ${esc(recentFocus.slice(0, 5).map(([n]) => n).join(", "))}.</p>` : "") + each(current.slice(0, 3), p => paperRow(p, false, true)), works.length > 3 ? tabLink(r, "papers", `All ${works.length}`) : "", `Papers from ${latest - 1}–${latest}, their newest in the catalog.`)}
+        ${focus.length ? section("Research themes", `<span class="chips">${each(focus.slice(0, 8), ([n]) => `<span>${esc(n)}</span>`)}</span>`, "", "Subtopics inferred from paper titles.") : ""}
+      </div><div>
+        ${section("Research areas", `<ul class="lines">${each(r.areas, t => `<li class="count-row">${link("topics/" + t + "?tab=researchers", topics[t].name)}<span class="num mute">${Math.round(r.scores[t]).toLocaleString("en-US")}</span></li>`)}</ul>`, "", "Fractional citations in each area.")}
+        ${section("Published in", countList(tally(works.map(venue)).map(([n, c]) => [esc(n), c])))}
+        ${uniqueCo.length ? section("Frequent collaborators", countList(uniqueCo.slice(0, 6).map(([a, n]) => [person(a), plural(n, "paper")])), "", "Among top-cited authors in the catalog.") : ""}
+      </div></div>`,
+    papers: () => section("Current research", each(current, p => paperRow(p, false, true)), `<span class="num">${current.length}</span>`) +
+      (earlier.length ? section("Earlier research", each(earlier, p => paperRow(p, false, true)), `<span class="num">${earlier.length}</span>`, "Most cited first.") : ""),
+    submit: () => fitSection(r),
+  });
+}
+function updatePeople() {
+  const f = Object.fromEntries([...document.querySelectorAll("[data-people]")].map(el => [el.dataset.people, el.value]));
+  const q = new URLSearchParams(Object.entries(f).filter(([, v]) => v)).toString();
+  history.replaceState(null, "", "#researchers" + (q ? "?" + q : ""));
+  $("#people").innerHTML = researcherRows(f);
+  document.querySelectorAll("select[data-people]").forEach(el => el.classList.toggle("set", !!el.value));
 }
 
 /* ---------- Ideas ---------- */
@@ -689,6 +912,8 @@ function toast(msg) {
 }
 const searchIndex = [
   ["Papers", newest(R.papers).map(p => ["papers/" + p.id, p.title, `${venue(p)}, ${firstAuthor(p)}`, paperText(p)])],
+  ["Researchers", [...teamPeople, ...allPeople].map(r => ["researchers/" + r.id, r.name, r.areas.map(t => topics[t].name).join(", "), r.name])],
+  ["Models", allModels().map(m => ["models?q=" + encodeURIComponent(m.name), m.name, `${m.company} · ${archName(m.arch)}`, [m.name, m.company, m.arch, ...m.features].join(" ")])],
   ["Research areas", R.topics.map(t => ["topics/" + t.id, t.name, "", [t.name, ...t.sub, ...subtopicOptions(t.id).map(([name]) => name)].join(" ")])],
   ["Hypotheses", R.ideas.map(i => ["ideas/" + i.id, i.title, "", i.title + " " + i.hypothesis])],
   ["Sources", R.sources.map(s => ["sources/" + s.id, s.name, "", s.name])],
@@ -697,7 +922,7 @@ const searchIndex = [
   ["Agents", R.agents.map(a => ["agents/" + a.id, a.name, "", a.name + " " + a.role])],
 ];
 function openSearch() {
-  openDialog("Search", `<input class="pal-in" id="globalSearch" type="text" role="combobox" aria-expanded="true" aria-controls="results" aria-label="Search everything" placeholder="Search papers, labs, topics, agents" autocomplete="off"><div class="results" id="results" role="listbox" aria-label="Results"></div>`);
+  openDialog("Search", `<input class="pal-in" id="globalSearch" type="text" role="combobox" aria-expanded="true" aria-controls="results" aria-label="Search everything" placeholder="Search papers, researchers, labs, topics" autocomplete="off"><div class="results" id="results" role="listbox" aria-label="Results"></div>`);
   globalSearch("");
 }
 function globalSearch(q) {
@@ -719,18 +944,21 @@ function pick(delta) {
 }
 
 /* ---------- Render ---------- */
-const NAV = [["overview", "Map"], ["topics", "Areas"], ["papers", "Papers"], ["venues", "Submit"], ["workflow", "About"]];
+const NAV = [["overview", "Map"], ["topics", "Areas"], ["papers", "Papers"], ["researchers", "Researchers"], ["models", "Models"], ["venues", "Submit"], ["workflow", "About"]];
 const ABOUT = [["workflow", "How it works"], ["agents", "Agents"], ["ideas", "Hypotheses"], ["sources", "Sources"], ["runs", "Simulation"]];
-const PAGE_NAMES = Object.fromEntries([...NAV, ...ABOUT, ["topics", "Research areas"], ["reviewers", "Call for reviewers"], ["experiments", "Experiments"], ["publications", "Publications"]]);
+const PAGE_NAMES = Object.fromEntries([...NAV, ...ABOUT, ["topics", "Research areas"], ["reviewers", "Call for reviewers"], ["tracker", "Submission tracker"], ["experiments", "Experiments"], ["publications", "Publications"]]);
 const inAbout = page => ABOUT.some(([k]) => k === page) || ["experiments", "publications"].includes(page);
-const navKey = page => page === "reviewers" ? "venues" : inAbout(page) ? "workflow" : page;
-const WIDE = ["topics", "workflow", "agents", "venues", "reviewers", "papers"];
+const navKey = page => ["reviewers", "tracker"].includes(page) ? "venues" : inAbout(page) ? "workflow" : page;
+const WIDE = ["topics", "workflow", "agents", "venues", "reviewers", "papers", "researchers", "tracker", "models"];
 const notFound = () => head("Page not found", "That link does not match anything in this workspace.", link("overview", "Go home", "btn"));
 const views = {
   overview: () => homePage(), workflow, experiments, publications, runs: runHistory,
   papers: paperPage,
   venues: venuePage,
   reviewers: reviewerPage,
+  researchers: id => id ? researcherDetail(id) : researcherPage(),
+  tracker: () => trackerPage(),
+  models: () => modelsPage(),
   topics: id => id ? topicDetail(id) : topicPage(),
   ideas: id => id ? ideaDetail(id) : ideaPage(),
   sources: id => id ? sourceDetail(id) : sourcePage(),
@@ -750,15 +978,27 @@ function render() {
   $("#main").innerHTML = /^<div class="(split|home)/.test(html) ? html : `<div class="page${WIDE.includes(page) ? " wide" : ""}">${tabs}${html}</div>`;
   startMap();
   startCommunity();
+  startTracker();
   $("#tip").hidden = true;
   if (scroll && $("#rows")) $("#rows").scrollTop = scroll;
   if (focused) document.querySelector(`[data-k="${CSS.escape(focused)}"]`)?.focus({preventScroll: true});
-  const name = (id && {papers, topics, ideas, sources, agents}[page]?.[id]) || null;
+  const name = (id && (page === "researchers" ? findPerson(id) : {papers, topics, ideas, sources, agents}[page]?.[id])) || null;
   const label = PAGE_NAMES[page] || "Not found";
   document.title = (name ? name.title || name.name : label) + " · ResearchOS";
 }
 
 /* ---------- Events ---------- */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-idea]");
+  if (!b) return;
+  const [pid, n] = b.dataset.idea.split("|"), r = teamById[pid], idea = r?.ideas?.[Number(n)];
+  if (!idea) return;
+  if (b.dataset.do === "share") shareIdea(idea);
+  if (b.dataset.do === "track") {
+    if (!gh.token) return connectDialog();
+    planDialog({researcher: r.id, title: idea.title, abstract: `${idea.problem} ${idea.hypothesis}`, topics: idea.topics, status: "Idea", venue: ""});
+  }
+});
 $("#searchButton").addEventListener("click", openSearch);
 $("#skip").addEventListener("click", e => { e.preventDefault(); $("#main").focus(); });
 
@@ -766,8 +1006,11 @@ let lastPage = route();
 window.addEventListener("hashchange", () => {
   const next = route();
   if (lastPage.page === "papers" && !lastPage.id) state.listY = window.scrollY;
+  state.profileY = window.scrollY;
   render();
-  window.scrollTo(0, next.page === "papers" && !next.id && lastPage.page === "papers" ? state.listY : 0);
+  /* Switching tabs on the same profile keeps the tab bar where it was instead of jumping to the top. */
+  const tabs = next.page === "researchers" && next.id && next.id === lastPage.id && $(".profile-tabs");
+  window.scrollTo(0, tabs ? Math.min(state.profileY ?? 0, tabs.offsetTop - 72) : next.page === "papers" && !next.id && lastPage.page === "papers" ? state.listY : 0);
   lastPage = next;
 });
 
@@ -813,6 +1056,7 @@ document.addEventListener("submit", e => {
 });
 document.addEventListener("input", e => {
   if (e.target.id === "globalSearch") globalSearch(e.target.value);
+  if (e.target.dataset.people) return updatePeople();
   const key = e.target.dataset.filter;
   if (key) {
     state.filters[key] = e.target.value;

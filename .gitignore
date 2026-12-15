@@ -4,3 +4,6 @@ __pycache__/
 .env
 
 /acl-review.json
+.venv/
+
+/apps/researchos-web/dist/
