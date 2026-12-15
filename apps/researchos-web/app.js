@@ -922,6 +922,7 @@ const searchIndex = [
   ["Agents", R.agents.map(a => ["agents/" + a.id, a.name, "", a.name + " " + a.role])],
 ];
 function openSearch() {
+  closeNavigation();
   openDialog("Search", `<input class="pal-in" id="globalSearch" type="text" role="combobox" aria-expanded="true" aria-controls="results" aria-label="Search everything" placeholder="Search papers, researchers, labs, topics" autocomplete="off"><div class="results" id="results" role="listbox" aria-label="Results"></div>`);
   globalSearch("");
 }
@@ -945,6 +946,37 @@ function pick(delta) {
 
 /* ---------- Render ---------- */
 const NAV = [["overview", "Map"], ["topics", "Areas"], ["papers", "Papers"], ["researchers", "Researchers"], ["models", "Models"], ["venues", "Submit"], ["workflow", "About"]];
+const navIcons = {
+  researchers: '<circle cx="8" cy="6" r="3"/><path d="M2 17v-1a6 5 0 0 1 12 0v1M14 3a3 3 0 0 1 0 6m1 3q3 1 3 5"/>',
+  models: '<path d="m10 2 8 4.5v7L10 18l-8-4.5v-7zM2 6.5l8 4.5 8-4.5M10 11v7"/>',
+  overview: '<circle cx="5" cy="6" r="2.5"/><circle cx="15" cy="4" r="2"/><circle cx="12" cy="15" r="2.5"/><path d="m7.5 5.5 5.5-1M6.5 8l4 5M14.5 6l-2 6.5"/>',
+  topics: '<rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/>',
+  papers: '<path d="M4 2h8l4 4v12H4zM12 2v4h4M7 10h6M7 13h4"/>',
+  venues: '<path d="M10 13V2m-4 4 4-4 4 4M3 12v5h14v-5"/>',
+  workflow: '<circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.3"/>'
+};
+const primaryNav = $("#nav");
+primaryNav.innerHTML = each(NAV, ([key, label]) =>
+  `<a href="#${key}"><svg aria-hidden="true" viewBox="0 0 20 20" width="19" height="19">${navIcons[key]}</svg>${label}</a>`);
+
+// Native popovers handle outside clicks, Escape and keyboard focus on small screens.
+const mobileNav = matchMedia("(max-width: 860px)");
+function syncNavigation() {
+  if (mobileNav.matches) primaryNav.setAttribute("popover", "auto");
+  else primaryNav.removeAttribute("popover");
+}
+function closeNavigation() {
+  if (primaryNav.popover && primaryNav.matches(":popover-open")) primaryNav.hidePopover();
+}
+syncNavigation();
+mobileNav.addEventListener("change", syncNavigation);
+primaryNav.addEventListener("click", event => {
+  if (mobileNav.matches && event.target.closest("a") && !event.metaKey && !event.ctrlKey) {
+    closeNavigation();
+    $("#main").focus({preventScroll: true});
+  }
+});
+
 const ABOUT = [["workflow", "How it works"], ["agents", "Agents"], ["ideas", "Hypotheses"], ["sources", "Sources"], ["runs", "Simulation"]];
 const PAGE_NAMES = Object.fromEntries([...NAV, ...ABOUT, ["topics", "Research areas"], ["reviewers", "Call for reviewers"], ["tracker", "Submission tracker"], ["experiments", "Experiments"], ["publications", "Publications"]]);
 const inAbout = page => ABOUT.some(([k]) => k === page) || ["experiments", "publications"].includes(page);
@@ -971,7 +1003,10 @@ function render() {
     else if (papers[id] && !filteredPapers().includes(papers[id])) Object.keys(state.filters).forEach(k => { state.filters[k] = ""; });
   }
   const focused = document.activeElement?.dataset?.k, scroll = $("#rows")?.scrollTop;
-  $("#nav").innerHTML = each(NAV, ([key, label]) => `<a href="#${key}"${key === navKey(page) ? ' aria-current="page"' : ""}>${label}</a>`);
+  for (const anchor of primaryNav.children) {
+    if (anchor.hash === "#" + navKey(page)) anchor.setAttribute("aria-current", "page");
+    else anchor.removeAttribute("aria-current");
+  }
   const view = Object.hasOwn(views, page) ? views[page] : notFound;
   const html = view(id);
   const tabs = inAbout(page) && !id ? `<nav class="area-tabs" aria-label="About ResearchOS">${each(ABOUT, ([key, label]) => `<a href="#${key}"${key === page ? ' aria-current="page"' : ""}>${label}</a>`)}</nav>` : "";
@@ -1004,6 +1039,7 @@ $("#skip").addEventListener("click", e => { e.preventDefault(); $("#main").focus
 
 let lastPage = route();
 window.addEventListener("hashchange", () => {
+  closeNavigation();
   const next = route();
   if (lastPage.page === "papers" && !lastPage.id) state.listY = window.scrollY;
   state.profileY = window.scrollY;
