@@ -1,6 +1,6 @@
 {
   "AWSTemplateFormatVersion": "2010-09-09",
-  "Description": "ResearchOS QA preview role using the existing GitHub OIDC provider",
+  "Description": "ResearchOS dedicated QA app role using the existing GitHub OIDC provider",
   "Resources": {
     "PreviewRole": {
       "Type": "AWS::IAM::Role",
@@ -38,28 +38,28 @@
                     "amplifygen3:ListEnvironments"
                   ],
                   "Resource": {
-                    "Fn::Sub": "arn:${AWS::Partition}:amplifygen3:${AWS::Region}:${AWS::AccountId}:app/researchos"
+                    "Fn::Sub": "arn:${AWS::Partition}:amplifygen3:${AWS::Region}:${AWS::AccountId}:app/qa-researchos"
                   }
                 },
                 {
                   "Effect": "Allow",
                   "Action": "amplifygen3:GetEnvironment",
                   "Resource": {
-                    "Fn::Sub": "arn:${AWS::Partition}:amplifygen3:${AWS::Region}:${AWS::AccountId}:app/researchos/environment/preview"
+                    "Fn::Sub": "arn:${AWS::Partition}:amplifygen3:${AWS::Region}:${AWS::AccountId}:app/qa-researchos/environment/production"
                   }
                 },
                 {
                   "Effect": "Allow",
                   "Action": "amplifygen3:CreateDeployment",
                   "Resource": {
-                    "Fn::Sub": "arn:${AWS::Partition}:amplifygen3:${AWS::Region}:${AWS::AccountId}:app/researchos/environment/preview"
+                    "Fn::Sub": "arn:${AWS::Partition}:amplifygen3:${AWS::Region}:${AWS::AccountId}:app/qa-researchos/environment/production"
                   }
                 },
                 {
                   "Effect": "Allow",
                   "Action": "amplifygen3:GetDeployment",
                   "Resource": {
-                    "Fn::Sub": "arn:${AWS::Partition}:amplifygen3:${AWS::Region}:${AWS::AccountId}:app/researchos/environment/preview/deployment/*"
+                    "Fn::Sub": "arn:${AWS::Partition}:amplifygen3:${AWS::Region}:${AWS::AccountId}:app/qa-researchos/environment/production/deployment/*"
                   }
                 },
                 {

@@ -2,12 +2,15 @@
 
 GitHub Actions checks both Python suites, catalog consistency, JavaScript syntax and ZIP packaging on pull requests to `qa` and `main` and on pushes to both branches. The deploy job only runs for protected branch pushes in the original repository after tests pass. It uses the tested ZIP from that run and skips superseded commits. Pull requests receive no AWS credentials.
 
-## QA preview
+## Dedicated QA app
 
-1. Confirm the existing researchos app has a shared preview environment in us-west-2 and the Basic plan has capacity. Check who can view preview data.
-2. Create a separate CloudFormation stack named `researchos-qa-deploy` in us-west-2 using [the QA template](researchos-qa-iam.json). It reuses the existing GitHub provider. Keep the production stack unchanged.
-3. Set the Actions repository variable `AMPLIFY_QA_ROLE_ARN` to the stack output `QaDeployRoleArn`. Then set `AMPLIFY_QA_ENABLED` to `true`. QA uses the same AMPLIFY_REGION as production. Missing or disabled QA settings leave tests available. To release after enabling, rerun all jobs on the latest qa push.
-4. Open feature PRs against qa. Merging replaces the shared preview when enabled. Verify the preview, then open a qa → main PR for independent approval. Use merge commits for promotions and sync main back into qa through a PR when needed to keep branches current. Direct PRs to main remain possible under the existing review rules.
+Both apps use their own production environment, which provides the stable app hostname. The qa branch can deploy only to qa-researchos. The main branch continues to use researchos.
+
+1. Verify Basic plan capacity and access requirements in us-west-2. The new static site may be publicly accessible. Use a clean directory in CloudShell and run `aws amplifygen3 app create --name qa-researchos --region us-west-2 --role-permissions-mode scoped`. Leave Git integration disconnected. AWS assigns the hostname on first deployment and may add a suffix.
+2. Before merging the workflow change, update the existing researchos-qa-deploy CloudFormation stack in us-west-2 with [the QA template](researchos-qa-iam.json). Keep the PreviewRole logical ID so the role ARN stays the same. The policy replaces write access to the old preview environment with access to qa-researchos. Leave the production stack alone.
+3. Verify AMPLIFY_QA_ROLE_ARN matches the QaDeployRoleArn output and AMPLIFY_QA_ENABLED is true. Merge into qa and check the Actions summary. A failed setup can be retried by rerunning all jobs on the latest qa push.
+4. Verify the QA site before opening a qa to main PR. The original preview may still receive independent native Amplify Git builds. Disable those triggers in the original app if no longer needed.
+5. To roll back, restore the prior QA stack template and revert the routing change through a QA PR. The prior preview environment is retained.
 
 ## Production configuration
 
@@ -37,6 +40,6 @@ To pause releases, set `AMPLIFY_DEPLOY_ENABLED` to `false` and check any deploym
 
 Bookmark the **Open ResearchOS in production** link in the GitHub Actions summary. The job reads the production environment URL from Amplify after deploying. Individual release URLs stay pinned to one build. Keep automatic promotion enabled in Amplify so the stable URL follows successful releases. See [Amplify traffic routing](https://docs.aws.amazon.com/amplify/latest/userguide/deploy-your-app-serving-traffic.html).
 
-## Shared QA link
+## QA link
 
-After a qa push, open the GitHub Actions run summary and bookmark **Open ResearchOS in preview**. The shared preview address follows the active preview deployment. Individual build and PR links point to different deployments. To retrieve the current environment URL directly in AWS CloudShell, run `aws amplifygen3 env get --app researchos --env preview --region us-west-2` and read the URL field.
+Use the URL confirmed by the deployment summary. To check the assigned hostname and active deployment directly, run `aws amplifygen3 env get --app qa-researchos --env production --region us-west-2` in AWS CloudShell.
