@@ -61,7 +61,7 @@ jobs:
           if [[ "$GITHUB_REF" == refs/heads/main && "$PRODUCTION_ENABLED" == true ]]; then
             echo "target=production" >> "$GITHUB_OUTPUT"
           elif [[ "$GITHUB_REF" == refs/heads/qa && "$QA_ENABLED" == true ]]; then
-            echo "target=preview" >> "$GITHUB_OUTPUT"
+            echo "target=qa" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: steps.route.outputs.target != ''
@@ -77,7 +77,7 @@ jobs:
       github.event_name == 'push' && github.ref_protected &&
       github.repository == 'lattis-labs/researchOS' &&
       ((github.ref == 'refs/heads/main' && needs.test.outputs.target == 'production') ||
-       (github.ref == 'refs/heads/qa' && needs.test.outputs.target == 'preview'))
+       (github.ref == 'refs/heads/qa' && needs.test.outputs.target == 'qa'))
     env:
       ROLE_ARN: ${{ vars[github.ref == 'refs/heads/main' && 'AMPLIFY_DEPLOY_ROLE_ARN' || 'AMPLIFY_QA_ROLE_ARN'] }}
       TARGET: ${{ needs.test.outputs.target }}
@@ -121,17 +121,23 @@ jobs:
               -v "$RUNNER_TEMP/researchos.zip:/tmp/researchos.zip:ro" \
               "$AWS_CLI_IMAGE" amplifygen3 "$@"
           }
-          amplify_cli app get --app researchos --output json >/dev/null
-          amplify_cli deploy --app researchos --env "$TARGET" --prebuilt /tmp/researchos.zip
+          case "$GITHUB_REF" in
+            refs/heads/qa) app=qa-researchos ;;
+            refs/heads/main) app=researchos ;;
+            *) exit 1 ;;
+          esac
+          amplify_cli app get --app "$app" --output json >/dev/null
+          amplify_cli deploy --app "$app" --env production --prebuilt /tmp/researchos.zip
           for attempt in {1..6}; do
             sleep 5
-            info=$(amplify_cli env get --app researchos --env "$TARGET") || continue
+            info=$(amplify_cli env get --app "$app" --env production) || continue
             url=$(awk '$1 == "URL:" {print $2; exit}' <<< "$info")
-            # The environment URL comes from env get. Both preview and release hosts use "--".
-            if [[ "$TARGET" == preview && "$url" =~ ^https://preview-[a-z0-9-]+--researchos\.amplify\.app/?$ ]] ||
-               [[ "$TARGET" == production && "$url" =~ ^https://researchos\.amplify\.app/?$ ]]; then
+            if [[ "${url%/}" == "https://$app.amplify.app" ]]; then
               echo "$TARGET environment: $url"
               echo "### [Open ResearchOS in $TARGET]($url)" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            elif [[ "$url" =~ ^https://[a-z0-9-]+\.amplify\.app/?$ && "$url" != *--* ]]; then
+              echo "::warning::Amplify assigned $url instead of https://$app.amplify.app. Verify the hostname before sharing."
               exit 0
             fi
           done
