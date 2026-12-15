@@ -27,7 +27,7 @@ const yearsIn = p => {
 };
 const mapState = {q: "", source: "", type: "", dots: [], drawn: false};
 const mapMatch = p => (!mapState.source || p.sourceIds.includes(mapState.source)) && (!mapState.type || (mapState.type === "survey") === !!p.survey) &&
-  (!mapState.q || paperText(p).includes(mapState.q.trim().toLowerCase()));
+  (!mapState.q || paperKeywords(mapState.q).every(word=>paperText(p).includes(word)));
 const mapFiltered = () => !!(mapState.q.trim() || mapState.source || mapState.type);
 
 /* One row per area. The Areas page also lists paper counts and common subtopics. */
@@ -71,7 +71,7 @@ function drawMap() {
   if (!box) return;
   const W = box.clientWidth, small = W < 760;
   const gutter = small ? 0 : 196, laneH = small ? 74 : 64, top = 34, head = small ? 18 : 0;
-  const lanes = byCoverage().filter(t => inTopic(t.id).length);
+  const lanes = byCoverage().filter(t => R.papers.some(p=>p.topics[0]===t.id));
   const H = top + lanes.length * laneH + 10;
   const end = Math.max(...R.papers.map(p => yearsIn(p))), last = Math.floor(end) + 1;
   const early = small ? 30 : 74, x0 = gutter + early, x1 = W - (small ? 8 : 20);
@@ -117,7 +117,7 @@ function drawMap() {
   box.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="Papers by date and research area. Use Papers for the same collection as a list.">
     ${each(years, y => `<line class="grid" x1="${X(y)}" x2="${X(y)}" y1="${top - 8}" y2="${H}"/><text class="yr" x="${(X(y) + X(y + 1)) / 2}" y="16">${small ? "’" + String(y).slice(2) : y}</text>`)}
     <text class="yr" x="${gutter + early / 2}" y="16">${small ? "Pre" : "Earlier"}</text>
-    ${each(lanes, t => { const i = lanes.indexOf(t), y = top + i * laneH; return `${i ? `<line class="lane" x1="0" x2="${W}" y1="${y}" y2="${y}"/>` : ""}<a class="lane-name" href="#topics/${esc(t.id)}"><text x="0" y="${small ? y + 15 : y + laneH / 2 - 2}">${esc(t.name)}</text>${small ? "" : `<text class="n" x="0" y="${y + laneH / 2 + 17}">${plural(inTopic(t.id).length, "paper")}</text>`}</a>`; })}
+    ${each(lanes, t => { const i = lanes.indexOf(t), y = top + i * laneH; return `${i ? `<line class="lane" x1="0" x2="${W}" y1="${y}" y2="${y}"/>` : ""}<a class="lane-name" href="#topics/${esc(t.id)}"><text x="0" y="${small ? y + 15 : y + laneH / 2 - 2}">${esc(t.name)}</text>${small ? "" : `<text class="n" x="0" y="${y + laneH / 2 + 17}">${plural(R.papers.filter(p=>p.topics[0]===t.id).length, "paper")}</text>`}</a>`; })}
     <g id="dots"${animate ? ' class="enter"' : ""}>${each(placed, (d, i) => `<circle data-i="${i}" class="${d.p.survey ? "survey" : ""}" cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="${d.r.toFixed(1)}"${animate ? ` style="animation-delay:${Math.round((d.x - gutter) / (W - gutter) * 900)}ms"` : ""}/>`)}</g>
     <g id="names"${animate ? ' class="enter"' : ""}>${each(labels, l => `<text data-i="${placed.indexOf(l.d)}" x="${l.x.toFixed(1)}" y="${(l.y + 4.5).toFixed(1)}">${esc(l.text)}</text>`)}</g>
   </svg>`;

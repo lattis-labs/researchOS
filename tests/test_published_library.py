@@ -24,6 +24,40 @@ class PublishedLibraryTests(unittest.TestCase):
             self.assertNotRegex((p["venue"] + p["url"]).lower(), "arxiv|techrxiv|preprint|ssrn|qeios")
             self.assertTrue(all(p["leaders"][t] for t in p["topics"]))
 
+    def test_recent_search_coverage(self):
+        script = (ROOT / "apps/researchos-web/lab-data.js").read_text()
+        recent = json.loads(script.split("window.RS.recent = ")[1].split(";\n")[0])
+        expected = {p["id"]: p["topics"] for p in self.raw
+                    if p["date"][:4] in {"2025", "2026"} and p["topics"]
+                    and eligible(p, self.evidence.get(p["id"][3:]))}
+        self.assertEqual(len(recent), len(expected))
+        self.assertEqual({p["id"]: p["topics"] for p in recent}, expected)
+        self.assertTrue(any(not p["leaders"] for p in recent))
+        self.assertTrue(all(p["authors"] for p in recent))
+
+    def test_all_published_area_coverage(self):
+        script = (ROOT / "apps/researchos-web/lab-data.js").read_text()
+        visible = {p["id"]: p for group in ("papers", "recent", "archive")
+                   for p in json.loads(script.split(f"window.RS.{group} = ")[1].split(";\n")[0])}
+        expected = {p["id"]: p["topics"] for p in self.raw
+                    if p["topics"] and eligible(p, self.evidence.get(p["id"][3:]))}
+        self.assertEqual({k: p["topics"] for k, p in visible.items()}, expected)
+        sdft = visible["oa-W7125915072"]
+        self.assertIn("Self-distillation", sdft["methods"])
+        self.assertTrue({"continual-learning", "distillation"} <= set(sdft["topics"]))
+        self.assertEqual(sdft["url"], "https://proceedings.mlr.press/v306/shenfeld26a.html")
+        self.assertIn("continual-learning", visible["oa-W7224536374"]["topics"])
+        self.assertIn("continual-learning", visible["oa-W2560647685"]["topics"])
+        self.assertFalse(any("10.48550" in p["url"] for p in visible.values()))
+
+    def test_openreview_requires_verified_venue(self):
+        p = next(p for p in self.raw if p["url"].startswith("https://openreview.net/forum?")
+                 and p["id"][3:] in self.evidence and p["kind"] == "Indexed work")
+        r = self.evidence[p["id"][3:]]
+        self.assertTrue(eligible(p, r))
+        self.assertFalse(eligible(p, dict(r, venue="Unverified workshop")))
+        self.assertFalse(eligible(p, dict(r, isPublished=False)))
+
     def test_fail_closed(self):
         p = next(p for p in self.raw if p["id"] == self.rows[0]["id"])
         r = self.evidence[p["id"][3:]]

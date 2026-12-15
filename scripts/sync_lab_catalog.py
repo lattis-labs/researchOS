@@ -45,6 +45,11 @@ for paper in indexed:
         raise ValueError(f"Invalid OpenAlex metadata for {paper['id']}")
 publication_data = json.loads((ROOT / "registry/publications.json").read_text(encoding="utf8"))
 selected = select_library(indexed, publication_data["works"])
+published = select_library(indexed, publication_data["works"], all_published=True)
+recent = [p for p in published if p["date"][:4] in ("2025", "2026")]
+# Keep the ranked sample for the map. Include every published topic in search and Areas.
+covered = {p["id"]: p["topics"] for p in selected + recent}
+archive = [p for p in published if covered.get(p["id"]) != p["topics"]]
 if not selected:
     raise ValueError("No eligible publications. Check publication evidence before regenerating.")
 LABS.append(dict(id="openalex", group="Indexes", name="OpenAlex",
@@ -56,7 +61,9 @@ output = (
     + json.dumps(LABS, ensure_ascii=False)
     + ");\n"
     "window.RS.papers = " + json.dumps(selected, ensure_ascii=False) + ";\n"
+    "window.RS.recent = " + json.dumps(recent, ensure_ascii=False) + ";\n"
+    "window.RS.archive = " + json.dumps(archive, ensure_ascii=False) + ";\n"
     "window.RS.ideas.forEach(i => {i.papers = i.papers.filter(id => window.RS.papers.some(p => p.id === id));});\n"
 )
 (ROOT / "apps/researchos-web/lab-data.js").write_text(output, encoding="utf-8")
-print(f"Generated catalog: {len(selected)} published papers by top-cited authors")
+print(f"Generated catalog: {len(published)} published papers, {len(selected)} in the author-ranked map")
