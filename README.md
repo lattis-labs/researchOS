@@ -12,6 +12,8 @@ Lattis Labs' research operating system for literature intelligence, ideation, ex
 | `registry/acl-papers.json` | Reviewed ACL long papers added through the scan process |
 | `scripts/scan_acl.py` | ACL Anthology XML scanner and review report |
 | `apps/researchos-web/map.js` | Home page: the interactive paper map |
+| `apps/researchos-web/community.js` | Sharing, WhatsApp and GitHub discussions. Set the repository, WhatsApp group invite and public site address at the top |
+| `apps/researchos-web/reviewers.js` | Open calls for reviewers, maintained by hand from official pages |
 | `apps/researchos-web/venues.js` | Conference deadlines for the Where to submit page, maintained by hand from official calls |
 | `packages/agent-runtime/` | Python reference implementation of the orchestrator and test fixtures |
 | `scripts/sync_lab_catalog.py` | Regenerates the frontend catalog from registry JSON |

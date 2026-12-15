@@ -136,9 +136,9 @@ const openVenues = () => R.venues.open.filter(v => closes(paperDue(v)) > Date.no
 const daysLeft = d => { const n = Math.floor((closes(d) - Date.now()) / DAY); return n < 1 ? "Last day" : `${plural(n, "day")} left`; };
 function venueRow(v) {
   const [, date] = nextStep(v);
-  return `<article class="venue">
+  return `<article class="venue" id="call-${esc(v.id)}">
     <div class="date"><b>${esc(day(date))}</b><span>${v.suggested ? "Suggested" : v.cutoffUnknown ? "Time TBA" : daysLeft(date)}</span></div>
-    <div><h3>${esc(v.name)}</h3><div class="venue-tags">${v.ca ? "<span>California</span>" : ""}${v.workshop ? "<span>Workshop</span>" : ""}${v.short ? `<span>Short paper${v.short === true ? "" : " · " + esc(v.short)}</span>` : ""}</div><p>${esc(v.scope)}</p><p>${esc(v.place)}, ${esc(v.dates)}</p>${v.note ? `<p class="warn">${esc(v.note)}</p>` : ""}<div class="venue-links">${out(v.url, v.suggested ? "Workshop guidance" : "Call for papers")}${v.schedule ? out(v.schedule,"Dates") : ""}${v.submit ? out(v.submit,"Submit") : ""}</div></div>
+    <div><h3>${esc(v.name)}</h3><div class="venue-tags">${v.ca ? "<span>California</span>" : ""}${v.workshop ? "<span>Workshop</span>" : ""}${v.short ? `<span>Short paper${v.short === true ? "" : " · " + esc(v.short)}</span>` : ""}</div><p>${esc(v.scope)}</p><p>${esc(v.place)}, ${esc(v.dates)}</p>${v.note ? `<p class="warn">${esc(v.note)}</p>` : ""}<div class="venue-links">${out(v.url, v.suggested ? "Workshop guidance" : "Call for papers")}${v.schedule ? out(v.schedule,"Dates") : ""}${v.submit ? out(v.submit,"Submit") : ""}</div>${social("venues/" + v.id)}</div>
     <dl>${each([...v.steps, ["Decision", v.decision]], ([k, d]) => `<div${closes(d) < Date.now() ? ' class="past"' : ""}><dt>${esc(k)}</dt><dd>${esc(day(d))}</dd></div>`)}</dl>
   </article>`;
 }
@@ -157,14 +157,14 @@ function venuePage() {
   const all = openVenues();
   const matches = keys => all.filter(v => keys.every(k => v[k]));
   const open = matches(active), months = [...new Set(open.map(v => monthOf(nextStep(v)[1])))];
-  const simple = (v, side) => `<article class="venue simple"><div><h3>${esc(v.name)}</h3><div class="venue-tags">${v.ca ? "<span>California</span>" : ""}${v.workshop ? "<span>Workshop</span>" : ""}${v.short ? `<span>Short paper${v.short === true ? "" : " · " + esc(v.short)}</span>` : ""}</div><p>${esc(v.scope)}</p></div><div><p>${esc(v.known)}</p>${out(v.url, "Website")}</div>${side}</article>`;
+  const simple = (v, side) => `<article class="venue simple" id="call-${esc(v.id)}"><div><h3>${esc(v.name)}</h3><div class="venue-tags">${v.ca ? "<span>California</span>" : ""}${v.workshop ? "<span>Workshop</span>" : ""}${v.short ? `<span>Short paper${v.short === true ? "" : " · " + esc(v.short)}</span>` : ""}</div><p>${esc(v.scope)}</p></div><div><p>${esc(v.known)}</p>${out(v.url, "Website")}${social("venues/" + v.id)}</div>${side}</article>`;
   const filters = each(options, ([k,label]) => {
     const on = active.includes(k);
     const keys = on ? active.filter(x => x !== k) : [...active,k];
     const path = "venues" + (keys.length ? "?" + keys.map(x => x+"=1").join("&") : "");
     return `<a href="#${esc(path)}" class="venue-filter${on?" active":""}" aria-label="${on?"Remove":"Add"} ${label} filter">${on?"✓ ":""}${label} <span>${matches([...active,k]).length}</span></a>`;
   });
-  return head("Where to submit", `AI conferences and workshops with submission dates in the next six months. Checked ${day(R.venues.checkedOn, {dateStyle: "long"})}. Deadlines use 23:59 Anywhere on Earth unless marked otherwise. Confirm details with the organizers.`) +
+  return submitTabs("venues") + head("Where to submit", `AI conferences and workshops with submission dates in the next six months. Checked ${day(R.venues.checkedOn, {dateStyle: "long"})}. Deadlines use 23:59 Anywhere on Earth unless marked otherwise. Confirm details with the organizers.`, groupLink()) +
     `<nav class="venue-filters" aria-label="Combine venue filters"><a href="#venues" class="venue-filter${active.length?"":" active"}">All <span>${all.length}</span></a>${filters}</nav>` +
     (open.length ? section("Six months at a glance", monthStrip(open, active.length ? [] : R.venues.expected)) : empty("No matching calls in the next six months.", link("venues","Show all"))) +
     each(months, m => section(m, each(open.filter(v => monthOf(nextStep(v)[1]) === m), v => venueRow(v)))) +
@@ -289,6 +289,20 @@ function subtopicLinks(p) {
     link(papersPath({topic:id, subtopic}), subtopic))}</span>`);
 }
 
+/* ---------- Call for reviewers ---------- */
+const submitTabs = page => `<nav class="area-tabs" aria-label="Submit and review">${each([["venues", "Submit a paper"], ["reviewers", "Call for reviewers"]], ([k, n]) => `<a href="#${k}"${k === page ? ' aria-current="page"' : ""}>${n}</a>`)}</nav>`;
+function reviewerPage() {
+  const row = c => `<article class="venue call" id="call-${esc(c.id)}">
+    <div><h3>${esc(c.name)}</h3><p>${esc(c.scope)}</p><div class="venue-tags"><span>${esc(c.role)}</span></div>
+      <dl class="plain"><div><dt>Looking for</dt><dd>${esc(c.needs)}</dd></div><div><dt>Timing</dt><dd>${esc(c.when)}</dd></div></dl>
+      <div class="venue-links">${out(c.url, "Official page")}</div>${social("reviewers/" + c.id)}</div>
+    ${out(c.apply, "Sign up", "btn main")}</article>`;
+  const {calls, checkedOn} = R.reviewers;
+  return submitTabs("reviewers") + head("Call for reviewers", `Venues asking for reviewers now. Every form was open on ${day(checkedOn, {dateStyle: "long"})}, and none gives a closing date, so apply early.`, groupLink()) +
+    section("Open to graduate researchers", each(calls.filter(c => c.entry), row), "", "A good place to start reviewing.") +
+    section("For published researchers", each(calls.filter(c => !c.entry), row), "", "These ask for a record of papers at major venues.");
+}
+
 /* ---------- Papers ---------- */
 const paperText = p => [p.title, p.authors, p.venue, p.summary, p.method, p.question, ...p.topics.flatMap(id => subtopicsFor(p,id)), ...p.sourceIds.map(id => sources[id].name)].join(" ").toLowerCase();
 const filteredPapers = () => {
@@ -334,7 +348,7 @@ function reader(p) {
     <a class="back" href="#${esc(papersPath(state.filters))}">← Papers</a>
     <section class="sec"><p class="mute">${marker(p)}${esc(p.venue)}, ${esc(showDate(p))}</p>
       <h1>${esc(p.title)}</h1><p class="authors">${esc(p.authors)}</p>
-      <div class="actions">${out(p.url, "Read paper", "btn main")}${p.evidenceUrl && p.evidenceUrl !== p.url ? out(p.evidenceUrl, p.citations != null ? "OpenAlex" : "Lab evidence", "btn") : ""}</div></section>
+      <div class="actions">${out(p.url, "Read paper", "btn main")}${p.evidenceUrl && p.evidenceUrl !== p.url ? out(p.evidenceUrl, p.citations != null ? "OpenAlex" : "Lab evidence", "btn") : ""}</div>${social("papers/" + p.id)}</section>
     ${p.summary ? section("Summary", `<p class="big">${esc(p.summary)}</p>`, "", "From the abstract only. Not a full review.") : ""}
     ${p.question && p.method ? `<div class="pair">${section("Question", `<p>${esc(p.question)}</p>`)}${section("Method", `<p>${esc(p.method)}</p>`)}</div>` : ""}
     ${p.citations != null ? `<dl class="facts"><div><dt>Citations</dt><dd>${p.citations.toLocaleString("en-US")}</dd></div>${areaRank(p)}<div><dt>Type</dt><dd>${p.survey ? "Survey" : "Research"}</dd></div></dl>` : ""}
@@ -408,8 +422,8 @@ function stepPaper(delta) {
 /* ---------- Research areas ---------- */
 function topicPage() {
   const labs = R.sources.filter(x => x.group.endsWith("labs")).length;
-  return head("Research areas", "Explore published papers by top-cited researchers in ten areas. Choose an area to browse its surveys, research papers and authors.") +
-    `<div class="cards">${each(byCoverage(), t => `<a class="sec card" href="#topics/${esc(t.id)}"><div class="sec-head"><h2>${esc(t.name)}</h2><span class="count">${plural(inTopic(t.id).length, "paper")}</span></div><p>${esc(t.description)}</p><p class="mute small">${esc(subtopicOptions(t.id).slice(0,4).map(([name]) => name).join(", "))}</p></a>`)}</div>` +
+  return head("Research areas", "Ten areas of language model research. Open one for its surveys, research papers and leading authors.") +
+    `<section class="sec"><div class="band-head"><h2>Start with an area</h2></div>${areaList(true)}</section>` +
     section("Coverage by source", matrix() + '<p class="caveat">Papers can span several areas and institutions. Counts reflect the selected publications.</p>', "", `Papers across ${labs} institutions and OpenAlex. Institution matches may extend beyond the named labs. Select a number to see the papers.`);
 }
 function topList(title, rows) {
@@ -475,7 +489,7 @@ function topicDetail(id) {
     const params = new URLSearchParams(Object.entries({...f,tab:key}).filter(([,v])=>v));
     return `<a href="#topics/${id}?${esc(params.toString())}"${key===f.tab?' aria-current="page"':""}>${label}</a>`;
   };
-  return `<nav class="area-trail" aria-label="Breadcrumb">${link("overview","Map")} / ${link("topics","Areas")} / ${esc(t.name)}</nav>` +
+  return `<nav class="area-trail" aria-label="Breadcrumb">${link("topics","Research areas")} / ${esc(t.name)}</nav>` +
     head(t.name, t.description, link(papersPath({topic:id,category,subtopic:f.subtopic,from:f.from,to:f.to}), "Open in reader","btn")) +
     `<nav class="area-tabs" aria-label="Area views">${each(tabs,tabLink)}</nav>
     <input type="hidden" data-browse="tab" value="${esc(f.tab)}">
@@ -667,7 +681,8 @@ const searchIndex = [
   ["Research areas", R.topics.map(t => ["topics/" + t.id, t.name, "", [t.name, ...t.sub, ...subtopicOptions(t.id).map(([name]) => name)].join(" ")])],
   ["Hypotheses", R.ideas.map(i => ["ideas/" + i.id, i.title, "", i.title + " " + i.hypothesis])],
   ["Sources", R.sources.map(s => ["sources/" + s.id, s.name, "", s.name])],
-  ["Where to submit", [...R.venues.open, ...R.venues.expected, ...R.venues.rolling].map(v => ["venues", v.name, v.scope, v.name + " " + v.scope])],
+  ["Where to submit", [...R.venues.open, ...R.venues.expected, ...R.venues.rolling].map(v => ["venues/" + v.id, v.name, v.scope, v.name + " " + v.scope])],
+  ["Call for reviewers", R.reviewers.calls.map(c => ["reviewers/" + c.id, c.name, c.role, c.name + " reviewer review " + c.scope])],
   ["Agents", R.agents.map(a => ["agents/" + a.id, a.name, "", a.name + " " + a.role])],
 ];
 function openSearch() {
@@ -693,17 +708,18 @@ function pick(delta) {
 }
 
 /* ---------- Render ---------- */
-const NAV = [["overview", "Map"], ["papers", "Papers"], ["venues", "Submit"], ["workflow", "About"]];
+const NAV = [["overview", "Map"], ["topics", "Areas"], ["papers", "Papers"], ["venues", "Submit"], ["workflow", "About"]];
 const ABOUT = [["workflow", "How it works"], ["agents", "Agents"], ["ideas", "Hypotheses"], ["sources", "Sources"], ["runs", "Simulation"]];
-const PAGE_NAMES = Object.fromEntries([...NAV, ...ABOUT, ["topics", "Areas"], ["experiments", "Experiments"], ["publications", "Publications"]]);
+const PAGE_NAMES = Object.fromEntries([...NAV, ...ABOUT, ["topics", "Research areas"], ["reviewers", "Call for reviewers"], ["experiments", "Experiments"], ["publications", "Publications"]]);
 const inAbout = page => ABOUT.some(([k]) => k === page) || ["experiments", "publications"].includes(page);
-const navKey = page => page === "topics" ? "overview" : inAbout(page) ? "workflow" : page;
-const WIDE = ["topics", "workflow", "agents", "venues"];
+const navKey = page => page === "reviewers" ? "venues" : inAbout(page) ? "workflow" : page;
+const WIDE = ["topics", "workflow", "agents", "venues", "reviewers"];
 const notFound = () => head("Page not found", "That link does not match anything in this workspace.", link("overview", "Go home", "btn"));
 const views = {
   overview: () => homePage(), workflow, experiments, publications, runs: runHistory,
   papers: paperPage,
   venues: venuePage,
+  reviewers: reviewerPage,
   topics: id => id ? topicDetail(id) : topicPage(),
   ideas: id => id ? ideaDetail(id) : ideaPage(),
   sources: id => id ? sourceDetail(id) : sourcePage(),
@@ -722,6 +738,7 @@ function render() {
   const tabs = inAbout(page) && !id ? `<nav class="area-tabs" aria-label="About ResearchOS">${each(ABOUT, ([key, label]) => `<a href="#${key}"${key === page ? ' aria-current="page"' : ""}>${label}</a>`)}</nav>` : "";
   $("#main").innerHTML = /^<div class="(split|home)/.test(html) ? html : `<div class="page${WIDE.includes(page) ? " wide" : ""}">${tabs}${html}</div>`;
   startMap();
+  startCommunity();
   $("#tip").hidden = true;
   if (scroll && $("#rows")) $("#rows").scrollTop = scroll;
   if (focused) document.querySelector(`[data-k="${CSS.escape(focused)}"]`)?.focus({preventScroll: true});

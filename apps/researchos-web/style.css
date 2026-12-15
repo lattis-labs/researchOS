@@ -35,7 +35,7 @@ h1{font:400 38px/1.15 var(--serif);letter-spacing:-.015em;text-wrap:balance}
 h2{font-size:17px;font-weight:600;line-height:1.4}
 h3{font-size:16px;font-weight:500;line-height:1.4}
 a{color:inherit;text-decoration:none}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0}
 svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 main:focus{outline:0}
@@ -158,7 +158,7 @@ select.field.set{border-color:var(--fill);background-color:var(--tint)}
 .areas h3{font:500 21px/1.3 var(--serif)}
 .areas a:hover h3{color:var(--acc)}
 .areas p{margin-top:2px}
-.areas span{font-size:14px;color:var(--mute)}
+.areas span{display:block;font-size:14px;color:var(--mute)}
 .foot{display:flex;justify-content:space-between;gap:20px 48px;margin-top:104px;padding:24px 0 12px;border-top:1px solid var(--line-2);font-size:14px;color:var(--mute)}
 .foot p{max-width:70ch}
 .foot .link,.band-head .link{white-space:nowrap;flex:none}
@@ -452,3 +452,41 @@ dialog::backdrop{background:rgb(30 26 18/.35)}
 .venue-tags:not(:empty){margin:8px 0}
 .venue-tags span{font-size:13px;color:var(--acc);background:var(--tint);padding:3px 9px;border-radius:6px}
 .venue-links{gap:16px}
+
+/* Sharing and discussion */
+.social{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0 -11px}
+.reader .social{margin-top:16px}
+.soc{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 11px;border-radius:9px;font-size:15px;color:var(--mute)}
+.soc:hover,.soc[aria-expanded=true]{background:var(--hover);color:var(--ink)}
+.soc-n:not(:empty){min-width:20px;padding:0 6px;border-radius:999px;background:var(--fill);color:var(--on-fill);font-size:13px;line-height:20px;text-align:center}
+.thread{margin-top:12px;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.reader .thread{background:var(--bg)}
+.thread p{color:inherit;font-size:15px}
+.thread .mute,.thread .who{color:var(--mute)}
+.thread .who{font-size:14px}
+.thread .who b{color:var(--ink);font-weight:600}
+.thread li+li{margin-top:16px}
+.thread .said{white-space:pre-wrap;overflow-wrap:anywhere}
+.thread .said a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.thread form{margin-top:16px}
+.thread .actions{align-items:center;gap:10px 18px;margin-top:12px}
+.thread .link{margin:0;font-size:15px}
+textarea.field{display:block;height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
+.problem{color:var(--warn)!important;font-size:15px}
+.problem:empty{display:none}
+.thread .problem{margin-top:10px}
+.form label.check{display:flex;align-items:center;gap:10px;font-weight:400}
+.check input{width:18px;height:18px;accent-color:var(--fill);flex:none}
+.form .steps li{padding:8px 0}
+.btn:disabled{opacity:.55;cursor:default}
+.venue.linked{margin:18px 0;background:var(--card);border-radius:4px;box-shadow:0 0 0 12px var(--card),0 0 0 13.5px var(--fill);border-color:transparent}
+.linked .thread{background:var(--bg)}
+@media(max-width:680px){.soc{min-height:42px}textarea.field{font-size:16px}.venue .thread{margin-left:-92px}.venue.simple .thread{margin-left:0}}
+
+/* Call for reviewers */
+.venue.call{grid-template-columns:minmax(0,1fr) auto}
+.venue dl.plain{display:grid;gap:6px;margin-top:6px;max-width:74ch}
+.venue dl.plain div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px}
+.venue dl.plain dd{white-space:normal}
+.page>.area-tabs+.head{margin-top:8px}
+@media(max-width:680px){.venue.call{grid-template-columns:minmax(0,1fr)}.venue.call>.btn{justify-self:start;margin-top:6px}.venue.call dl{grid-column:auto}.venue dl.plain div{grid-template-columns:minmax(0,1fr);gap:0}.venue.call .thread{margin-left:0}#nav a{padding:8px 9px}}

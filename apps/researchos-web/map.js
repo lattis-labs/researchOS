@@ -30,6 +30,15 @@ const mapMatch = p => (!mapState.source || p.sourceIds.includes(mapState.source)
   (!mapState.q || paperText(p).includes(mapState.q.trim().toLowerCase()));
 const mapFiltered = () => !!(mapState.q.trim() || mapState.source || mapState.type);
 
+/* One row per area. The Areas page also lists paper counts and common subtopics. */
+function areaList(detailed) {
+  return `<div class="areas">${each(byCoverage(), t => {
+    const rows = inTopic(t.id), top = rankedPapers(rows)[0], surveys = rows.filter(p => p.survey).length;
+    const subs = subtopicOptions(t.id).map(([name]) => name).filter(name => name !== "General & other").slice(0, 4);
+    return `<a href="#topics/${esc(t.id)}"><h3>${esc(t.name)}</h3><p>${esc(t.description)}</p>${detailed ? `<span>${plural(rows.length, "paper")}, ${plural(surveys, "survey")}${subs.length ? `. ${esc(subs.join(", "))}` : ""}</span>` : ""}${top ? `<span>Most cited: ${esc(shortName(top) || top.title)}</span>` : ""}</a>`;
+  })}</div>`;
+}
+
 function homePage() {
   const labs = R.sources.filter(s => s.group.endsWith("labs") && inSource(s.id).length);
   const next = openVenues().slice(0, 4);
@@ -48,10 +57,10 @@ function homePage() {
     <p class="map-key"><span><i class="full"></i>Research paper</span><span><i></i>Survey</span><span class="wide-only">Papers dated only by year are spread across that year.</span></p>
 
     ${next.length ? `<section class="band"><div class="band-head"><h2>Where to send your next paper</h2>${link("venues", "See all deadlines")}</div>
-      <div class="tiles">${each(next, v => { const [what, date] = nextStep(v); return `<a class="tile" href="#venues"><b>${esc(day(date))}</b><span>${daysLeft(date)}</span><h3>${esc(v.name)}</h3><span>${esc(what)}</span></a>`; })}</div></section>` : ""}
+      <div class="tiles">${each(next, v => { const [what, date] = nextStep(v); return `<a class="tile" href="#venues/${esc(v.id)}"><b>${esc(day(date))}</b><span>${daysLeft(date)}</span><h3>${esc(v.name)}</h3><span>${esc(what)}</span></a>`; })}</div></section>` : ""}
 
-    <section class="band"><div class="band-head"><h2>Start with an area</h2>${link("topics", "Compare areas and labs")}</div>
-      <div class="areas">${each(byCoverage(), t => { const top = rankedPapers(inTopic(t.id))[0]; return `<a href="#topics/${esc(t.id)}"><h3>${esc(t.name)}</h3><p>${esc(t.description)}</p>${top ? `<span>Most cited: ${esc(shortName(top) || top.title)}</span>` : ""}</a>`; })}</div></section>
+    <section class="band"><div class="band-head"><h2>Start with an area</h2>${link("topics", "All about the areas")}</div>
+      ${areaList()}</section>
 
     <footer class="foot"><p>Metadata and citation counts from OpenAlex, ${esc(day(R.citationDate, {dateStyle: "long"}))}. This is a selection, so it shows what was collected and not everything that was published.</p>${link("workflow", "How ResearchOS works")}</footer>
   </div>`;
