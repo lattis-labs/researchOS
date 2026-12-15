@@ -1,0 +1,97 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "ResearchOS QA preview role using the existing GitHub OIDC provider",
+  "Resources": {
+    "PreviewRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Federated": {
+                  "Fn::Sub": "arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com"
+                }
+              },
+              "Action": "sts:AssumeRoleWithWebIdentity",
+              "Condition": {
+                "StringEquals": {
+                  "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+                  "token.actions.githubusercontent.com:sub": "repo:lattis-labs@191549055/researchOS@1497247894:ref:refs/heads/qa"
+                }
+              }
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "PublishResearchOS",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "amplifygen3:GetApp",
+                    "amplifygen3:ListEnvironments"
+                  ],
+                  "Resource": {
+                    "Fn::Sub": "arn:${AWS::Partition}:amplifygen3:${AWS::Region}:${AWS::AccountId}:app/researchos"
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "amplifygen3:GetEnvironment",
+                  "Resource": {
+                    "Fn::Sub": "arn:${AWS::Partition}:amplifygen3:${AWS::Region}:${AWS::AccountId}:app/researchos/environment/preview"
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "amplifygen3:CreateDeployment",
+                  "Resource": {
+                    "Fn::Sub": "arn:${AWS::Partition}:amplifygen3:${AWS::Region}:${AWS::AccountId}:app/researchos/environment/preview"
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "amplifygen3:GetDeployment",
+                  "Resource": {
+                    "Fn::Sub": "arn:${AWS::Partition}:amplifygen3:${AWS::Region}:${AWS::AccountId}:app/researchos/environment/preview/deployment/*"
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "amplifygen3:CreateSourceUpload",
+                    "amplifygen3:GetSourceUpload"
+                  ],
+                  "Resource": "*",
+                  "Condition": {
+                    "StringEquals": {
+                      "aws:RequestedRegion": {
+                        "Ref": "AWS::Region"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "Outputs": {
+    "QaDeployRoleArn": {
+      "Value": {
+        "Fn::GetAtt": [
+          "PreviewRole",
+          "Arn"
+        ]
+      }
+    }
+  }
+}
