@@ -24,10 +24,6 @@ function shareItem(key) {
     const p = papers[id];
     return p && {title: p.title, url: p.url, lines: [`${firstAuthor(p)}, ${venue(p)}, ${showDate(p)}`, p.citations != null && plural(p.citations, "citation")]};
   }
-  if (kind === "researchers") {
-    const r = findPerson(id);
-    return r && {title: `${r.name}, research profile`, url: profileLink(r)[1], lines: [r.institution, r.areas.length && `Research areas: ${r.areas.map(t => topics[t].name).join(", ")}`, r.works.length && plural(r.works.length, r.team ? "work" : "paper in the catalog")]};
-  }
   if (kind === "reviewers") {
     const c = R.reviewers.calls.find(x => x.id === id);
     return c && {title: `Call for reviewers: ${c.name}`, url: c.url, lines: [`${c.role}. ${c.scope}`, `Looking for: ${c.needs}`, c.when, `Sign up: ${c.apply}`]};
@@ -80,10 +76,10 @@ const store = where => { try { return window[where].getItem(TOKEN); } catch { re
 const gh = {token: store("sessionStorage") || store("localStorage") || "", user: "", issues: null, drafts: {}};
 class GitHubError extends Error { constructor(status, message) { super(message); this.status = status; } }
 /* The token is sent to api.github.com and nowhere else. */
-async function github(path, body, token = gh.token, method = body ? "POST" : "GET") {
+async function github(path, body, token = gh.token) {
   let r;
   try {
-    r = await fetch(GH_API + path, {method, cache: "no-store", referrerPolicy: "no-referrer", body: body && JSON.stringify(body),
+    r = await fetch(GH_API + path, {method: body ? "POST" : "GET", cache: "no-store", referrerPolicy: "no-referrer", body: body && JSON.stringify(body),
       headers: {Accept: "application/vnd.github+json", ...(token && {Authorization: "Bearer " + token})}});
   } catch { throw new GitHubError(0, "GitHub could not be reached. Check your connection and try again."); }
   if (r.ok) return r.json();
@@ -185,7 +181,6 @@ async function connect(form) {
     $("#dialog").close();
     toast(`Connected as ${user.login}.`);
     startCommunity();
-    startTracker();
     document.querySelectorAll(".thread:not([hidden])").forEach(t => drawThread(t.dataset.thread));
   } catch (e) { problem.textContent = e.message; button.disabled = false; }
 }
@@ -224,7 +219,7 @@ document.addEventListener("click", e => {
   if (act === "talk") toggleThread(key);
   if (act === "retry") drawThread(key, true);
   if (act === "connect") connectDialog(key);
-  if (act === "disconnect") { disconnect(); toast("GitHub disconnected from this browser."); showCounts(); startTracker(); document.querySelectorAll(".thread:not([hidden])").forEach(t => drawThread(t.dataset.thread)); }
+  if (act === "disconnect") { disconnect(); toast("GitHub disconnected from this browser."); showCounts(); document.querySelectorAll(".thread:not([hidden])").forEach(t => drawThread(t.dataset.thread)); }
 });
 document.addEventListener("input", e => { const f = e.target.closest("[data-post]"); if (f) gh.drafts[f.dataset.post] = e.target.value; });
 document.addEventListener("submit", e => {
