@@ -2,9 +2,9 @@ name: ResearchOS CI and deployment
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, qa]
   push:
-    branches: [main]
+    branches: [main, qa]
 
 permissions:
   contents: read
@@ -16,6 +16,7 @@ jobs:
   test:
     name: Test ResearchOS
     outputs:
+      target: ${{ steps.route.outputs.target }}
       bundle: site-${{ github.run_attempt }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -50,8 +51,20 @@ jobs:
           else
             echo "Production is unavailable, access controlled, or serving a different index.html."
           fi
+      - name: Select deployment for protected pushes
+        id: route
+        if: github.event_name == 'push' && github.repository == 'lattis-labs/researchOS' && github.ref_protected
+        env:
+          PRODUCTION_ENABLED: ${{ vars.AMPLIFY_DEPLOY_ENABLED }}
+          QA_ENABLED: ${{ vars.AMPLIFY_QA_ENABLED }}
+        run: |
+          if [[ "$GITHUB_REF" == refs/heads/main && "$PRODUCTION_ENABLED" == true ]]; then
+            echo "target=production" >> "$GITHUB_OUTPUT"
+          elif [[ "$GITHUB_REF" == refs/heads/qa && "$QA_ENABLED" == true ]]; then
+            echo "target=preview" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: github.event_name == 'push' && vars.AMPLIFY_DEPLOY_ENABLED == 'true'
+        if: steps.route.outputs.target != ''
         with:
           name: site-${{ github.run_attempt }}
           path: ${{ runner.temp }}/researchos.zip
@@ -61,13 +74,15 @@ jobs:
   deploy:
     needs: test
     if: >-
-      github.event_name == 'push' &&
+      github.event_name == 'push' && github.ref_protected &&
       github.repository == 'lattis-labs/researchOS' &&
-      github.ref == 'refs/heads/main' &&
-      github.ref_protected &&
-      vars.AMPLIFY_DEPLOY_ENABLED == 'true'
+      ((github.ref == 'refs/heads/main' && needs.test.outputs.target == 'production') ||
+       (github.ref == 'refs/heads/qa' && needs.test.outputs.target == 'preview'))
+    env:
+      ROLE_ARN: ${{ vars[github.ref == 'refs/heads/main' && 'AMPLIFY_DEPLOY_ROLE_ARN' || 'AMPLIFY_QA_ROLE_ARN'] }}
+      TARGET: ${{ needs.test.outputs.target }}
     concurrency:
-      group: researchos-amplify-production
+      group: researchos-amplify-${{ needs.test.outputs.target }}
       cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -80,7 +95,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          latest=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [[ -z "$ROLE_ARN" ]]; then echo "::error::Missing deployment role for $TARGET"; exit 1; fi
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_REF_NAME" --jq .sha)
           if [[ "$latest" == "$GITHUB_SHA" ]]; then echo "current=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
         if: steps.head.outputs.current == 'true'
@@ -90,11 +106,11 @@ jobs:
       - uses: aws-actions/configure-aws-credentials@61815dcd50bd041e203e49132bacad1fd04d2708 # v5
         if: steps.head.outputs.current == 'true'
         with:
-          role-to-assume: ${{ vars.AMPLIFY_DEPLOY_ROLE_ARN }}
+          role-to-assume: ${{ env.ROLE_ARN }}
           aws-region: ${{ vars.AMPLIFY_REGION }}
           role-session-name: researchos-${{ github.run_id }}
           mask-aws-account-id: true
-      - name: Deploy tested ZIP to production
+      - name: Deploy tested ZIP to ${{ env.TARGET }}
         if: steps.head.outputs.current == 'true'
         working-directory: ${{ runner.temp }}
         run: |
@@ -106,15 +122,17 @@ jobs:
               "$AWS_CLI_IMAGE" amplifygen3 "$@"
           }
           amplify_cli app get --app researchos --output json >/dev/null
-          amplify_cli deploy --app researchos --env production --prebuilt /tmp/researchos.zip
+          amplify_cli deploy --app researchos --env "$TARGET" --prebuilt /tmp/researchos.zip
           for attempt in {1..6}; do
             sleep 5
-            info=$(amplify_cli env get --app researchos --env production) || continue
+            info=$(amplify_cli env get --app researchos --env "$TARGET") || continue
             url=$(awk '$1 == "URL:" {print $2; exit}' <<< "$info")
-            if [[ "$url" =~ ^https://[a-zA-Z0-9.-]+/?$ && "$url" != *--researchos.amplify.app* ]]; then
-              echo "Production environment: $url"
-              echo "### [Open ResearchOS in production]($url)" >> "$GITHUB_STEP_SUMMARY"
+            # The environment URL comes from env get. Both preview and release hosts use "--".
+            if [[ "$TARGET" == preview && "$url" =~ ^https://preview-[a-z0-9-]+--researchos\.amplify\.app/?$ ]] ||
+               [[ "$TARGET" == production && "$url" =~ ^https://researchos\.amplify\.app/?$ ]]; then
+              echo "$TARGET environment: $url"
+              echo "### [Open ResearchOS in $TARGET]($url)" >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
           done
-          echo "::warning::Deployment succeeded but the production URL is unavailable. Check Amplify promotion status."
+          echo "::warning::Deployment succeeded but the $TARGET URL is unavailable. Check Amplify promotion status."
