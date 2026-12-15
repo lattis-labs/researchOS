@@ -80,4 +80,6 @@ Each run reads one annual ACL long-paper volume (prior year through May, current
 3. Connect the live agent runtime to the UI and shared persistent state.
 4. Implement human-approved experiment execution, reproducibility auditing and manuscript preparation.
 
-The deployed private ResearchOS website is managed separately from this repository; pushing the monorepo does not automatically deploy the hosted site.
+## Deployment
+
+[ResearchOS CI and deployment](.github/workflows/deploy-amplify.yml) checks pull requests to main and retests each merge. Follow the [Amplify setup guide](docs/amplify-actions.md) to enable production uploads after tests pass.

@@ -1,0 +1,27 @@
+# Deploy ResearchOS from protected main
+
+GitHub Actions checks both Python suites, catalog consistency, JavaScript syntax and ZIP packaging on pull requests to `main` and on pushes to `main`. The deploy job only runs for protected main pushes in the original repository after tests pass. It uses the tested ZIP from that run and skips superseded commits. Pull requests receive no AWS credentials.
+
+## One-time configuration
+
+1. In [Amplify](https://console.aws.amazon.com/amplify/), confirm the existing static Gen 3 app is named `researchos` and uses the [free Basic plan](https://docs.aws.amazon.com/amplify/latest/userguide/pricing.html). Check the production access settings and keep the included domain. Disable any direct Git auto-deployments to prevent an independent release before CI passes. Leave Actions deployment disabled if charges are possible. The workflow cannot check the billing plan.
+2. Set up an [AWS IAM role for GitHub OIDC](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws) with provider `token.actions.githubusercontent.com` and action `sts:AssumeRoleWithWebIdentity`. Use these exact trust conditions for this repository's default immutable subject. If the organization customizes subjects, verify the actual claim before enabling the role. Never wildcard the branch.
+
+   ```json
+   {
+     "StringEquals": {
+       "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+       "token.actions.githubusercontent.com:sub": "repo:lattis-labs@191549055/researchOS@1497247894:ref:refs/heads/main"
+     }
+   }
+   ```
+
+3. Follow the [Amplify permissions reference](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amplifygen3.html). Grant amplifygen3 GetApp on researchos, GetEnvironment and CreateDeployment on production, and GetDeployment on its deployments. CreateSourceUpload and GetSourceUpload require resource *. Limit access to the app region. Exclude app creation, IAM, billing and access-control changes.
+4. In [Actions variables](https://github.com/lattis-labs/researchOS/settings/variables/actions), add `AMPLIFY_REGION` and `AMPLIFY_DEPLOY_ROLE_ARN`. Set `AMPLIFY_DEPLOY_ENABLED` to `true` last. No long-lived AWS keys are needed.
+5. After the first successful PR check, add **Test ResearchOS** as a required status check in the [main ruleset](https://github.com/lattis-labs/researchOS/rules/29556671) to block merges on test failures. The deployment gate works independently of that setting.
+
+## Verify and recover
+
+After an approved merge, inspect the [workflow run](https://github.com/lattis-labs/researchOS/actions/workflows/deploy-amplify.yml) and open the production site. The runner needs AWS CLI v2 with [amplifygen3 deploy](https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/deploy.html). The job waits for the deployment result. To retry after setup or artifact expiry, rerun all jobs on the latest main push.
+
+To pause releases, set `AMPLIFY_DEPLOY_ENABLED` to `false` and check any deployment already in progress in Amplify. To roll back, revert the affected change through a reviewed pull request.
