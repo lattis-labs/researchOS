@@ -490,3 +490,71 @@ textarea.field{display:block;height:auto;padding:10px 12px;resize:vertical;line-
 .venue dl.plain dd{white-space:normal}
 .page>.area-tabs+.head{margin-top:8px}
 @media(max-width:680px){.venue.call{grid-template-columns:minmax(0,1fr)}.venue.call>.btn{justify-self:start;margin-top:6px}.venue.call dl{grid-column:auto}.venue dl.plain div{grid-template-columns:minmax(0,1fr);gap:0}.venue.call .thread{margin-left:0}#nav a{padding:8px 9px}}
+
+/* Researcher profiles and submission plans */
+.count-row{display:flex;justify-content:space-between;gap:12px}
+.sub-title{font-size:20px;margin:56px 0 12px}
+.head+.social{margin:-28px 0 8px}
+.row p.small{margin-top:6px;color:var(--ink);line-height:1.5}
+.row p.small .link{margin-right:10px}
+.plan{padding:20px 0;border-bottom:1px solid var(--line)}
+.plan:last-child{border-bottom:0}
+.plan>*+*{margin-top:8px}
+.plan-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.plan-head h3{font-size:17px;font-weight:600;line-height:1.4}
+.plan-abstract{font-size:15px;line-height:1.55;max-width:76ch}
+.plan-sugg{padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.plan-sugg>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:5px 0;font-size:15px}
+.plan-sugg .link{white-space:nowrap;font-size:14px}
+.plan .actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.status-pick{width:auto;height:32px;font-size:14px;flex:none}
+.status-pick.submitted{border-color:var(--fill);background-color:var(--tint)}
+.status-pick.decided{color:var(--mute)}
+.tbl.plans td{vertical-align:middle}
+.area-checks{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
+.area-checks legend{font-weight:500;margin-bottom:6px}
+.area-checks .check{font-weight:400;font-size:15px}
+.plan-form .half{gap:16px}
+@media(max-width:680px){.area-checks{grid-template-columns:minmax(0,1fr)}.plan-head{flex-direction:column}}
+
+/* Idea cards on profiles */
+.lab-idea .defs{margin-top:10px}
+.sec-head .inline{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:flex-end}
+.head-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:flex-end}
+.paper-venues{margin-top:10px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.paper-venues>div{display:flex;flex-direction:column;gap:1px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.paper-venues>p+div,.paper-venues>p.warn{border-top:0}
+.paper-venues .warn{margin:4px 0 2px}
+
+/* Profile tabs */
+.profile-tabs{position:sticky;top:var(--top);z-index:5;background:var(--bg);margin:4px 0 28px;padding-top:6px}
+.profile-tabs .num{font-size:13px;color:var(--mute);margin-left:2px}
+.profile-view>.sec:first-child,.profile-view>.facts:first-child{margin-top:0!important}
+.facts.compact{grid-template-columns:repeat(4,auto);margin:0 0 36px!important;padding:16px 0}
+.facts.compact dd{font-size:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips>*{padding:4px 12px;border:1px solid var(--line-2);border-radius:999px;font-size:14px;background:var(--card);color:var(--ink)}
+.chips>a:hover{border-color:var(--acc);color:var(--acc)}
+.plan-head .chips{margin-top:2px;justify-content:flex-end}
+.plan-head .chips>*{font-size:12px;padding:2px 9px}
+.idea-claim{font:400 17px/1.5 var(--serif);max-width:72ch}
+.fold{margin-top:8px}
+.fold>summary{cursor:pointer;font-size:14px;color:var(--acc);list-style-position:inside}
+.fold>summary:hover{text-decoration:underline}
+.fold[open]>summary{margin-bottom:6px}
+.fold .paper-venues{margin-top:6px}
+.row-links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px}
+.fit-list{display:grid}
+.fit{display:grid;grid-template-columns:minmax(0,1fr) 190px 140px;gap:4px 20px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.fit:last-child{border-bottom:0}
+.fit>div{display:flex;flex-direction:column;gap:2px}
+.fit .link{font-weight:500}
+@media(max-width:680px){
+  .profile-tabs{overflow-x:auto}
+  .facts.compact{grid-template-columns:repeat(2,auto)}
+  .fit{grid-template-columns:minmax(0,1fr) auto}
+  .fit>span:last-child{grid-column:1/-1}
+  .plan-head .chips{justify-content:flex-start}
+  .sec-head{flex-wrap:wrap}
+  .sec-head .link{white-space:normal}
+}

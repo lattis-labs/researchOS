@@ -4,3 +4,4 @@ __pycache__/
 .env
 
 /acl-review.json
+.venv/
