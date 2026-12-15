@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "papers": [
+    {"paper_id":"P1","title":"Synthetic example A — not a publication","abstract":"This fictional record illustrates a potential confound. Token budgets were not matched.","source":"Synthetic fixture","canonical_url":"urn:fixture:P1","publication_status":"fixture"},
+    {"paper_id":"P2","title":"Synthetic example B — not a publication","abstract":"This fictional record illustrates a control condition. Retention was measured on prior tasks.","source":"Synthetic fixture","canonical_url":"urn:fixture:P2","publication_status":"fixture"}
+  ]
+}
