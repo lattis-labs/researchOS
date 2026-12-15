@@ -1,0 +1,12 @@
+/* Open calls for reviewers. Each was read on the venue's own site on `checkedOn`, with the sign-up form accepting responses.
+   None of them stated a closing date. `needs` summarizes the venue's published guidance. */
+window.RS.reviewers = {
+  checkedOn: "2026-12-14",
+  calls: [
+    {id: "naacl-srw", name: "NAACL 2027 · Student Research Workshop", role: "Reviewer or mentor", scope: "Student-led NLP research", entry: true, when: "Papers are due January 11, 2027", needs: "Senior PhD students, postdocs, faculty and industry researchers with relevant experience.", apply: "https://docs.google.com/forms/d/e/1FAIpQLSfvZ0bjUWfC56kJcdPS6WUtGZrHaBPmIbcsY8Fpsv4SsEPKjg/viewform", url: "https://naacl27-srw.github.io/"},
+    {id: "rbd", name: "NAACL 2027 · Retrieval Beyond Documents", role: "Program committee", scope: "Retrieval of tools, skills, workflows and memory for agents", entry: true, when: "Papers are due February 5, 2027", needs: "Academia or industry, including graduate researchers with relevant experience in retrieval, NLP or agents.", apply: "https://rbd-workshop.github.io/reviewers/", url: "https://rbd-workshop.github.io/cfp/"},
+    {id: "icml", name: "ICML 2027", role: "Reviewer", scope: "Machine learning, all areas", when: "Papers are due January 22, 2027", needs: "A PhD or equivalent industry experience, at least 4 peer-reviewed papers, and at least 2 as first or senior author at listed venues in the past 5 years. Comparable experience is considered.", apply: "https://docs.google.com/forms/d/e/1FAIpQLSd2p4z7uzo3a79PPpRuRj9map2nqd7DdRz2NlCtNIktp5CJfQ/viewform", url: "https://icml.cc/Conferences/2027/CallForPapers"},
+    {id: "ijcai", name: "IJCAI 2027", role: "Program committee", scope: "Artificial intelligence, all areas", when: "Papers are due January 11, 2027", needs: "As a rough guide, a PhD or the final years of one, 5 or more papers at highly selective venues, and some exposure to IJCAI or AAAI.", apply: "https://forms.gle/UmnUa5Jt6t6AWfe46", url: "https://2027.ijcai.org/call-for-pc-members/"},
+    {id: "tmlr", name: "TMLR", role: "Reviewer", scope: "Machine learning journal", when: "Reviews all year, 6 papers a year by default", needs: "PhD student or active researcher with a few first-author papers at main conferences such as NeurIPS, ICLR, ICML or ACL.", apply: "https://docs.google.com/forms/d/17_GcSO6GlH421ZcHk6RMSPv8csLwAkUsoWtGp6fHtGk/viewform", url: "https://jmlr.org/tmlr/faq.html"},
+  ],
+};

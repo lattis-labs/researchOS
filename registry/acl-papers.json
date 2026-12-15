@@ -1,0 +1,25 @@
+{
+  "papers": [
+    {
+      "id": "2026.acl-long.1",
+      "title": "OctoTools: A Multi-Agent Framework with Extensible Tools for Complex Reasoning",
+      "authors": "Pan Lu, Bowen Chen, Sheng Liu, Rahul Thapa, Joseph Boen, James Zou",
+      "venue": "ACL 2026 · Long papers",
+      "date": "July 2026",
+      "dateKind": "proceedings-month",
+      "url": "https://aclanthology.org/2026.acl-long.1/",
+      "doi": "10.18653/v1/2026.acl-long.1",
+      "topics": [
+        "agents",
+        "reasoning"
+      ],
+      "kind": "Proceedings",
+      "sourceIds": [
+        "acl"
+      ],
+      "summary": "OctoTools lets a language model combine tools across domains without additional training. Each tool has a standard description that a planner can use to decide when to call it.",
+      "question": "Can one planning and execution system handle tasks that require different combinations of visual reasoning, retrieval and calculation?",
+      "method": "A planner breaks a task into steps and selects tools from their descriptions. An executor runs those tools. The authors evaluated the framework on 16 tasks and tested how individual components affected performance."
+    }
+  ]
+}
