@@ -1,0 +1,9 @@
+{
+  "name": "researchos-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static site. No packages. The build copies the files a browser needs into dist.",
+  "scripts": {
+    "build": "rm -rf dist && mkdir dist && cp index.html *.css *.js dist/ && cp -R fonts dist/"
+  }
+}
