@@ -1,0 +1,100 @@
+[
+  {
+    "id": "stanford",
+    "name": "Stanford CRFM",
+    "group": "Academic labs",
+    "url": "https://crfm.stanford.edu/research",
+    "desc": "Foundation model research; broader Stanford AI Lab coverage is separately identified."
+  },
+  {
+    "id": "berkeley",
+    "name": "UC Berkeley BAIR",
+    "group": "Academic labs",
+    "url": "https://bair.berkeley.edu/",
+    "desc": "Agent learning, reinforcement learning and robust evaluation."
+  },
+  {
+    "id": "mit",
+    "name": "MIT CSAIL",
+    "group": "Academic labs",
+    "url": "https://www.csail.mit.edu/",
+    "desc": "Language model learning, interpretability and systems."
+  },
+  {
+    "id": "cmu",
+    "name": "CMU LTI",
+    "group": "Academic labs",
+    "url": "https://www.lti.cs.cmu.edu/",
+    "desc": "Language technologies, reasoning, retrieval and agentic search."
+  },
+  {
+    "id": "princeton",
+    "name": "Princeton NLP",
+    "group": "Academic labs",
+    "url": "https://princeton-nlp.github.io/",
+    "desc": "Language models, reasoning and agents; PLI coverage is separately identified."
+  },
+  {
+    "id": "uw",
+    "name": "University of Washington NLP",
+    "group": "Academic labs",
+    "url": "https://nlp.cs.washington.edu/",
+    "desc": "Language model reasoning, evaluation, alignment and open models."
+  },
+  {
+    "id": "eth",
+    "name": "ETH Zürich",
+    "group": "Academic labs",
+    "url": "https://www.sri.inf.ethz.ch/publications/",
+    "desc": "Verified and reliable machine learning and agent evaluation."
+  },
+  {
+    "id": "deepmind",
+    "name": "Google DeepMind",
+    "group": "Industry labs",
+    "url": "https://deepmind.google/research/publications/",
+    "desc": "Research publications on model learning, reasoning and efficiency."
+  },
+  {
+    "id": "openai",
+    "name": "OpenAI",
+    "group": "Industry labs",
+    "url": "https://openai.com/research/index/",
+    "desc": "Model research, research automation and evaluation."
+  },
+  {
+    "id": "anthropic",
+    "name": "Anthropic",
+    "group": "Industry labs",
+    "url": "https://www.anthropic.com/research",
+    "desc": "Alignment, interpretability, inference and safety."
+  },
+  {
+    "id": "meta",
+    "name": "Meta FAIR",
+    "group": "Industry labs",
+    "url": "https://ai.meta.com/results?content_types%5B0%5D=publication",
+    "desc": "Meta AI publication feed; FAIR membership is not assumed."
+  },
+  {
+    "id": "apple",
+    "name": "Apple Machine Learning Research",
+    "group": "Industry labs",
+    "url": "https://machinelearning.apple.com/research/",
+    "desc": "Efficient models, learning methods and language technologies."
+  },
+  {
+    "id": "microsoft",
+    "name": "Microsoft Research",
+    "group": "Industry labs",
+    "url": "https://www.microsoft.com/en-us/research/research-area/human-language-technologies/",
+    "desc": "Language models, inference systems and post-training."
+  },
+  {
+    "id": "ai2",
+    "name": "Allen Institute for AI",
+    "group": "Industry labs",
+    "url": "https://allenai.org/research",
+    "desc": "Open models, scientific discovery and rigorous evaluation."
+  }
+]
