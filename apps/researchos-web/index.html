@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="ResearchOS agent architecture and research control center"><title>ResearchOS — Agent Control Center</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside id="sidebar" class="sidebar">
+  <div class="brand"><div class="brandmark"><span></span><span></span><span></span></div><div><strong>ResearchOS</strong><small>Research organization</small></div></div>
+  <nav aria-label="Main navigation" id="nav"></nav>
+  <div class="sidebar-bottom"><span class="status-dot"></span><div><strong>Prototype workspace</strong><small>Private · local simulation</small></div></div>
+</aside>
+<div class="main-shell">
+<header class="header"><div class="header-left"><button class="iconbutton menu-button" id="menuButton" aria-label="Open navigation">☰</button><span class="breadcrumb" id="breadcrumb">ResearchOS / Overview</span></div><div class="header-actions"><button class="quiet" id="searchButton">⌕ <span>Search</span><kbd> / </kbd></button><button class="primary" id="runButton">Run simulation</button></div></header>
+<main id="main" tabindex="-1"></main>
+<footer>ResearchOS · Agentic research lab <span>Architecture prototype · No live LLM execution</span></footer>
+</div>
+</div>
+<div id="overlay" class="overlay" hidden></div>
+<div id="toast" role="status" aria-live="polite" class="toast" hidden></div>
+<script src="data.js"></script><script src="lab-data.js"></script><script src="app.js"></script>
+</body></html>
