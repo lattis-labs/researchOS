@@ -36,3 +36,7 @@ To pause releases, set `AMPLIFY_DEPLOY_ENABLED` to `false` and check any deploym
 ## Production link
 
 Bookmark the **Open ResearchOS in production** link in the GitHub Actions summary. The job reads the production environment URL from Amplify after deploying. Individual release URLs stay pinned to one build. Keep automatic promotion enabled in Amplify so the stable URL follows successful releases. See [Amplify traffic routing](https://docs.aws.amazon.com/amplify/latest/userguide/deploy-your-app-serving-traffic.html).
+
+## Shared QA link
+
+After a qa push, open the GitHub Actions run summary and bookmark **Open ResearchOS in preview**. The shared preview address follows the active preview deployment. Individual build and PR links point to different deployments. To retrieve the current environment URL directly in AWS CloudShell, run `aws amplifygen3 env get --app researchos --env preview --region us-west-2` and read the URL field.

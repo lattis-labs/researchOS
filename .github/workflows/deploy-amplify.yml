@@ -127,7 +127,9 @@ jobs:
             sleep 5
             info=$(amplify_cli env get --app researchos --env "$TARGET") || continue
             url=$(awk '$1 == "URL:" {print $2; exit}' <<< "$info")
-            if [[ "$url" =~ ^https://[a-zA-Z0-9.-]+/?$ && "$url" != *--researchos.amplify.app* ]]; then
+            # The environment URL comes from env get. Both preview and release hosts use "--".
+            if [[ "$TARGET" == preview && "$url" =~ ^https://preview-[a-z0-9-]+--researchos\.amplify\.app/?$ ]] ||
+               [[ "$TARGET" == production && "$url" =~ ^https://researchos\.amplify\.app/?$ ]]; then
               echo "$TARGET environment: $url"
               echo "### [Open ResearchOS in $TARGET]($url)" >> "$GITHUB_STEP_SUMMARY"
               exit 0
