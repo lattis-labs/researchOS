@@ -1,0 +1,85 @@
+name: ResearchOS CI and deployment
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test ResearchOS
+    outputs:
+      bundle: site-${{ github.run_attempt }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Test catalog and agent runtime
+        run: |
+          python -m unittest discover -s tests -v
+          (cd packages/agent-runtime && python -m unittest discover -s tests -v)
+          python scripts/sync_lab_catalog.py
+          git diff --exit-code -- apps/researchos-web/lab-data.js
+      - name: Check JavaScript and package the site
+        run: |
+          for file in apps/researchos-web/*.js; do node --check "$file"; done
+          python scripts/package_web.py "$RUNNER_TEMP/researchos.zip"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: github.event_name == 'push' && vars.AMPLIFY_DEPLOY_ENABLED == 'true'
+        with:
+          name: site-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/researchos.zip
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    needs: test
+    if: >-
+      github.event_name == 'push' &&
+      github.repository == 'lattis-labs/researchOS' &&
+      github.ref == 'refs/heads/main' &&
+      github.ref_protected &&
+      vars.AMPLIFY_DEPLOY_ENABLED == 'true'
+    concurrency:
+      group: researchos-amplify-production
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Skip superseded commits
+        id: head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [[ "$latest" == "$GITHUB_SHA" ]]; then echo "current=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        if: steps.head.outputs.current == 'true'
+        with:
+          name: ${{ needs.test.outputs.bundle }}
+          path: ${{ runner.temp }}
+      - uses: aws-actions/configure-aws-credentials@61815dcd50bd041e203e49132bacad1fd04d2708 # v5
+        if: steps.head.outputs.current == 'true'
+        with:
+          role-to-assume: ${{ vars.AMPLIFY_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AMPLIFY_REGION }}
+          role-session-name: researchos-${{ github.run_id }}
+          mask-aws-account-id: true
+      - name: Deploy tested ZIP to production
+        if: steps.head.outputs.current == 'true'
+        working-directory: ${{ runner.temp }}
+        run: |
+          aws amplifygen3 app get --app researchos --output json >/dev/null
+          aws amplifygen3 deploy --app researchos --env production --prebuilt "$RUNNER_TEMP/researchos.zip"
