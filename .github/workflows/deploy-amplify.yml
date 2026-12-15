@@ -41,6 +41,15 @@ jobs:
           docker run --rm "$AWS_CLI_IMAGE" amplifygen3 app get help >/dev/null
           docker run --rm "$AWS_CLI_IMAGE" amplifygen3 deploy help > "$RUNNER_TEMP/deploy-help"
           grep -q prebuilt "$RUNNER_TEMP/deploy-help"
+      - name: Check the public production address
+        if: github.event_name == 'pull_request'
+        run: |
+          if curl -fsS --max-time 12 https://researchos.amplify.app/ -o "$RUNNER_TEMP/live.html" &&
+             cmp -s "$RUNNER_TEMP/live.html" apps/researchos-web/index.html; then
+            echo "https://researchos.amplify.app/ serves the same index.html as this checkout."
+          else
+            echo "Production is unavailable, access controlled, or serving a different index.html."
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: github.event_name == 'push' && vars.AMPLIFY_DEPLOY_ENABLED == 'true'
         with:
@@ -98,3 +107,14 @@ jobs:
           }
           amplify_cli app get --app researchos --output json >/dev/null
           amplify_cli deploy --app researchos --env production --prebuilt /tmp/researchos.zip
+          for attempt in {1..6}; do
+            sleep 5
+            info=$(amplify_cli env get --app researchos --env production) || continue
+            url=$(awk '$1 == "URL:" {print $2; exit}' <<< "$info")
+            if [[ "$url" =~ ^https://[a-zA-Z0-9.-]+/?$ && "$url" != *--researchos.amplify.app* ]]; then
+              echo "Production environment: $url"
+              echo "### [Open ResearchOS in production]($url)" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          done
+          echo "::warning::Deployment succeeded but the production URL is unavailable. Check Amplify promotion status."

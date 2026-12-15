@@ -25,3 +25,7 @@ GitHub Actions checks both Python suites, catalog consistency, JavaScript syntax
 After an approved merge, inspect the [workflow run](https://github.com/lattis-labs/researchOS/actions/workflows/deploy-amplify.yml) and open the production site. The workflow uses the [official AWS CLI container](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-docker.html) and checks for [amplifygen3 deploy](https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/deploy.html). The job waits for the deployment result. To retry after setup or artifact expiry, rerun all jobs on the latest main push.
 
 To pause releases, set `AMPLIFY_DEPLOY_ENABLED` to `false` and check any deployment already in progress in Amplify. To roll back, revert the affected change through a reviewed pull request.
+
+## Production link
+
+Bookmark the **Open ResearchOS in production** link in the GitHub Actions summary. The job reads the production environment URL from Amplify after deploying. Individual release URLs stay pinned to one build. Keep automatic promotion enabled in Amplify so the stable URL follows successful releases. See [Amplify traffic routing](https://docs.aws.amazon.com/amplify/latest/userguide/deploy-your-app-serving-traffic.html).
