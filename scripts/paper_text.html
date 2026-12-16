@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper evidence · ResearchOS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f4;color:#183531;font:16px/1.55 system-ui,sans-serif}
+main{width:min(1080px,92%);margin:40px auto}header{border-bottom:1px solid #bccdc4;padding-bottom:22px}
+h1{font:normal clamp(34px,5vw,50px)/1.1 Georgia,serif;margin:12px 0}small,.meta{font-size:13px;color:#4d6864}
+.brand{font-size:12px;font-weight:700;letter-spacing:.15em;color:#156857}
+#stats{font-weight:600}p{margin:10px 0}a{color:#09655a;text-underline-offset:3px}
+.controls{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:12px;margin:20px 0}
+label{font-size:13px;font-weight:600}input,select,button{font:inherit;background:white;color:inherit;border:1px solid #bed0c6;border-radius:8px;padding:10px}
+input,select{display:block;width:100%;font-size:15px;font-weight:400;margin-top:5px}
+button,summary{cursor:pointer}button:disabled{opacity:.4;cursor:default}
+nav,.links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}nav{font-size:14px;margin-bottom:14px}
+#count{margin-right:auto}details{border:1px solid #dce6e0;background:white;border-radius:12px;margin:10px 0;padding:0 20px}
+summary{padding:18px 0;font-size:17px;font-weight:600}summary span{display:block;margin-top:6px;font-weight:400}
+.links{font-size:14px;margin-bottom:12px}section{padding:15px 0;border-top:1px solid #e8eeea}
+h3{font-size:15px;display:inline;margin:0 8px 0 0;text-transform:capitalize}blockquote{border-left:3px solid #7dbfaf;padding-left:16px;margin:10px 0;overflow-wrap:anywhere}
+.note{color:#83501f}.meta{overflow-wrap:anywhere}details[open] summary{color:#09655a}
+@media(max-width:760px){.controls{grid-template-columns:1fr 1fr}main{margin:24px auto}details{padding:0 14px}}
+@media(max-width:450px){.controls{grid-template-columns:1fr}nav{gap:6px}}
+</style>
+<main>
+<header>
+<div class="brand">RESEARCHOS &nbsp; / &nbsp; FULL TEXT</div>
+<h1>Paper evidence</h1>
+<p id="stats"></p>
+<small>These are candidate passages. Check the linked PDF before citing. A missing passage means the extractor found no usable evidence for that field.</small>
+</header>
+<div class="controls">
+<label>Search<input type="search" id="query" placeholder="Title, paper ID or passage"></label>
+<label>Research area<select id="area"><option value="">All areas</option></select></label>
+<label>Evidence field<select id="field"><option value="">All fields</option></select></label>
+<label>Review status<select id="status"><option value="">Any status</option><option value="present">Has passage</option><option value="tied">Tied candidates</option><option value="model">Model selected</option><option value="missing">Missing evidence</option></select></label>
+</div>
+<nav><span id="count" aria-live="polite"></span><button id="prev">Previous</button><button id="next">Next</button></nav>
+<div id="papers"></div>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const byId=id=>document.getElementById(id);
+const {summary,labels,fields,papers}=JSON.parse(byId('data').textContent);
+const nameFor=k=>labels[k]||k;
+const show=(parent,tag,text,cls='')=>{
+  const el=document.createElement(tag); el.textContent=text; el.className=cls;
+  parent.append(el); return el;
+};
+function link(parent,url,text){
+  const a=show(parent,'a',text);
+  a.href=url; a.target='_blank'; a.rel='noopener noreferrer';
+}
+byId('stats').textContent=[summary.accepted+' papers',summary.pages.toLocaleString()+' pages',
+  summary.passages.toLocaleString()+' passages',summary.skipped+' excluded'].join('   ·   ');
+const area=byId('area'),field=byId('field'),statusInput=byId('status'),query=byId('query');
+for(const tag of [...new Set(papers.flatMap(p=>p.areas))].sort())area.add(new Option(tag,tag));
+for(const k of fields)field.add(new Option(nameFor(k)+' ('+summary.coverage[k]+')',k));
+const searchText=papers.map(p=>[p.id,p.title,p.venue,...Object.values(p.evidence).map(e=>e.text)].join(' ').toLowerCase().replace(/\s+/g,' '));
+let matches=[],offset=0;
+const size=25;
+function displayPaper(p){
+  const row=show(byId('papers'),'details','');
+  const title=show(row,'summary',p.title);
+  show(title,'span',[p.venue,'#'+p.id,...p.areas,Object.keys(p.evidence).length+' of '+fields.length+' fields'].join(' · '),'meta');
+  const links=show(row,'div','','links');
+  link(links,p.url,'Proceedings'); link(links,p.local,'Full PDF');
+  show(links,'small',p.pages+' pages');
+  for(const k of fields){
+    if(field.value && field.value!==k)continue;
+    const ref=p.evidence[k],section=show(row,'section','');
+    show(section,'h3',nameFor(k));
+    if(!ref){show(section,'small',p.unresolved[k],'note'); continue;}
+    link(section,p.local+'#page='+ref.page,'Page '+ref.page);
+    const info=[ref.section,...ref.references,({tied:'Tied candidates · check selection',rule:'Rule selected',model:'Model selected'})[ref.selection]];
+    show(section,'small',' · '+info.join(' · '),ref.selection==='tied'?'note':'');
+    show(section,'blockquote',ref.text);
+  }
+}
+function display(){
+  byId('papers').replaceChildren();
+  matches.slice(offset,offset+size).forEach(displayPaper);
+  byId('count').textContent=matches.length?(offset+1)+'–'+Math.min(matches.length,offset+size)+' of '+matches.length+' papers':'No papers match these filters';
+  byId('prev').disabled=offset===0; byId('next').disabled=offset+size>=matches.length;
+}
+function filter(){
+  const words=query.value.trim().toLowerCase().split(/\s+/);
+  const selected=field.value?[field.value]:fields;
+  matches=papers.filter((p,i)=>{
+    if(area.value&&!p.areas.includes(area.value))return false;
+    if(!words.every(w=>searchText[i].includes(w)))return false;
+    return selected.some(k=>{
+      const ref=p.evidence[k];
+      switch(statusInput.value){
+        case '': return true;
+        case 'missing':return !ref;
+        case 'present':return !!ref;
+        default:return ref?.selection===statusInput.value;
+      }
+    });
+  });
+  offset=0; display();
+}
+byId('prev').onclick=()=>{offset-=size;display()};
+byId('next').onclick=()=>{offset+=size;display()};
+for(const el of [area,field,statusInput])el.onchange=filter;
+let timer;
+query.oninput=()=>{clearTimeout(timer);timer=setTimeout(filter,120)};
+filter();
+</script>
+</html>

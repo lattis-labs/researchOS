@@ -1,0 +1,5 @@
+{
+  "e1f88c3c842750aa840a9e750d7ddcda5e06d1719e3541d454b6e32d9b900f2c": "A judge can look stable by always choosing the same incorrect response. Score correctness and flip rates together. Before the held-out run, use the pilot's paired disagreement rate to calculate how many instructions are needed to rule out a two-point accuracy loss. The 640-call cap covers development only.",
+  "6c05846166756cb1c4cf69b80608b8de09d53fe4f6602ca7694231fc485d1d8a": "Consistently inaccurate summaries can have zero variation across paraphrases. Require an absolute bound on the mean unsupported-claim rate as well as a coverage floor. Define how empty outputs enter both metrics. Compare the planned paraphrase intervention with the prior work flagged in the proposal.",
+  "e5935bcdd089907cc70ca0d73db4ee30bc6af2a48398d65ede8313cedd69c296": "Offline branch replay can miss the way a selector changes later cache occupancy. Freeze the selector before inspecting eviction logs. Either reserve a separate live validation budget or restrict conclusions to replay. Two held-out templates support a result on those templates only."
+}

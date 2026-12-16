@@ -1,0 +1,43 @@
+name: Research discovery
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 5 * * 0,2-6'
+    - cron: '43 5 * * 1'
+    - cron: '13 7 1 * *'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Install and test research intelligence
+        if: github.event.schedule != '43 5 * * 0,2-6' && github.event.schedule != '13 7 1 * *'
+        run: |
+          python -m pip install -r scripts/requirements-intelligence.txt
+          python -m unittest discover -s tests -p test_intelligence.py
+      - name: Collect review candidates
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          S2_API_KEY: ${{ secrets.S2_API_KEY }}
+        run: |
+          case "$SCHEDULE" in
+            '43 5 * * 0,2-6') python scripts/run_discovery.py --sources openalex semantic arxiv ;;
+            '13 7 1 * *') python scripts/run_discovery.py --conferences-only ;;
+            *) python scripts/run_discovery.py --intelligence ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: discovery-review
+          path: research-inventory/
+          if-no-files-found: error
+          retention-days: 35

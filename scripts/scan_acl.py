@@ -11,21 +11,14 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.request import urlopen
 
+if __package__:
+    from .research_areas import research_areas
+else:
+    from research_areas import research_areas
+
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/{}.acl.xml"
-TOPICS = {
-    "agents": r"agents?|agentic|tool use",
-    "reasoning": r"reasoning|chain.of.thought",
-    "continual-learning": r"continual learning|catastrophic forgetting",
-    "post-training": r"post.training|reinforcement learning|preference optimization",
-    "distillation": r"distill\w*",
-    "efficiency": r"quantization|speculative decoding|efficient inference",
-    "evaluation": r"hallucinations?|benchmarks?|evaluat\w*",
-    "personalization": r"personali[sz]\w*",
-    "retrieval": r"retrieval|rag",
-    "architecture": r"mixture.of.experts|transformers?",
-}
-
 
 def normalized(value):
     return re.sub(r"[\W_]+", "", value.casefold())
@@ -88,8 +81,7 @@ def scan(xml, today, existing):
                            title + " " + text(paper.find("abstract")), re.I):
             counts["outsideScope"] += 1
         else:
-            tags = [tag for tag, pattern in TOPICS.items()
-                    if re.search(rf"\b({pattern})\b", title, re.I)]
+            tags = research_areas(title, text(paper.find("abstract")))
             candidates.append(dict(id=key, title=title, authors=", ".join(authors),
                                    venue=f"ACL {published.year} · Long papers",
                                    date=f"{month} {published.year}", dateKind="proceedings-month",

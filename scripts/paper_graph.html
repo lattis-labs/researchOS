@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ResearchOS · Evidence graph</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#19342e;font:15px/1.5 system-ui,sans-serif}
+main{width:min(1200px,94%);margin:32px auto}a{color:#006758;text-underline-offset:3px}
+header,nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{font-size:13px}header b{letter-spacing:.13em}h1{font:normal clamp(34px,5vw,50px) Georgia;margin:22px 0 6px}
+h2{font:normal 25px Georgia;margin:18px 0}p{margin:8px 0}small,.muted{color:#536d65;font-size:13px}
+.filters{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px;margin:22px 0}
+label{font-size:13px;font-weight:600;min-width:0}input,select,button{font:inherit;color:inherit;background:white;border:1px solid #bbcec5;border-radius:9px;padding:10px}
+input,select{display:block;font-weight:400;font-size:15px;width:100%;margin-top:5px}button,select{cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#e4f1e9;border-color:#167366}button:disabled{opacity:.4;cursor:default}
+#paperLabel{grid-column:1/-1}.graph{background:#e9efea;border-radius:18px;padding:16px 22px}
+#network{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:repeat(3,92px);gap:10px 6%;margin:12px 0}
+#network svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.node{z-index:1;overflow:hidden;text-align:left;padding:9px 13px;line-height:1.28}
+.node span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.node small{display:block;margin-bottom:5px;font-weight:600}.focus{grid-area:2/2;background:#124e43;color:white;border-radius:10px}
+.focus small{color:#bce5d9}#pager button{padding:5px 11px}#pager{display:flex;align-items:center;gap:9px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+article{background:#fff;border:1px solid #dae5df;border-radius:14px;padding:20px;overflow-wrap:anywhere}
+h3{margin:0 0 10px;font-size:17px}blockquote{margin:15px 0;padding-left:14px;border-left:3px solid #61a897;white-space:pre-line}
+article a{margin-right:14px}.note{color:#81541d}.bar strong{font-size:16px}
+#explain{margin:14px 0}#terms{font-size:14px}details{margin:20px 0;color:#526c61}summary{cursor:pointer}
+[hidden]{display:none!important}
+@media(max-width:760px){.filters,.pair{grid-template-columns:1fr}#network{display:flex;flex-direction:column;gap:8px}#network svg{display:none}.focus{order:-1}.graph{padding:12px}.node{width:100%}}
+</style>
+<main>
+<header><b>RESEARCHOS / FULL TEXT</b><a href="evidence.html">Paper evidence ↗</a></header>
+<h1>Research knowledge graph</h1><div id="stats"></div>
+<p class="muted">Choose a paper and select a neighbor to compare the two source passages. Similarity is a review cue, not a scientific conclusion.</p>
+<div class="filters">
+<label>Find a paper or shared term<input type="search" id="search" placeholder="Title, paper ID or benchmark"></label>
+<label>Focus area<select id="area"><option value="">All areas</option></select></label>
+<label>Connection<select id="kind"></select></label>
+<label id="paperLabel"><span id="paperCount"></span><select id="paper"></select></label>
+</div>
+<div id="empty" hidden>No papers match these filters.</div>
+<div id="view">
+<div class="graph"><div class="bar"><strong id="degree"></strong><div id="pager"><button id="prev">Previous</button><span id="position"></span><button id="next">Next</button></div></div>
+<div id="network"></div></div>
+<div id="compare"><h2 id="relation"></h2><div id="terms"></div><p id="explain"></p><div id="pair" class="pair"></div></div>
+</div>
+<details><summary>How to interpret links and missing evidence</summary>
+<p>Each semantic link compares two excerpts using MiniLM and shared terms. Dataset links require a matching benchmark name in both passages. Names can cover different versions, splits or settings.</p>
+<p>A research lead pairs a limitation or future-work passage with another paper’s proposed method. Check whether the method already addresses the issue. A direction check requires opposite wording on the same metric and benchmark in similar findings. Compare baselines and conditions before drawing conclusions. Zero flags does not establish agreement.</p>
+<p>Suggested area labels only filter the focus paper. Papers without a qualifying link remain searchable. Passage ties indicate equally ranked candidates.</p></details>
+</main>
+<script type="application/json" id="data">__GRAPH__</script>
+<script>
+const $=id=>document.getElementById(id);
+const {papers,links,summary}=JSON.parse($('data').textContent);
+const titles={'':'All connections',lead:'Research lead',problem:'Similar problem',method:'Similar method',benchmark:'Shared benchmark',results:'Related findings',limitations:'Similar limitation',future:'Similar future work',direction:'Opposite direction to check'};
+const byId=new Map(papers.map(p=>[p.id,p]));
+const incident=new Map(papers.map(p=>[p.id,[]]));
+for(const e of links){incident.get(e.source).push(e);incident.get(e.target).push(e)}
+const priority=Object.keys(titles);
+for(const list of incident.values())list.sort((a,b)=>priority.indexOf(a.kind)-priority.indexOf(b.kind)||b.score-a.score);
+$('stats').textContent=summary.papers+' papers · '+summary.links+' links across '+summary.linked_papers+' papers · '+summary.benchmarks+' benchmark names · '+(summary.counts.direction||0)+' direction checks';
+for(const k of priority)$('kind').add(new Option(titles[k]+' ('+(k?summary.counts[k]||0:links.length)+')',k));
+for(const a of [...new Set(papers.flatMap(p=>p.areas))].sort())$('area').add(new Option(a,a));
+const add=(parent,tag,text,cls='')=>{const node=document.createElement(tag);node.className=cls;node.textContent=text;parent.append(node);return node};
+const link=(parent,label,path)=>{const a=add(parent,'a',label);a.href=path;a.target='_blank';a.rel='noopener noreferrer'};
+let focus,near=[],offset=0,chosen=0;
+function filter(keep){
+ const q=$('search').value.trim().toLowerCase(), area=$('area').value,kind=$('kind').value;
+ const matches=papers.filter(p=>(!area||p.areas.includes(area))&&(!kind||incident.get(p.id).some(e=>e.kind===kind))&&
+   (!q||(p.id+' '+p.title).toLowerCase().includes(q)||incident.get(p.id).some(e=>(!kind||kind===e.kind)&&e.terms.some(t=>t.toLowerCase().includes(q)))));
+ $('paper').replaceChildren();
+ for(const p of matches)$('paper').add(new Option('#'+p.id+' · '+p.title,p.id));
+ $('paperCount').textContent='Focus paper · '+matches.length+' available';
+ $('empty').hidden=!!matches.length;$('view').hidden=!matches.length;
+ if(!matches.length)return;
+ if(keep&&matches.some(p=>p.id===focus))$('paper').value=focus;
+ else if(!q&&!kind&&!area)$('paper').value=(matches.find(p=>incident.get(p.id).some(e=>e.kind==='lead'&&!e.tied))||matches[0]).id;
+ selectFocus();
+}
+function selectFocus(){
+ focus=Number($('paper').value);
+ const q=$('search').value.trim().toLowerCase(),p=byId.get(focus);
+ near=incident.get(focus).filter(e=>(!$('kind').value||e.kind===$('kind').value)&&
+   ((!q||(p.id+' '+p.title).toLowerCase().includes(q))||e.terms.some(t=>t.toLowerCase().includes(q))));
+ offset=chosen=0;draw();
+}
+function draw(){
+ const box=$('network');box.replaceChildren();
+ $('degree').textContent=near.length?near.length+' links for this paper':'No qualifying links for this paper';
+ $('position').textContent=(offset+1)+'–'+Math.min(offset+6,near.length);
+ $('pager').hidden=near.length<=6;$('prev').disabled=offset===0;$('next').disabled=offset+6>=near.length;
+ const p=byId.get(focus);
+ if(!near.length){$('compare').hidden=true;box.style.display='block';link(box,p.title,p.url);link(box,' · PDF',p.local);return}
+ box.style.display='';$('compare').hidden=false;
+ const center=add(box,'div','','node focus');add(center,'small','Focus · #'+p.id);add(center,'span',p.title);center.title=p.title;
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');box.append(svg);
+ const slots=[[1,2],[3,2],[1,1],[3,1],[1,3],[3,3]];
+ near.slice(offset,offset+6).forEach((e,n)=>{
+   const other=byId.get(e.source===focus?e.target:e.source),active=offset+n===chosen;
+   const [x,y]=slots[n],line=document.createElementNS(ns,'line');
+   for(const [k,v] of Object.entries({x1:'50%',y1:'50%',x2:x===1?'15%':'85%',y2:[0,'16%','50%','84%'][y],stroke:active?'#08776c':'#afc6bc','stroke-width':active?3:1.5}))line.setAttribute(k,v);
+   svg.append(line);
+   const b=add(box,'button','','node');b.style.gridArea=y+'/'+x;b.title=other.title;
+   b.setAttribute('aria-pressed',String(active));add(b,'small',titles[e.kind]+' · #'+other.id);add(b,'span',other.title);
+   b.onclick=()=>{chosen=offset+n;draw();$('network').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+ });
+ compare(near[chosen]);
+}
+function compare(e){
+ $('relation').textContent=titles[e.kind];
+ $('terms').textContent=e.terms.join(' · ')+(e.score===null?'':' · Cosine similarity '+e.score.toFixed(3));
+ $('explain').textContent=({lead:'Could the second paper’s method address the issue raised in the first? Check the tasks, assumptions and evaluation before proposing a new study.',benchmark:'Check benchmark versions, splits and protocols before comparing scores.',direction:'Check whether the same intervention and baseline were used before interpreting the difference.'})[e.kind]||'Compare the evidence below. Shared wording can describe different experimental conditions.';
+ const pair=$('pair');pair.replaceChildren();
+ for(const [id,field] of [[e.source,e.left],[e.target,e.right]]){
+   const p=byId.get(id),v=p.evidence[field],card=add(pair,'article','');
+   add(card,'small',(id===focus?'Focus · ':'')+'#'+id+' · '+p.venue);
+   add(card,'h3',p.title);add(card,'b',field.toUpperCase());
+   add(card,'small',' · '+v.section+(v.selection==='tied'?' · Tied passage, check selection':''),v.selection==='tied'?'note':'');
+   add(card,'blockquote',v.text);link(card,'PDF page '+v.page,p.local+'#page='+v.page);link(card,'Proceedings',p.url);
+   if(id!==focus){const b=add(card,'button','Focus on this paper');b.onclick=()=>{focus=id;$('area').value=$('kind').value=$('search').value='';filter(true);$('paper').focus()}}
+ }
+}
+$('prev').onclick=()=>{offset-=6;chosen=offset;draw()};
+$('next').onclick=()=>{offset+=6;chosen=offset;draw()};
+$('paper').onchange=selectFocus;
+$('kind').onchange=$('area').onchange=()=>filter(true);
+$('search').oninput=()=>filter(false);
+filter(false);
+</script></html>
