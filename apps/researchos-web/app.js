@@ -4,10 +4,11 @@ const R = window.RS;
 const showResearchers = !(location.protocol === "file:" ||
   ["localhost", "127.0.0.1", "[::1]", "0.0.0.0"].includes(location.hostname) ||
   location.hostname.endsWith(".localhost"));
-if (!R.citationDate || !R.papers.every(p => p.leaders && ["Journal","Proceedings"].includes(p.kind))) {
+if (!R.citationDate || !R.papers.every(p => p.leaders) ||
+    ![...R.papers,...R.recent,...R.archive].every(p => p.conference && p.kind === "Proceedings")) {
   throw new Error("Published catalog unavailable. Refresh the page to load the latest data.");
 }
-const selectionNote = "Published journals and conference proceedings only. At least one author ranks in the top 20% for this area in the catalog. Each paper’s citations are divided among its authors, then summed separately for surveys and research papers. Ties are included.";
+const selectionNote = "ICORE 2026 A* conference papers only. At least one author ranks in the top 20% for this area in the catalog. Each paper’s citations are divided among its authors, then summed separately for surveys and research papers. Ties are included.";
 
 /* ---------- Helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -21,15 +22,25 @@ const stamp = t => new Date(t).toLocaleString(undefined, {dateStyle: "medium", t
 
 const phases = byId(R.phases), agents = byId(R.agents), topics = byId(R.topics);
 // The map uses the author-ranked sample. The library keeps every eligible topic.
-const catalogRows = [...R.papers, ...R.recent, ...R.archive];
-const papers = byId(catalogRows), sources = byId(R.sources), ideas = byId(R.ideas);
-const searchable = Object.values(papers);
+const indexedRows = [...R.papers, ...R.recent, ...R.archive];
+const catalogRows = researchViews.mergePapers(indexedRows);
+const allPublished = [...catalogRows,...R.originalOnly];
+const originalLibrary = allPublished.filter(p=>p.id.startsWith("oa-"));
+const papers = byId(allPublished), sources = byId(R.sources), ideas = byId(R.ideas);
+const searchable = catalogRows;
+ideation.registerPapers(allPublished);
+const libraryPool = () => state.filters.saved ? allPublished :
+  state.filters.collection==="original" ? originalLibrary : searchable;
 const ALL_SCOPE = "All LLM research areas";
 const GROUPS = ["Conferences", "Academic labs", "Industry labs", "Indexes"];
 const STATUSES = ["Candidate", "Shortlisted", "Archived"];
 
 // Compare calendar dates, including overlapping years and months with partial dates.
 function dateBounds(value) {
+  if (/^\d{4}-\d{2}$/.test(value)) {
+    const [year,month]=value.split("-").map(Number);
+    return [value+"-01",new Date(Date.UTC(year,month,0)).toISOString().slice(0,10)];
+  }
   if (/^\d{4}$/.test(value)) return [value + "-01-01", value + "-12-31"];
   if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return [value, value];
   const [month, ...parts] = value.replace(",", "").split(" ");
@@ -40,8 +51,9 @@ function dateBounds(value) {
   d.setUTCMonth(d.getUTCMonth() + 1, 0);
   return [start, d.toISOString().slice(0, 10)];
 }
-const dates = new Map(catalogRows.map(p => [p, dateBounds(p.date)]));
-const timestamps = new Map(catalogRows.map(p => [p, Date.parse(dates.get(p)[0] + "T12:00")]));
+const datedRows = [...indexedRows,...allPublished];
+const dates = new Map(datedRows.map(p => [p, dateBounds(p.date)]));
+const timestamps = new Map(datedRows.map(p => [p, Date.parse(dates.get(p)[0] + "T12:00")]));
 const when = p => timestamps.get(p);
 const inRange = (p, {from, to}) => (!from || dates.get(p)[1] >= from) && (!to || dates.get(p)[0] <= to);
 const reversed = f => f.from && f.to && f.from > f.to;
@@ -59,7 +71,7 @@ const asOf = () => {
 };
 
 const state = {
-  filters: {saved: "", q: "", topic: "", subtopic: "", source: "", kind: "", from: "", to: "", category: "", order: ""},
+  filters: {collection:"", saved: "", citations: "", p: "", q: "", topic: "", subtopic: "", source: "", kind: "", from: "", to: "", category: "", order: ""},
   ideaStatus: "all",
   listY: 0,
   sourceConfig: {...Object.fromEntries(R.sources.map(s => [s.id, true])), ...get("sources", {})},
@@ -73,8 +85,16 @@ const ideaStatus = id => state.ideaDecisions[id] || "Candidate";
 /* ---------- Routing ---------- */
 const route = () => {
   const [path, query = ""] = location.hash.slice(1).split("?");
-  const [page = "overview", id] = path.split("/").filter(Boolean);
+  const [page = workspace.active?"discover":"topics", id] = path.split("/").filter(Boolean);
   const params = new URLSearchParams(query);
+  if (page === "papers" && params.get("topic")==="unassigned") params.delete("topic");
+  if (page === "discovery") {
+    params.set("source","proceedings");
+    const target=researchViews.papersFrom(params);
+    history.replaceState(null,"","#"+target);
+    return {page:"papers",query:new URLSearchParams(target.split("?")[1])};
+  }
+  if (page === "ideas") return {page:"inventory", query:params};
   if (!showResearchers) {
     if (page === "researchers") return {page:"papers", query:new URLSearchParams()};
     if (page === "topics" && params.get("tab") === "researchers") params.delete("tab");
@@ -104,7 +124,7 @@ const mixedVenues = R.papers.some(p => !hasVenue(p));
 const marker = p => mixedVenues ? `<span class="mk${hasVenue(p) ? " ok" : ""}"></span>` : "";
 /* Index records use long proceedings titles. Rows show the common short name and the reader shows the full one. */
 const SHORT_VENUES = [[/^findings .*emnlp/i, "Findings of EMNLP"], [/^findings .*\bacl\b/i, "Findings of ACL"], [/neural information processing systems/i, "NeurIPS"], [/conference on learning representations/i, "ICLR"], [/international conference on machine learning$/i, "ICML"], [/NAACL/, "NAACL"], [/\(EMNLP\)/, "EMNLP"], [/^proceedings of the conference - association for computational linguistics/i, "ACL"], [/^ieee computer society conference on computer vision/i, "CVPR"], [/^transactions on machine learning research/i, "TMLR"]];
-const venue = p => SHORT_VENUES.find(([re]) => re.test(p.venue))?.[1] || p.venue.split(" · ")[0];
+const venue = p => p.conference || SHORT_VENUES.find(([re]) => re.test(p.venue))?.[1] || p.venue.split(" · ")[0];
 /* January 1 in the index usually means only the year is known. */
 const showDate = p => !/^\d{4}-\d{2}-\d{2}$/.test(p.date) ? p.date : p.date.endsWith("-01-01") ? p.date.slice(0, 4) : new Date(p.date + "T12:00").toLocaleDateString("en-US", {dateStyle: "medium"});
 const cites = p => p.citations == null ? "" : ` · <span class="cites">${plural(p.citations, "citation")}</span>`;
@@ -112,7 +132,7 @@ const paperRow = (p, selected, dated) => `<a class="row" href="#papers/${esc(p.i
   <span class="t">${esc(p.title)}</span>
   <span class="m" title="${esc(p.venue)}">${marker(p)}${esc([venue(p), firstAuthor(p), dated && showDate(p)].filter(Boolean).join(", "))}${cites(p)}</span></a>`;
 const paperList = rows => rows.length ? each(newest(rows), p => paperRow(p, false, true)) : empty("No papers in the catalog yet.");
-const venueKey = '<p class="key">Published journals and conference proceedings</p>';
+const venueKey = '<p class="key">ICORE 2026 A* conference papers</p>';
 const ideaMini = i => `<a class="mini" href="#ideas/${esc(i.id)}"><h3>${esc(i.title)}</h3><span class="mute small">${esc(ideaStatus(i.id))}, ${i.papers.length ? plural(i.papers.length, "supporting paper") : "no supporting papers yet"}</span></a>`;
 const decide = id => `<div class="seg" role="group" aria-label="Portfolio status">${each(STATUSES, s => `<button data-action="decide" data-id="${esc(id)}" data-status="${s}" data-k="d-${esc(id)}-${s}" aria-pressed="${ideaStatus(id) === s}">${s}</button>`)}</div>`;
 
@@ -238,6 +258,7 @@ const subtopicRules = {
     "Data-free distillation": /data.free|without data/i
   },
   efficiency: {
+    "Adaptive inference": /adaptive|dynamic|early.exit|conditional comput|test.time comput|budget.aware|routing/i,
     "Routing": /rout|mixture.of.experts/i, "Quantization": /quantiz|low.bit|4.bit/i,
     "Speculative decoding": /speculative|draft model/i, "KV cache": /cache|memory management|pagedattention/i,
     "Pruning": /prun|spars/i, "Serving & inference": /serving|inference|decoding/i,
@@ -277,7 +298,7 @@ const subtopicRules = {
 };
 const subtopicMap = new Map();
 const subtopicsFor = (p, id) => subtopicMap.get(p)?.[id] || [];
-for (const p of catalogRows) {
+for (const p of allPublished) {
   const labels = {};
   for (const id of p.topics) {
     const matches = Object.entries(subtopicRules[id] || {}).filter(([, rule]) => rule.test(p.title));
@@ -297,7 +318,7 @@ const subtopicOptions = (id, rows = inTopic(id)) => {
 };
 function subtopicPicker(id, value, attr) {
   if (!id || !Object.hasOwn(topics,id)) return "";
-  const rows = attr === "filter" ? searchable.filter(p => p.topics.includes(id)) : inTopic(id);
+  const rows = attr === "filter" ? libraryPool().filter(p => p.topics.includes(id)) : inTopic(id);
   return `<select class="field${value ? " set" : ""}" aria-label="Subtopic" data-${attr}="subtopic" data-k="subtopic">
     <option value="">All subtopics (${rows.length})</option>
     ${each(subtopicOptions(id, rows), ([name,n]) => `<option value="${esc(name)}"${value === name ? " selected" : ""}>${esc(name)} (${n})</option>`)}</select>`;
@@ -322,20 +343,25 @@ function reviewerPage() {
 }
 
 /* ---------- Papers ---------- */
-const savedPapers = new Set(get("saved-papers", []).filter(id => papers[id]));
+// Keep off-scope bookmarks on disk when the visible collection changes.
+const storedBookmarks = get("saved-papers", []);
+const hiddenBookmarks = storedBookmarks.filter(id=>!papers[id]);
+const savedPapers = new Set(storedBookmarks.filter(id=>papers[id]));
 const paperKeywords = s => s.toLowerCase().replace(/[‐‑–—-]/g," ").replace(/\b(?:for|in|of|and|the)\b/g," ").split(/\s+/).filter(Boolean);
-const searchText = new Map(searchable.map(p => [p.id, [p.title, ...(p.aliases || []), p.date.slice(0,4), ...p.topics.map(id => topics[id].name), p.authors, p.venue, p.summary, p.method, p.question, ...p.topics.flatMap(id => subtopicsFor(p,id)), ...p.sourceIds.map(id => sources[id].name)].join(" ").toLowerCase().replace(/[‐‑–—-]/g," ")]));
+const searchText = new Map(allPublished.map(p => [p.id, [p.title, ...(p.aliases || []), p.date.slice(0,4), ...p.topics.map(id => topics[id].name), p.authors, p.venue, p.conference, p.record?.idea, p.summary, p.method, p.question, ...p.topics.flatMap(id => subtopicsFor(p,id)), ...p.sourceIds.map(id => sources[id].name)].join(" ").toLowerCase().replace(/[‐‑–—-]/g," ")]));
 const paperText = p => searchText.get(p.id);
+const areaChoices = () => R.topics.map(t=>[t.id,t.name]);
+const citationChoices = [["known","Count available"],["1","1+ citations"],["10","10+ citations"],["50","50+ citations"],["100","100+ citations"],["1000","1,000+ citations"],["unknown","Count unavailable"]];
 const filteredPapers = () => {
   const {q, topic, subtopic, source, kind, category, order} = state.filters;
   if (reversed(state.filters)) return [];
   const words = paperKeywords(q);
-  return sortPapers(searchable.filter(p => (!state.filters.saved || savedPapers.has(p.id)) && inRange(p, state.filters) &&
-    (!category || (category === "survey" ? p.survey : !p.survey)) && (!topic || p.topics.includes(topic)) && (!subtopic || subtopicsFor(p, topic).includes(subtopic)) && (!source || p.sourceIds.includes(source)) &&
-    (!kind || p.kind === kind) && words.every(word => paperText(p).includes(word))), order || "newest");
+  return sortPapers(libraryPool().filter(p => (!state.filters.saved || savedPapers.has(p.id)) && inRange(p, state.filters) &&
+    (!category || (category === "survey" ? p.survey : !p.survey)) && (!topic || p.topics.includes(topic)) && (!subtopic || subtopicsFor(p, topic).includes(subtopic)) && (!source || (source==="proceedings" ? p.record : p.sourceIds.includes(source))) &&
+    matchesCitations(p,state.filters.citations) && (!kind || venue(p) === kind || kind === "Proceedings" && p.kind === "Proceedings") && words.every(word => paperText(p).includes(word))), order || "newest");
 };
 /* Sorting alone does not narrow the list. */
-const hasFilters = () => Object.entries(state.filters).some(([k, v]) => v && k !== "order");
+const hasFilters = () => Object.entries(state.filters).some(([k, v]) => v && k !== "order" && k !== "p" && k !== "collection");
 const select = (key, label, options) => `<select class="field${state.filters[key] ? " set" : ""}" id="f-${key}" data-filter="${key}" data-k="f-${key}" aria-label="${esc(label)}">
   <option value="">${esc(label)}</option>${each(options, ([v, t]) => `<option value="${esc(v)}"${state.filters[key] === v ? " selected" : ""}>${esc(t)}</option>`)}</select>`;
 const monthLabel = new Intl.DateTimeFormat("en-US", {month: "long", year: "numeric"});
@@ -353,9 +379,9 @@ function paperRows(selected) {
     return heading + paperRow(p, p.id === selected);
   });
 }
-const countText = () => (hasFilters() ? filteredPapers().length.toLocaleString("en-US") + " of " : "") + searchable.length.toLocaleString("en-US");
+const countText = () => (hasFilters() ? filteredPapers().length.toLocaleString("en-US") + " of " : "") + libraryPool().length.toLocaleString("en-US");
 /* Position among this catalog's papers in the same area, by citations. */
-const areaRank = p => p.topics.length ? `<div><dt>Rank in ${esc(topics[p.topics[0]].name)}</dt><dd>${rankedPapers(inTopic(p.topics[0])).findIndex(q => q.id === p.id) + 1}<small> of ${inTopic(p.topics[0]).length}</small></dd></div>` : "";
+const areaRank = p => p.conference && p.topics.length ? `<div><dt>Rank in ${esc(topics[p.topics[0]].name)}</dt><dd>${rankedPapers(inTopic(p.topics[0])).findIndex(q => q.id === p.id) + 1}<small> of ${rankedPapers(inTopic(p.topics[0])).length}</small></dd></div>` : "";
 function related(p) {
   const people = q => new Set(Object.values(q.leaders || {}).flat().map(a => a.id)), mine = people(p);
   const same = rankedPapers(searchable.filter(q => q.id !== p.id && [...people(q)].some(id => mine.has(id)))).slice(0, 3);
@@ -393,7 +419,7 @@ function paperPage(id) {
   if (!id) return libraryPage();
   if (!papers[id]) return notFound();
   const p = selectedPaper(id);
-  const used = R.sources.filter(s => searchable.some(p => p.sourceIds.includes(s.id)));
+  const used = R.sources.filter(s => libraryPool().some(p => p.sourceIds.includes(s.id)));
   return `<div class="split sel">
     <section class="list-pane" aria-label="Paper list">
       <div class="filters">
@@ -401,16 +427,17 @@ function paperPage(id) {
         <a class="link to-table" href="#${esc(papersPath(state.filters))}">← Back to table</a>
         <input class="field" type="search" id="f-q" data-filter="q" data-k="f-q" placeholder="Title, author, lab or method" aria-label="Filter papers" value="${esc(state.filters.q)}" autocomplete="off">
         <div class="main-filters">
-          ${select("topic", "All areas", R.topics.map(t => [t.id, t.name]))}
+          ${select("topic", "All areas", areaChoices())}
           ${select("order", "Newest first", SORT_MENU)}
         </div>
         <div id="paper-subtopics">${subtopicPicker(state.filters.topic, state.filters.subtopic, "filter")}</div>
-        <details${["source", "kind", "category", "from", "to"].some(k => state.filters[k]) ? " open" : ""}><summary>More filters</summary>
-          ${select("source", "All sources", used.map(s => [s.id, s.name]))}
+        <details${["source", "kind", "category", "from", "to","citations"].some(k => state.filters[k]) ? " open" : ""}><summary>More filters</summary>
+          ${select("source", "All sources", paperSourceChoices(used))}
           <div class="main-filters">
             ${select("category", "Surveys and research", [["survey","Surveys"],["research","Other research"]])}
-            ${select("kind", "All types", [...new Set(R.papers.map(x => x.kind))].map(k => [k, k]))}
+            ${venueSelect()}
           </div>
+          ${select("citations","All citations",citationChoices)}
           <div class="dates">${dateFields(state.filters, "filter")}</div>
           <p class="range-note">${dateHint} Researcher rankings use fractional citations within each area.</p>
           ${action("Reset all","clear-filters","link")}
@@ -424,6 +451,7 @@ function paperPage(id) {
 }
 /* Filter edits update the list in place so the search box keeps focus and caret. */
 function applyFilters() {
+  state.filters.p="";
   document.querySelectorAll("select[data-filter]").forEach(el => {
     const value = state.filters[el.dataset.filter];
     if (el.dataset.filter === "order" && value && ![...el.options].some(o => o.value === value)) el.add(new Option(SORTS[value][0], value));
@@ -516,10 +544,11 @@ const allPeople = [...people.values()].sort((a, b) => b.total - a.total || a.nam
 const yearOf = p => Number(dates.get(p)[0].slice(0, 4));
 const person = a => !showResearchers ? esc(a.name) : `<a class="link" href="#researchers/${esc(a.id)}">${esc(a.name)}</a>`;
 const tally = values => [...values.reduce((m, v) => m.set(v, (m.get(v) || 0) + 1), new Map())].sort(([a, n], [b, m]) => m - n || String(a).localeCompare(b));
-/* Team members' profiles come from team.js, outside the catalog. Their works can include preprints. */
+/* Include only profile works with a matching publication in the A* catalog. */
 const teamPeople = (R.team?.people || []).map(t => {
-  const areas = tally([...t.works.flatMap(w => w.topics), ...(t.focus || [])]).map(([id]) => id);
-  return {...t, team: true, areas, total: t.works.reduce((s, w) => s + (w.citations || 0), 0)};
+  const works=t.works.filter(w=>searchable.some(p=>p.url===w.url));
+  const areas=tally([...works.flatMap(w=>w.topics),...(t.focus||[])]).map(([id])=>id);
+  return {...t,works,ideas:[],team:true,areas,total:works.reduce((s,w)=>s+(w.citations||0),0)};
 });
 const teamById = byId(teamPeople);
 /* The profile's main outside link: OpenAlex when the member has a record there, else the first link they gave. */
@@ -661,7 +690,7 @@ function teamDetail(r) {
   const [site, url] = profileLink(r);
   const about = [r.role || r.institution, !r.links && `From their OpenAlex record, checked ${day(R.team.checkedOn, {dateStyle: "long"})}`].filter(Boolean).join(". ");
   const header = head(r.name, about ? about + "." : "Team member.", `<span class="head-links">${each(r.links?.slice(1) || [], ([n, u]) => out(u, n))}${out(url, (r.links ? "" : "Full record on ") + site, "btn")}</span>`) + social("researchers/" + r.id);
-  const noPapers = empty(`${r.name.split(" ")[0]}'s papers haven't been added yet. They aren't in OpenAlex, Semantic Scholar or arXiv, so they're added from PDFs.`);
+  const noPapers = empty(`${r.name.split(" ")[0]}'s papers have no matches in this A* catalog.`);
   return profileShell(r, header, [["overview", "Overview"], ["papers", "Papers", works.length], ["ideas", "Ideas", ideas.length], ["reading", "Reading", reading.length], ["submit", "Submit"]], {
     overview: () => factsRow([["Works", works.length], ["Citations", works.some(w => w.citations != null) ? r.total.toLocaleString("en-US") : "–"], ["Years", !years.length ? "–" : years[0] === years[1] ? years[0] : years.join("–")], ["Ideas", ideas.length]]) +
       `<div class="two"><div>
@@ -814,11 +843,17 @@ function workflowGraph() {
     ${each(R.agents, node)}${gate(538, TOP + STEP + 5, 74, ["Human", "approval"])}${gate(X[3], endY, W, ["Human authorizes submission"])}
   </svg></div>`;
 }
-const workflow = () => head("How ResearchOS works", "An orchestrator routes evidence between agents, saves every handoff and stops for a person before compute is spent or a paper is submitted.", action("Run simulation", "run", "btn main")) +
+const workflow = () => head("How ResearchOS works", workspace.active?
+  "Discover papers, compare evidence and save a research question. Review it in Projects before planning an experiment.":
+  "Explore the proposed agent roles and try the simulation.") +
   section("How agents hand off work", workflowGraph() + `<p class="key"><span><i></i>Handoff</span><span><i class="d"></i>Returned for revision</span><span><i class="g"></i>Human decision</span></p>`, "", "Select an agent to see its inputs, outputs and gates.") +
   `<div class="half">${section("Review outcomes", defs([["Advance", "Scientific validation passes and an authorized person approves."], ["Revise", "The reviewer finds issues and the originating agent gets structured feedback."], ["Reject", "Evidence is insufficient, novelty is missing, the study is infeasible, or the revision budget is spent."]]))}
   ${section("What the orchestrator enforces", lines(["Deterministic state transitions", "Structured JSON input and output contracts", "A shared evidence and artifact store", "Bounded revision loops", "Explicit errors, costs and audit trail"]))}</div>
-  <section class="sec"><div class="sec-head"><h2>What is live today</h2></div>${defs([["Live", "The paper map, the library and the submission calendar."], ["Simulated", `The agent workflow. ${link("runs", "Step through a run")}`], ["Planning", `${link("experiments", "Experiments")} can be linked to papers in this browser. No compute is connected and no ${link("publications", "manuscript")} has been submitted.`]])}</section>`;
+  <section class="sec"><div class="sec-head"><h2>Available tools</h2></div>${defs([
+    ["Research",workspace.active?"Local paper search, source comparisons and rule-based project reviews.":"Paper library, map and submission calendar."],
+    ["Simulation","A walkthrough of agent handoffs using sample data."],
+    ["Experiments","Plan studies and record results here. Training and submission happen outside ResearchOS."]
+  ])}</section>`;
 
 /* ---------- Experiments and publications ---------- */
 const publications = () => head("Publications", "No manuscript has been drafted and nothing has been submitted.", link("venues", "See where to submit", "btn")) +
@@ -895,7 +930,8 @@ const searchIndex = [
   ...showResearchers ? [["Researchers", [...teamPeople, ...allPeople].map(r => ["researchers/" + r.id, r.name, r.areas.map(t => topics[t].name).join(", "), r.name])]] : [],
   ["Models", allModels().map(m => ["models?view=families&q=" + encodeURIComponent(m.name), m.name, `${m.company} · ${archName(m.arch)}`, [m.name, m.company, m.arch, ...m.features].join(" ")])],
   ["Research areas", R.topics.map(t => ["topics/" + t.id, t.name, "", [t.name, ...t.sub, ...subtopicOptions(t.id).map(([name]) => name)].join(" ")])],
-  ["Hypotheses", R.ideas.map(i => ["ideas/" + i.id, i.title, "", i.title + " " + i.hypothesis])],
+  ["Research proposals", proposals.briefs.map(b=>["inventory/"+b.id,b.title,b.venue,b.title+" "+b.question])],
+  ["Paper methods", R.workflowData.papers.filter(p=>p.idea).map(p=>["inventory/"+p.id,p.title,p.venue,p.title+" "+p.idea])],
   ["Sources", R.sources.map(s => ["sources/" + s.id, s.name, "", s.name])],
   ["Where to submit", [...R.venues.open, ...R.venues.expected, ...R.venues.rolling].map(v => ["venues/" + v.id, v.name, v.scope, v.name + " " + v.scope])],
   ["Call for reviewers", R.reviewers.calls.map(c => ["reviewers/" + c.id, c.name, c.role, c.name + " reviewer review " + c.scope])],
@@ -926,8 +962,26 @@ function pick(delta) {
 }
 
 /* ---------- Render ---------- */
-const NAV = [["overview", "Map"], ["topics", "Areas"], ["papers", "Papers"], ["researchers", "Researchers"], ["models", "Models"], ["experiments", "Experiments"], ["venues", "Submit"], ["workflow", "About"]].filter(([key]) => showResearchers || key !== "researchers");
+const NAV = [
+  ...(workspace.active?[
+    ["discover","Discover","Research"],["projects","Projects"],["experiments","Experiments"],
+    ["papers","Paper library","Reference"],["inventory","Idea library"],["topics","Area guides"]
+  ]:[
+    ["pipeline","Pipeline","Workspace"],["drafts","My drafts"],["experiments","Experiments"],
+    ["papers","Papers","Explore"],["inventory","Research ideas"],["topics","Areas"]
+  ]),
+  ["overview","Map"], ["models","Models"], ["researchers","Researchers"],
+  ["venues","Find a venue","Publication"], ["tracker","Submission tracker"], ["workflow","About"]
+].filter(([key]) => showResearchers || key !== "researchers");
 const navIcons = {
+  discover:'<circle cx="10" cy="10" r="8"/><path d="m14 6-2.5 5.5L6 14l2.5-5.5z"/>',
+  projects:'<path d="M2 5h6l2 2h8v10H2zM2 10h16"/>',
+  pipeline:'<path d="M2 3h16v14H2zM7 3v14m6-14v14M2 8h5m6 3h5"/>',
+  drafts:'<path d="M11 4H3v13h13v-7M8 12l1-4 7-7 3 3-7 7z"/>',
+  intelligence:'<path d="M2 17h16M4 13V9m6 4V3m6 10V6"/>',
+  inventory:'<path d="M8 18h4M7 15v-2a6 6 0 1 1 6 0v2zM10 15V9"/>',
+  reviews:'<path d="M3 3h14v12H9l-4 3v-3H3zM7 9l2 2 4-5"/>',
+  tracker:'<rect x="3" y="3" width="14" height="14" rx="2"/><path d="M7 3v14m6-14v14"/>',
   experiments: '<path d="M7 2h6M8 2v6L3 16q-1 2 1 2h12q2 0 1-2l-5-8V2M6 12h8"/>',
   researchers: '<circle cx="8" cy="6" r="3"/><path d="M2 17v-1a6 5 0 0 1 12 0v1M14 3a3 3 0 0 1 0 6m1 3q3 1 3 5"/>',
   models: '<path d="m10 2 8 4.5v7L10 18l-8-4.5v-7zM2 6.5l8 4.5 8-4.5M10 11v7"/>',
@@ -937,9 +991,10 @@ const navIcons = {
   venues: '<path d="M10 13V2m-4 4 4-4 4 4M3 12v5h14v-5"/>',
   workflow: '<circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.3"/>'
 };
+document.querySelector(".brand").href=workspace.active?"#discover":"#topics";
 const primaryNav = $("#nav");
-primaryNav.innerHTML = each(NAV, ([key, label]) =>
-  `<a href="#${key}"><svg aria-hidden="true" viewBox="0 0 20 20" width="19" height="19">${navIcons[key]}</svg>${label}</a>`);
+primaryNav.innerHTML = each(NAV, ([key, label, group]) =>
+  `${group ? `<span class="nav-heading">${group}</span>` : ""}<a href="#${key}"><svg aria-hidden="true" viewBox="0 0 20 20" width="19" height="19">${navIcons[key]}</svg>${label}</a>`);
 
 // Native popovers handle outside clicks, Escape and keyboard focus on small screens.
 const mobileNav = matchMedia("(max-width: 860px)");
@@ -959,13 +1014,17 @@ primaryNav.addEventListener("click", event => {
   }
 });
 
-const ABOUT = [["workflow", "How it works"], ["agents", "Agents"], ["ideas", "Hypotheses"], ["sources", "Sources"], ["runs", "Simulation"]];
-const PAGE_NAMES = Object.fromEntries([...NAV, ...ABOUT, ["topics", "Research areas"], ["reviewers", "Call for reviewers"], ["tracker", "Submission tracker"], ["experiments", "Experiments"], ["publications", "Publications"]]);
+const ABOUT = [["workflow", "How it works"], ["agents", "Agents"], ["sources", "Sources"], ["runs", "Simulation"]];
+const PAGE_NAMES = Object.fromEntries([...NAV, ["drafts","My drafts"], ["pipeline","Next actions"], ...ABOUT, ["topics", "Research areas"], ["reviewers", "Call for reviewers"], ["tracker", "Submission tracker"], ["experiments", "Experiments"], ["publications", "Publications"]]);
 const inAbout = page => ABOUT.some(([k]) => k === page) || page === "publications";
-const navKey = page => ["reviewers", "tracker"].includes(page) ? "venues" : inAbout(page) ? "workflow" : page;
-const WIDE = ["topics", "workflow", "agents", "venues", "reviewers", "papers", "researchers", "tracker", "models"];
+const navKey = page => workspace.active && ["pipeline","drafts"].includes(page) ? "projects" : page === "intelligence" ? "papers" : page === "reviewers" ? "venues" : inAbout(page) ? "workflow" : page;
+const WIDE = ["discover","projects","pipeline","drafts","inventory", "intelligence", "reviews", "topics", "workflow", "agents", "venues", "reviewers", "papers", "researchers", "tracker", "models"];
 const notFound = () => head("Page not found", "That link does not match anything in this workspace.", link("overview", "Go home", "btn"));
 const views = {
+  discover:workspace.active?discovery.page:topicPage,
+  pipeline:pipelinePage, projects:workspace.active?workspace.page:notFound,
+  intelligence:researchViews.intelligence,
+  drafts:ideation.view, inventory:researchViews.inventory, reviews:researchViews.reviews,
   overview: () => homePage(), workflow, experiments, publications, runs: runHistory,
   papers: paperPage,
   venues: venuePage,
@@ -974,7 +1033,6 @@ const views = {
   tracker: () => trackerPage(),
   models: () => modelsPage(),
   topics: id => id ? topicDetail(id) : topicPage(),
-  ideas: id => id ? ideaDetail(id) : ideaPage(),
   sources: id => id ? sourceDetail(id) : sourcePage(),
   agents: id => id ? agentDetail(id) : agentDirectory(),
 };
@@ -982,10 +1040,13 @@ function render() {
   const {page, id, query} = route();
   if (page === "papers") {
     if (!id) Object.keys(state.filters).forEach(k => { state.filters[k] = query.get(k) || ""; });
-    else if (papers[id] && !filteredPapers().includes(papers[id])) Object.keys(state.filters).forEach(k => { state.filters[k] = ""; });
+    else if (papers[id] && !filteredPapers().includes(papers[id])) {
+      Object.keys(state.filters).forEach(k => { state.filters[k] = ""; });
+      if(!papers[id].conference) state.filters.collection="original";
+    }
   }
   const focused = document.activeElement?.dataset?.k, scroll = $("#rows")?.scrollTop;
-  for (const anchor of primaryNav.children) {
+  for (const anchor of primaryNav.querySelectorAll("a")) {
     if (anchor.hash === "#" + navKey(page)) anchor.setAttribute("aria-current", "page");
     else anchor.removeAttribute("aria-current");
   }
@@ -993,10 +1054,26 @@ function render() {
   const html = view(id);
   const tabs = inAbout(page) && !id ? `<nav class="area-tabs" aria-label="About ResearchOS">${each(ABOUT, ([key, label]) => `<a href="#${key}"${key === page ? ' aria-current="page"' : ""}>${label}</a>`)}</nav>` : "";
   $("#main").innerHTML = /^<div class="(split|home)/.test(html) ? html : `<div class="page${WIDE.includes(page) ? " wide" : ""}">${tabs}${html}</div>`;
+  for(const message of researchStore.problems.values()){
+    const warning=document.createElement("p");
+    warning.className="warn";
+    warning.setAttribute("role","alert");
+    warning.textContent=message;
+    $("#main").prepend(warning);
+  }
   startMap();
   startCommunity();
   startTracker();
   startExperimentLogs();
+  projectReviews.start();
+  discovery.start();
+  if(page==="experiments" && query.get("focus")==="results") {
+    requestAnimationFrame(()=>{
+      const results=$("#experiment-form [name=results]");
+      results?.focus();
+      results?.scrollIntoView({block:"center"});
+    });
+  }
   $("#tip").hidden = true;
   if (scroll && $("#rows")) $("#rows").scrollTop = scroll;
   if (focused) document.querySelector(`[data-k="${CSS.escape(focused)}"]`)?.focus({preventScroll: true});
@@ -1048,7 +1125,7 @@ document.addEventListener("click", e => {
   }
   if (act === "run") startRunDialog();
   if (act === "close" || act === "search-result") $("#dialog").close();
-  if (act === "clear-filters") go("papers");
+  if (act === "clear-filters") go(papersPath({collection:state.filters.collection}));
   if (act === "source-toggle") { state.sourceConfig[id] = !state.sourceConfig[id]; put("sources", state.sourceConfig); render(); }
   if (act === "decide") { state.ideaDecisions[id] = status; put("ideas", state.ideaDecisions); render(); toast(`Marked as ${status.toLowerCase()} in this browser.`); }
   if (act === "pause") { clearTimeout(timer); state.run.status = "Paused"; put("run", state.run); render(); }
@@ -1119,4 +1196,8 @@ document.addEventListener("focusin", showTip);
 window.addEventListener("scroll", () => { $("#tip").hidden = true; }, {passive: true, capture: true});
 
 if (state.run?.status === "Running") { state.run.status = "Paused"; put("run", state.run); }
-render();
+workspace.start();
+
+window.addEventListener("storage",event=>{
+  if(route().page==="pipeline" && (!event.key || ["rs:experiments","rs:idea-drafts"].includes(event.key)))render();
+});

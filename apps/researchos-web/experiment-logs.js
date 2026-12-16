@@ -45,7 +45,7 @@ function parseTrainer(text){
 }
 function experimentLogPanel(id){
   return `<section class="experiment-logs" data-log-plan="${esc(id)}"><h2>Run logs</h2>
-    <p class="mute">Attach an NVIDIA CSV or a Hugging Face trainer_state.json. Files stay in this browser. Each import is saved separately.</p>
+    <p class="mute">Attach an NVIDIA CSV or a Hugging Face trainer_state.json. Files are stored locally. Each import is saved separately.</p>
     <details><summary>Capture GPU samples every five seconds</summary>${gpuCaptureHelp()}</details>
     <label class="btn">Import run log<input type="file" accept=".csv,.json" id="experiment-file"></label>
     <p role="status"></p><div class="run-files"></div></section>`;
@@ -78,13 +78,13 @@ function logTable(record){
     <div class="training-grid" tabindex="0"><table><thead><tr>${each(headings,h=>`<th scope="col">${h}</th>`)}</tr></thead>
     <tbody>${each(gpu?rows:rows.slice(-20),r=>`<tr>${each(r,v=>`<td>${esc(v)}</td>`)}</tr>`)}</tbody></table></div>
     <div class="actions"><button class="link" data-export-log="${record.key}">Download original</button>
-    <button class="link" data-remove-log="${record.key}">Remove</button></div></article>`;
+    ${workspace.active?"":`<button class="link" data-remove-log="${record.key}">Remove</button>`}</div></article>`;
 }
 async function startExperimentLogs(){
   const box=$("[data-log-plan]");
   if(!box) return;
   try{
-    const files=await accessLogs(false,s=>s.index("plan").getAll(box.dataset.logPlan));
+    const files=workspace.active?workspace.rows("logs").filter(row=>row.plan===box.dataset.logPlan):await accessLogs(false,s=>s.index("plan").getAll(box.dataset.logPlan));
     box.querySelector(".run-files").innerHTML=each(files.sort((a,b)=>b.created-a.created),logTable);
     box.querySelector("[role=status]").textContent=files.length?"":"No logs attached yet.";
   } catch {box.querySelector("[role=status]").textContent="Unable to read local run logs in this browser.";}
@@ -98,7 +98,9 @@ document.addEventListener("change",async e=>{
     const gpu=/\.csv$/i.test(file.name);
     const text=await file.text();
     if(gpu) parseGPU(text); else parseTrainer(text);
-    await accessLogs(true,s=>s.add({key:crypto.randomUUID(),plan:box.dataset.logPlan,name:file.name,created:Date.now(),kind:gpu?"GPU":"Trainer",text}));
+    const record={key:crypto.randomUUID(),plan:box.dataset.logPlan,name:file.name,created:Date.now(),kind:gpu?"GPU":"Trainer",text};
+    if(workspace.active)await workspace.save("logs",{...record,id:record.key,updated:record.created},null);
+    else await accessLogs(true,s=>s.add(record));
     await startExperimentLogs();
   }catch(err){status.textContent=err.message || "Could not import this file.";}
   e.target.value="";
@@ -112,7 +114,7 @@ document.addEventListener("click",async e=>{
       await accessLogs(true,s=>s.delete(b.dataset.removeLog));
       return startExperimentLogs();
     }
-    const file=await accessLogs(false,s=>s.get(b.dataset.exportLog));
+    const file=workspace.active?workspace.find("logs",b.dataset.exportLog):await accessLogs(false,s=>s.get(b.dataset.exportLog));
     const a=document.createElement("a");
     a.href=URL.createObjectURL(new Blob([file.text],{type:"text/plain"}));
     a.download=file.name;

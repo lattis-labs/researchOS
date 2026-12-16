@@ -52,13 +52,9 @@ window.RS.paperDetails = {
     "excerpt": "We present QLoRA, an efficient finetuning approach that reduces memory usage enough to finetune a 65B parameter model on a single 48GB GPU while preserving full 16-bit finetuning task performance. QLoRA backpropagates gradients through a frozen, 4-bit quantized pretrained language model into Low Rank Adapters~(LoRA). Our best model family, which we name Guanaco, outperforms all previous openly released models on the Vicuna benchmark, reaching 99.3% of the performance level of ChatGPT while only requiring 24 hours of finetuning on a single GPU. …"
   },
   "oa-W4404534210": {
-    "pdf": "https://arxiv.org/pdf/2311.05232",
-    "version": "preprint",
     "excerpt": "The emergence of large language models (LLMs) has marked a significant breakthrough in natural language processing (NLP), fueling a paradigm shift in information acquisition. Nevertheless, LLMs are prone to hallucination, generating plausible yet nonfactual content. This phenomenon raises significant concerns over the reliability of LLMs in real-world information retrieval (IR) systems and has attracted intensive research to detect and mitigate such hallucinations. …"
   },
   "oa-W4402727764": {
-    "pdf": "https://arxiv.org/pdf/2310.03744",
-    "version": "preprint",
     "excerpt": "Large multimodal models (LMM) have recently shown encouraging progress with visual instruction tuning. In this paper, we present the first systematic study to investigate the design choices of LMMs in a controlled setting under the LLaVA framework. We show that the fully-connected vision-language connector in LLaVA is surprisingly power-ful and data-efficient. With simple modifications to LLa VA, namely, using CLIP- ViT-L-336px with an MLP projection and adding academic-task-oriented VQA data with response formatting prompts, we establish stronger baselines that achieve state-of-the-art across 11 benchmarks. …"
   },
   "oa-W2798812533": {
@@ -67,14 +63,9 @@ window.RS.paperDetails = {
     "excerpt": "Inductive transfer learning has greatly impacted computer vision, but existing approaches in NLP still require task-specific modifications and training from scratch. We propose Universal Language Model Fine-tuning (ULMFiT), an effective transfer learning method that can be applied to any task in NLP, and introduce techniques that are key for fine-tuning a language model. Our method significantly outperforms the state-of-the-art on six text classification tasks, reducing the error by 18-24% on the majority of datasets. …"
   },
   "oa-W4391136507": {
-    "pdf": "https://arxiv.org/pdf/2307.03109",
-    "version": "preprint",
     "excerpt": "Large language models (LLMs) are gaining increasing popularity in both academia and industry, owing to their unprecedented performance in various applications. As LLMs continue to play a vital role in both research and daily use, their evaluation becomes increasingly critical, not only at the task level, but also at the society level for better understanding of their potential risks. Over the past years, significant efforts have been made to examine LLMs from various perspectives. …"
   },
-  "oa-W3034368386": {
-    "pdf": "https://arxiv.org/pdf/2006.05525",
-    "version": "preprint"
-  },
+  "oa-W3034368386": {},
   "oa-W2788388592": {
     "pdf": "https://www.sciencedirect.com/science/article/pii/S0893608019300231/pdf",
     "version": "publishedVersion",
@@ -99,13 +90,9 @@ window.RS.paperDetails = {
     "excerpt": "One major obstacle towards AI is the poor ability of models to solve new problems quicker, and without forgetting previously acquired knowledge. To better understand this issue, we study the problem of continual learning, where the model observes, once and one by one, examples concerning a sequence of tasks. First, we propose a set of metrics to evaluate models learning over a continuum of data. These metrics characterize models not only by their test accuracy, but also in terms of their ability to transfer knowledge across tasks. …"
   },
   "oa-W2174868984": {
-    "pdf": "https://arxiv.org/pdf/1511.04508",
-    "version": "preprint",
     "excerpt": "Deep learning algorithms have been shown to perform extremely well on many classical machine learning problems. However, recent studies have shown that deep learning, like other machine learning techniques, is vulnerable to adversarial samples: inputs crafted to force a deep neural network (DNN) to provide adversary-selected outputs. Such attacks can seriously undermine the security of the system supported by the DNN, sometimes with devastating consequences. …"
   },
   "oa-W4378189609": {
-    "pdf": "https://arxiv.org/pdf/2211.09110",
-    "version": "preprint",
     "excerpt": "Language models (LMs) like GPT-3, PaLM, and ChatGPT are the foundation for almost all major language technologies, but their capabilities, limitations, and risks are not well understood. We present Holistic Evaluation of Language Models (HELM) to improve the transparency of LMs. LMs can serve many purposes and their behavior should satisfy many desiderata. To navigate the vast space of potential scenarios and metrics, we taxonomize the space and select representative subsets. We evaluate models on 16 core scenarios and 7 metrics, exposing important trade-offs. …"
   },
   "oa-W3101045333": {
@@ -139,8 +126,6 @@ window.RS.paperDetails = {
     "excerpt": "Large language models (LLMs) have demonstrated remarkable capabilities in language generation, understanding, and few-shot learning in recent years. An extensive body of work has explored how their performance may be further improved through the tools of prompting, ranging from verification, self-consistency, or intermediate scratchpads. In this paper, we present a complementary approach to improve language responses where multiple language model instances propose and debate their individual responses and reasoning processes over multiple rounds to arrive at a common final answer. …"
   },
   "oa-W4403883066": {
-    "pdf": "https://arxiv.org/pdf/2409.19256",
-    "version": "preprint",
     "excerpt": "Reinforcement Learning from Human Feedback (RLHF) is widely used in Large Language Model (LLM) alignment. Traditional RL can be modeled as a dataflow, where each node represents computation of a neural network (NN) and each edge denotes data dependencies between the NNs. RLHF complicates the dataflow by expanding each node into a distributed LLM training or generation program, and each edge into a many-to-many multicast. …"
   },
   "oa-W4281483047": {
@@ -175,13 +160,9 @@ window.RS.paperDetails = {
     "excerpt": "BIG-Bench (Srivastava et al., 2022) is a diverse evaluation suite that focuses on tasks believed to be beyond the capabilities of current language models. Language models have already made good progress on this benchmark, with the best model in the BIG-Bench paper outperforming average reported human-rater results on 65% of the BIG-Bench tasks via few-shot prompting. But on what tasks do language models fall short of average human-rater performance, and are those tasks actually unsolvable by current language models? …"
   },
   "oa-W4392173735": {
-    "pdf": "https://arxiv.org/pdf/2302.00487",
-    "version": "preprint",
     "excerpt": "To cope with real-world dynamics, an intelligent system needs to incrementally acquire, update, accumulate, and exploit knowledge throughout its lifetime. This ability, known as continual learning, provides a foundation for AI systems to develop themselves adaptively. In a general sense, continual learning is explicitly limited by catastrophic forgetting, where learning a new task usually results in a dramatic performance drop of the old tasks. Beyond this, increasingly numerous advances have emerged in recent years that largely extend the understanding and application of continual learning. …"
   },
   "oa-W2963140444": {
-    "pdf": "https://arxiv.org/pdf/1904.05068",
-    "version": "preprint",
     "excerpt": "Knowledge distillation aims at transferring knowledge acquired in one model (a teacher) to another model (a student) that is typically smaller. Previous approaches can be expressed as a form of training the student to mimic output activations of individual data examples represented by the teacher. We introduce a novel approach, dubbed relational knowledge distillation (RKD), that transfers mutual relations of data examples instead. For concrete realizations of RKD, we propose distance-wise and angle-wise distillation losses that penalize structural differences in relations. …"
   },
   "oa-W4402667093": {
@@ -230,8 +211,6 @@ window.RS.paperDetails = {
     "excerpt": "Multimodal Large Language Model (MLLM) relies on the powerful LLM to perform multimodal tasks, showing amazing emergent abilities in recent studies, such as writing poems based on an image. However, it is difficult for these case studies to fully reflect the performance of MLLM, lacking a comprehensive evaluation. In this paper, we fill in this blank, presenting the first comprehensive MLLM Evaluation benchmark MME. It measures both perception and cognition abilities on a total of 14 subtasks. …"
   },
   "oa-W4413146669": {
-    "pdf": "https://arxiv.org/pdf/2405.21075",
-    "version": "preprint",
     "excerpt": "In the quest for artificial general intelligence, Multi-modal Large Language Models (MLLMs) have emerged as a focal point in recent advancements. However, the predominant focus remains on developing their capabilities in static image understanding. The potential of MLLMs to process sequential visual data is still insufficiently explored, highlighting the lack of a comprehensive, high-quality assessment of their performance. In this paper, we introduce Video-MME, the first-ever full-spectrum, Multi-Modal Evaluation benchmark of MLLMs in Video analysis. …"
   },
   "oa-W4411630045": {
@@ -263,8 +242,6 @@ window.RS.paperDetails = {
     "excerpt": "We present an easy and efficient method to extend existing sentence embedding models to new languages. This allows to create multilingual versions from previously monolingual models. The training is based on the idea that a translated sentence should be mapped to the same location in the vector space as the original sentence. We use the original (monolingual) model to generate sentence embeddings for the source language and then train a new system on translated sentences to mimic the original model. …"
   },
   "oa-W4312238419": {
-    "pdf": "https://arxiv.org/pdf/2112.08654",
-    "version": "preprint",
     "excerpt": "The mainstream paradigm behind continual learning has been to adapt the model parameters to non-stationary data distributions, where catastrophic forgetting is the central challenge. Typical methods rely on a rehearsal buffer or known task identity at test time to retrieve learned knowl-edge and address forgetting, while this work presents a new paradigm for continual learning that aims to train a more succinct memory system without accessing task identity at test time. Our method learns to dynamically prompt (L2P) a pre-trained model to learn tasks sequen-tially under different task transitions. …"
   },
   "oa-W2902456977": {
@@ -273,8 +250,6 @@ window.RS.paperDetails = {
     "excerpt": "Continual learning is the problem of learning new tasks or knowledge while protecting old knowledge and ideally generalizing from old experience to learn new tasks faster. Neural networks trained by stochastic gradient descent often degrade on old tasks when trained successively on new tasks with different data distributions. This phenomenon, referred to as catastrophic forgetting, is considered a major hurdle to learning with non-stationary data or sequences of new tasks, and prevents networks from continually accumulating knowledge and skills. …"
   },
   "oa-W3187255235": {
-    "pdf": "https://arxiv.org/pdf/2104.04473",
-    "version": "preprint",
     "excerpt": "Large language models have led to state-of-the-art accuracies across several tasks. However, training these models efficiently is challenging because: a) GPU memory capacity is limited, making it impossible to fit large models on even a multi-GPU server, and b) the number of compute operations required can result in unrealistically long training times. Consequently, new methods of model parallelism such as tensor and pipeline parallelism have been proposed. Unfortunately, naive usage of these methods leads to scaling issues at thousands of GPUs. …"
   },
   "oa-W7133227044": {
@@ -344,13 +319,9 @@ window.RS.paperDetails = {
     "excerpt": "Knowledge distillation (KD) is widely used for compressing a teacher model to reduce its inference cost and memory footprint, by training a smaller student model. However, current KD methods for auto-regressive sequence models suffer from distribution mismatch between output sequences seen during training and those generated by the student during inference. To address this issue, we introduce Generalized Knowledge Distillation (GKD). …"
   },
   "oa-W4402754134": {
-    "pdf": "https://arxiv.org/pdf/2308.00692",
-    "version": "preprint",
     "excerpt": "Although perception systems have made remarkable ad-vancements in recent years, they still rely on explicit human instruction or pre-defined categories to identify the target objects before executing visual recognition tasks. Such systems cannot actively reason and comprehend implicit user intention. In this work, we propose a new segmentation task - reasoning segmentation. The task is designed to output a segmentation mask given a complex and implicit query text. …"
   },
   "oa-W2964161024": {
-    "pdf": "https://arxiv.org/pdf/1907.09682",
-    "version": "preprint",
     "excerpt": "Knowledge distillation is a widely applicable technique for training a student neural network under the guidance of a trained teacher network. For example, in neural network compression, a high-capacity teacher is distilled to train a compact student; in privileged learning, a teacher trained with privileged data is distilled to train a student without access to that data. The distillation loss determines how a teacher's knowledge is captured and transferred to the student. …"
   },
   "oa-W4415796822": {
@@ -386,8 +357,6 @@ window.RS.paperDetails = {
     "excerpt": "Recent work has embodied LLMs as agents, allowing them to access tools, perform actions, and interact with external content (e.g., emails or websites). However, external content introduces the risk of indirect prompt injection (IPI) attacks, where malicious instructions are embedded within the content processed by LLMs, aiming to manipulate these agents into executing detrimental actions against users. Given the potentially severe consequences of such attacks, establishing benchmarks to assess and mitigate these risks is imperative. …"
   },
   "oa-W4226426325": {
-    "pdf": "https://arxiv.org/pdf/2203.08679",
-    "version": "preprint",
     "excerpt": "State-of-the-art distillation methods are mainly based on distilling deep features from intermediate layers, while the significance of logit distillation is greatly overlooked. To provide a novel viewpoint to study logit distillation, we re-formulate the classical KD loss into two parts, i.e., target class knowledge distillation (TCKD) and non-target class knowledge distillation (NCKD). We empirically investigate and prove the effects of the two parts: TCKD transfers knowledge concerning the “difficulty” of training samples, while NCKD is the prominent reason why logit distillation works. …"
   },
   "oa-W3176828726": {
@@ -419,8 +388,6 @@ window.RS.paperDetails = {
     "excerpt": "Retrieval-Augmented Language Modeling (RALM) methods, which condition a language model (LM) on relevant documents from a grounding corpus during generation, were shown to significantly improve language modeling performance. In addition, they can mitigate the problem of factually inaccurate text generation and provide natural source attribution mechanism. Existing RALM approaches focus on modifying the LM architecture in order to facilitate the incorporation of external information, significantly complicating deployment. …"
   },
   "oa-W2987861506": {
-    "pdf": "https://arxiv.org/pdf/1905.08094",
-    "version": "preprint",
     "excerpt": "Convolutional neural networks have been widely deployed in various application scenarios. In order to extend the applications' boundaries to some accuracy-crucial domains, researchers have been investigating approaches to boost accuracy through either deeper or wider network structures, which brings with them the exponential increment of the computational and storage cost, delaying the responding time. …"
   },
   "oa-W4389518784": {
@@ -449,8 +416,6 @@ window.RS.paperDetails = {
     "excerpt": "Direct Preference Optimization (DPO) is a widely used offline preference optimization algorithm that reparameterizes reward functions in reinforcement learning from human feedback (RLHF) to enhance simplicity and training stability. In this work, we propose SimPO, a simpler yet more effective approach. The effectiveness of SimPO is attributed to a key design: using the average log probability of a sequence as the implicit reward. This reward formulation better aligns with model generation and eliminates the need for a reference model, making it more compute and memory efficient. …"
   },
   "oa-W4402716288": {
-    "pdf": "https://arxiv.org/pdf/2401.12168",
-    "version": "preprint",
     "excerpt": "Understanding and reasoning about spatial relationships is a fundamental capability for Visual Question Answering (VQA) and robotics. While Vision Language Models (VLM) have demonstrated remarkable performance in certain VQA benchmarks, they still lack capabilities in 3D spatial reasoning, such as recognizing quantitative relationships of physical objects like distances or size difference. We hypothesize that VLMs' limited spatial reasoning capability is due to the lack of 3D spatial knowledge in training data and aim to solve this problem by training VLMs with Internet-scale spatial reasoning data. …"
   },
   "oa-W4402670429": {
@@ -510,13 +475,8 @@ window.RS.paperDetails = {
     "version": "publishedVersion",
     "excerpt": "In this paper, we introduce the BeaverTails dataset, aimed at fostering research on safety alignment in large language models (LLMs). This dataset uniquely separates annotations of helpfulness and harmlessness for question-answering pairs, thus offering distinct perspectives on these crucial attributes. In total, we have gathered safety meta-labels for 333,963 question-answer (QA) pairs and 361,903 pairs of expert comparison data for both the helpfulness and harmlessness metrics. …"
   },
-  "oa-W4401834466": {
-    "pdf": "https://arxiv.org/pdf/2305.19860",
-    "version": "preprint"
-  },
+  "oa-W4401834466": {},
   "oa-W4401211704": {
-    "pdf": "https://arxiv.org/pdf/2311.18677",
-    "version": "preprint",
     "excerpt": "Generative large language model (LLM) applications are growing rapidly, leading to large-scale deployments of expensive and power-hungry GPUs. Our characterization of LLM inference shows that each inference request undergoes two phases: a compute-intensive prompt computation phase and a memory intensive token generation phase, each with distinct latency, throughput, memory, and power characteristics. Despite state-of-the-art batching and scheduling, the token generation phase underutilizes compute resources. …"
   },
   "oa-W4391124766": {
@@ -530,8 +490,6 @@ window.RS.paperDetails = {
     "excerpt": "Retrieval-Augmented Generation (RAG) systems enhance large language models (LLMs) by integrating external knowledge sources, enabling more accurate and contextually relevant responses tailored to user needs. However, existing RAG systems have significant limitations, including reliance on flat data representations and inadequate contextual awareness, which can lead to fragmented answers that fail to capture complex interdependencies. To address these challenges, we propose LightRAG, a novel framework that incorporates graph structures into text indexing and retrieval processes. …"
   },
   "oa-W4402753790": {
-    "pdf": "https://arxiv.org/pdf/2311.12908",
-    "version": "preprint",
     "excerpt": "Large language models (LLMs) are fine-tuned using human comparison data with Reinforcement Learning from Human Feedback (RLHF) methods to make them better aligned with users' preferences. In contrast to LLMs, human preference learning has not been widely explored in text-to-image diffusion models; the best existing approach is to fine-tune a pretrained model using carefully curated high quality images and captions to improve visual appeal and text alignment. We propose Diffusion-DPO, a method to align diffusion models to human preferences by directly optimizing on human comparison data. …"
   },
   "oa-W2952571470": {
@@ -556,8 +514,6 @@ window.RS.paperDetails = {
     "excerpt": "Large Language Models (LLMs) have demonstrated remarkable performance across diverse domains, thereby prompting researchers to explore their potential for use in recommendation systems. Initial attempts have leveraged the exceptional capabilities of LLMs, such as rich knowledge and strong generalization through In-context Learning, which involves phrasing the recommendation task as prompts. …"
   },
   "oa-W3015735225": {
-    "pdf": "https://arxiv.org/pdf/2004.05937",
-    "version": "preprint",
     "excerpt": "Deep neural models, in recent years, have been successful in almost every field, even solving the most complex problem statements. However, these models are huge in size with millions (and even billions) of parameters, demanding heavy computation power and failing to be deployed on edge devices. Besides, the performance boost is highly dependent on redundant labeled data. To achieve faster speeds and to handle the problems caused by the lack of labeled data, knowledge distillation (KD) has been proposed to transfer information learned from one model to another. …"
   },
   "oa-W2969515962": {
@@ -566,16 +522,12 @@ window.RS.paperDetails = {
     "excerpt": "Pre-trained language models such as BERT have proven to be highly effective for natural language processing (NLP) tasks. However, the high demand for computing resources in training such models hinders their application in practice. In order to alleviate this resource hunger in large-scale model training, we propose a Patient Knowledge Distillation approach to compress an original large model (teacher) into an equally-effective lightweight shallow network (student). …"
   },
   "oa-W2979125527": {
-    "pdf": "https://arxiv.org/pdf/1910.01348",
-    "version": "preprint",
     "excerpt": "In this paper, we present a thorough evaluation of the efficacy of knowledge distillation and its dependence on student and teacher architectures. Starting with the observation that more accurate teachers often don't make good teachers, we attempt to tease apart the factors that affect knowledge distillation performance. We find crucially that larger models do not often make better teachers. We show that this is a consequence of mismatched capacity, and that small students are unable to mimic large teachers. …"
   },
   "oa-W4386528753": {
     "excerpt": "Recent efforts have augmented large language models (LLMs) with external resources (e.g., the Internet) or internal control flows (e.g., prompt chaining) for tasks requiring grounding or reasoning, leading to a new class of language agents. While these agents have achieved substantial empirical success, we lack a systematic framework to organize existing agents and plan future developments. In this paper, we draw on the rich history of cognitive science and symbolic artificial intelligence to propose Cognitive Architectures for Language Agents (CoALA). …"
   },
   "oa-W4394994587": {
-    "pdf": "https://arxiv.org/pdf/2307.02046",
-    "version": "preprint",
     "excerpt": "With the prosperity of e-commerce and web applications, Recommender Systems (RecSys) have become an indispensable and important component in our daily lives, providing personalized suggestions that cater to user preferences. While Deep Neural Networks (DNNs) have achieved significant advancements in enhancing recommender systems by modeling user-item interactions and incorporating their textual side information, these DNN-based methods still exhibit some limitations, such as difficulties in effectively understanding users' interests and capturing textual side information, inabilities in generalizing to various…"
   },
   "oa-W4403863303": {
@@ -594,8 +546,6 @@ window.RS.paperDetails = {
     "excerpt": "Culture fundamentally shapes people's reasoning, behavior, and communication. As people increasingly use generative artificial intelligence (AI) to expedite and automate personal and professional tasks, cultural values embedded in AI models may bias people's authentic expression and contribute to the dominance of certain cultures. We conduct a disaggregated evaluation of cultural bias for five widely used large language models (OpenAI's GPT-4o/4-turbo/4/3.5-turbo/3) by comparing the models' responses to nationally representative survey data. …"
   },
   "oa-W4414037010": {
-    "pdf": "https://arxiv.org/pdf/2308.08747",
-    "version": "preprint",
     "excerpt": "Catastrophic forgetting (CF) is a phenomenon that occurs in machine learning when a model forgets previously learned information while acquiring new knowledge for achieving satisfactory performance in downstream tasks. As large language models (LLMs) have demonstrated remarkable performance, it is intriguing to investigate whether CF exists during the continual instruction tuning of LLMs. This study empirically evaluates the forgetting phenomenon in LLMs' knowledge during continual instruction tuning from the perspectives of domain knowledge, reasoning, and reading comprehension. …"
   },
   "oa-W4402670859": {
@@ -604,8 +554,6 @@ window.RS.paperDetails = {
     "excerpt": "Large Multimodal Models (LMM) are built across modalities and the misalignment between two modalities can result in “hallucination”, generating textual outputs that are not grounded by the multimodal information in context. To address the multimodal misalignment issue, we adapt the Reinforcement Learning from Human Feedback (RLHF) from the text domain to the vision-language alignment, where human annotators are asked to compare two responses and pinpoint the more hallucinated one, and the vision-language model is trained to maximize the simulated human rewards. …"
   },
   "oa-W4416379250": {
-    "pdf": "https://arxiv.org/pdf/2408.08921",
-    "version": "preprint",
     "excerpt": "Recently, Retrieval-Augmented Generation (RAG) has achieved remarkable success in addressing the challenges of Large Language Models (LLMs) without necessitating retraining. By referencing an external knowledge base, RAG refines LLM outputs, effectively mitigating issues such as “hallucination,” lack of domain-specific knowledge, and outdated information. However, the complex structure of relationships among different entities in databases presents challenges for RAG systems. …"
   },
   "oa-W4389518671": {
@@ -619,8 +567,6 @@ window.RS.paperDetails = {
     "excerpt": "Reward models (RMs) are at the crux of successfully using RLHF to align pretrained models to human preferences, yet there has been relatively little study that focuses on evaluation of those models. Evaluating reward models presents an opportunity to understand the opaque technologies used for alignment of language models and which values are embedded in them. Resources for reward model training and understanding are sparse in the nascent open-source community around them. To enhance scientific understanding of reward models, we present RewardBench, a benchmark dataset and code-base for evaluation. …"
   },
   "oa-W4386302153": {
-    "pdf": "https://arxiv.org/pdf/2308.14921",
-    "version": "preprint",
     "excerpt": "Large Language Models (LLMs) have made substantial progress in the past several months, shattering state-of-the-art benchmarks in many domains. This paper investigates LLMs’ behavior with respect to gender stereotypes, a known issue for prior models. We use a simple paradigm to test the presence of gender bias, building on but differing from WinoBias, a commonly used gender bias dataset, which is likely to be included in the training data of current LLMs. We test four recently published LLMs and demonstrate that they express biased assumptions about men and women’s occupations. …"
   },
   "oa-W4403203873": {
@@ -696,14 +642,9 @@ window.RS.paperDetails = {
     "excerpt": "While language models (LMs) have shown potential across a range of decision-making tasks, their reliance on simple acting processes limits their broad deployment as autonomous agents. In this paper, we introduce Language Agent Tree Search (LATS) -- the first general framework that synergizes the capabilities of LMs in reasoning, acting, and planning. By leveraging the in-context learning ability of LMs, we integrate Monte Carlo Tree Search into LATS to enable LMs as agents, along with LM-powered value functions and self-reflections for proficient exploration and enhanced decision-making. …"
   },
   "oa-W4408858386": {
-    "pdf": "https://www.techrxiv.org/doi/pdf/10.36227/techrxiv.172055626.64129172",
-    "version": "submittedVersion",
     "excerpt": "Large language models (LLMs) have garnered unprecedented advancements across diverse fields, ranging from natural language processing to computer vision and beyond. The prowess of LLMs is underpinned by their substantial model size, extensive and diverse datasets, and the vast computational power harnessed during training, all of which contribute to the emergent abilities of LLMs (e.g., in-context learning) that are not present in small models. …"
   },
-  "oa-W4385430086": {
-    "pdf": "https://arxiv.org/pdf/2212.09196",
-    "version": "preprint"
-  },
+  "oa-W4385430086": {},
   "oa-W7133217858": {
     "pdf": "https://proceedings.neurips.cc/paper_files/paper/2023/file/871ed095b734818cfba48db6aeb25a62-Paper-Conference.pdf",
     "version": "publishedVersion",
@@ -733,8 +674,6 @@ window.RS.paperDetails = {
     "excerpt": "Instruction tuning has unlocked powerful capabilities in large language models (LLMs), effectively using combined datasets to develop generalpurpose chatbots. However, real-world applications often require a specialized suite of skills (e.g., reasoning). The challenge lies in identifying the most relevant data from these extensive datasets to effectively develop specific capabilities, a setting we frame as targeted instruction tuning. …"
   },
   "oa-W4406325768": {
-    "pdf": "https://arxiv.org/pdf/2404.04834",
-    "version": "preprint",
     "excerpt": "Integrating Large Language Models (LLMs) into autonomous agents marks a significant shift in the research landscape by offering cognitive abilities that are competitive with human planning and reasoning. This article explores the transformative potential of integrating Large Language Models into Multi-Agent (LMA) systems for addressing complex challenges in software engineering (SE). …"
   },
   "oa-W4389520468": {
@@ -804,13 +743,9 @@ window.RS.paperDetails = {
     "excerpt": "Several post-training quantization methods have been applied to large language models (LLMs), and have been shown to perform well down to 8-bits. We find that these methods break down at lower bit precision, and investigate quantization-aware training for LLMs (LLM-QAT) to push quantization levels even further. We propose a data-free distillation method that leverages generations produced by the pre-trained model, which better preserves the original output distribution and allows quantizing any generative model independent of its training data, similar to post-training quantization methods. …"
   },
   "oa-W4410536678": {
-    "pdf": "https://arxiv.org/pdf/2305.03726",
-    "version": "preprint",
     "excerpt": "Recent advances in Large Multimodal Models (LMMs) have unveiled great potential as visual assistants. However, most existing works focus on responding to individual instructions or using previous dialogues for contextual understanding. There is little discussion on employing both images and text as in-context examples to enhance the instruction following capability. To bridge this gap, we introduce the Otter model to leverage both textual and visual in-context examples for instruction tuning. …"
   },
   "oa-W4411551762": {
-    "pdf": "https://arxiv.org/pdf/2403.17134",
-    "version": "preprint",
     "excerpt": "Automated program repair has emerged as a powerful technique to mitigate the impact of software bugs on system reliability and user experience. This paper introduces Repair Agent, the first work to address the program repair challenge through an autonomous agent based on a large language model (LLM). Unlike existing deep learning-based approaches, which prompt a model with a fixed prompt or in a fixed feedback loop, our work treats the LLM as an agent capable of autonomously planning and executing actions to fix bugs by invoking suitable tools. …"
   },
   "oa-W4403346092": {
@@ -834,8 +769,6 @@ window.RS.paperDetails = {
     "excerpt": "The advent of large language models marks a revolutionary breakthrough in artificial intelligence. With the unprecedented scale of training and model parameters, the capability of large language models has been dramatically improved, leading to human-like performances in understanding, language synthesizing, common-sense reasoning, etc. Such a major leap forward in general AI capacity will fundamentally change the pattern of how personalization is conducted. For one thing, it will reform the way of interaction between humans and personalization systems. …"
   },
   "oa-W4400606525": {
-    "pdf": "https://arxiv.org/pdf/2306.05817",
-    "version": "preprint",
     "excerpt": "With the rapid development of online services and web applications, recommender systems (RS) have become increasingly indispensable for mitigating information overload and matching users’ information needs by providing personalized suggestions over items. Although the RS research community has made remarkable progress over the past decades, conventional recommendation models (CRM) still have some limitations, e.g., lacking open-domain world knowledge, and difficulties in comprehending users’ underlying preferences and motivations. …"
   },
   "oa-W3092557781": {
@@ -849,8 +782,6 @@ window.RS.paperDetails = {
     "excerpt": "The use of transformer‐based language models in artificial intelligence (AI) has increased adoption in various industries and led to significant productivity advancements in business operations. This article explores how these models can be used to augment human innovation teams in the new product development process, allowing for larger problem and solution spaces to be explored and ultimately leading to higher innovation performance. …"
   },
   "oa-W4225484930": {
-    "pdf": "https://arxiv.org/pdf/2111.11326",
-    "version": "preprint",
     "excerpt": "Deep network architectures struggle to continually learn new tasks without forgetting the previous tasks. A recent trend indicates that dynamic architectures based on an ex-pansion of the parameters can reduce catastrophic forget-ting efficiently in continual learning. However, existing approaches often require a task identifier at test-time, need complex tuning to balance the growing number of parameters, and barely share any information across tasks. As a result, they struggle to scale to a large number of tasks without significant overhead. …"
   },
   "oa-W4389523771": {
@@ -866,28 +797,17 @@ window.RS.paperDetails = {
     "version": "publishedVersion",
     "excerpt": "A major risk of using language models in practical applications is their tendency to hallucinate incorrect statements. Hallucinations are often attributed to knowledge gaps in LMs, but we hypothesize that in some cases, when justifying previously generated hallucinations, LMs output false claims that they can separately recognize as incorrect. We construct three question-answering datasets where ChatGPT and GPT-4 often state an incorrect answer and offer an explanation with at least one incorrect claim. Crucially, we find that ChatGPT and GPT-4 can identify 67% and 87% of their own mistakes, respectively. …"
   },
-  "oa-W3125116114": {
-    "pdf": "https://arxiv.org/pdf/2101.10423",
-    "version": "preprint"
-  },
+  "oa-W3125116114": {},
   "oa-W4392367398": {
-    "pdf": "https://arxiv.org/pdf/2311.00423",
-    "version": "preprint",
     "excerpt": "The problem of data sparsity has long been a challenge in recommendation systems, and previous studies have attempted to address this issue by incorporating side information. However, this approach often introduces side effects such as noise, availability issues, and low data quality, which in turn hinder the accurate modeling of user preferences and adversely impact recommendation performance. …"
   },
   "oa-W4386290290": {
-    "pdf": "https://arxiv.org/pdf/2201.05337",
-    "version": "preprint",
     "excerpt": "Controllable Text Generation (CTG) is an emerging area in the field of natural language generation (NLG). It is regarded as crucial for the development of advanced text generation technologies that better meet the specific constraints in practical applications. In recent years, methods using large-scale pre-trained language models (PLMs), in particular the widely used Transformer-based PLMs, have become a new paradigm of NLG, allowing generation of more diverse and fluent text. …"
   },
   "oa-W4416649973": {
-    "pdf": "https://arxiv.org/pdf/2502.17419",
-    "version": "preprint",
     "excerpt": "Achieving human-level intelligence requires refining the transition from the fast, intuitive System 1 to the slower, more deliberate System 2 reasoning. While System 1 excels in quick, heuristic decisions, System 2 relies on logical reasoning for more accurate judgments and reduced biases. Foundational Large Language Models (LLMs) excel at fast decision-making but lack the depth for complex reasoning, as they have not yet fully embraced the step-by-step analysis characteristic of true System 2 thinking. …"
   },
   "oa-W4400909953": {
-    "pdf": "https://arxiv.org/pdf/2311.09049",
-    "version": "preprint",
     "excerpt": "Recently, large language models (LLMs) have shown great potential in recommender systems, either improving existing recommendation models or serving as the backbone. However, there exists a large semantic gap between LLMs and recommender systems, since items to be recommended are often indexed by discrete identifiers (item ID) out of the LLM's vocabulary. In essence, LLMs capture language semantics while recommender systems imply collaborative semantics, making it difficult to sufficiently leverage the model capacity of LLMs for recommendation. …"
   },
   "oa-W4387355694": {
@@ -901,8 +821,6 @@ window.RS.paperDetails = {
     "excerpt": "Recent advances in large language model (LLM) pretraining have led to high-quality LLMs with impressive abilities. By compressing such LLMs via quantization to 3-4 bits per parameter, they can fit into memory-limited devices such as laptops and mobile phones, enabling personalized use. However, quantization down to 3-4 bits per parameter usually leads to moderate-to-high accuracy losses, especially for smaller models in the 1-10B parameter range, which are well-suited for edge deployments. …"
   },
   "oa-W2904063889": {
-    "pdf": "https://arxiv.org/pdf/1812.03596",
-    "version": "preprint",
     "excerpt": "Methods proposed in the literature towards continual deep learning typically operate in a task-based sequential learning setup. A sequence of tasks is learned, one at a time, with all data of current task available but not of previous or future tasks. Task boundaries and identities are known at all times. This setup, however, is rarely encountered in practical applications. Therefore we investigate how to transform continual learning to an online setup. We develop a system that keeps on learning over time in a streaming fashion, with data distributions gradually changing and without the notion of separate tasks. …"
   },
   "oa-W2949603537": {
@@ -921,8 +839,6 @@ window.RS.paperDetails = {
     "excerpt": "We generalize deep self-attention distillation in MINILM (Wang et al., 2020) by only using self-attention relation distillation for taskagnostic compression of pretrained Transformers. In particular, we define multi-head selfattention relations as scaled dot-product between the pairs of query, key, and value vectors within each self-attention module. Then we employ the above relational knowledge to train the student model. …"
   },
   "oa-W4396758712": {
-    "pdf": "https://arxiv.org/pdf/2310.15950",
-    "version": "preprint",
     "excerpt": "Recommender systems have seen significant advancements with the influence of deep learning and graph neural networks, particularly in capturing complex user-item relationships. However, these graph-based recommenders heavily depend on ID-based data, potentially disregarding valuable textual information associated with users and items, resulting in less informative learned representations. Moreover, the utilization of implicit feedback data introduces potential noise and bias, posing challenges for the effectiveness of user preference learning. …"
   },
   "oa-W4400612090": {
@@ -947,8 +863,6 @@ window.RS.paperDetails = {
     "excerpt": "Reasoning, as an essential ability for complex problem-solving, can provide back-end support for various real-world applications, such as medical diagnosis, negotiation, etc. This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting. We introduce research works with comparisons and summaries and provide systematic resources to help beginners. We also discuss the potential reasons for emerging such reasoning abilities and highlight future research directions. Resources are available at https://github.com/zjunlp/Prompt4ReasoningPapers (updated periodically)."
   },
   "oa-W3170224286": {
-    "pdf": "https://arxiv.org/pdf/2106.05237",
-    "version": "preprint",
     "excerpt": "There is a growing discrepancy in computer vision between large-scale models that achieve state-of-the-art performance and models that are affordable in practical applications. In this paper we address this issue and significantly bridge the gap between these two types of models. Throughout our empirical investigation we do not aim to necessarily propose a new method, but strive to identify a robust and effective recipe for making state-of-the-art large scale models affordable in practice. …"
   },
   "oa-W4366547384": {
@@ -970,8 +884,6 @@ window.RS.paperDetails = {
     "excerpt": "Real-world enterprise text-to-SQL workflows often involve complex cloud or local data across various database systems, multiple SQL queries in various dialects, and diverse operations from data transformation to analytics. We introduce Spider 2.0, an evaluation framework comprising 632 real-world text-to-SQL workflow problems derived from enterprise-level database use cases. The databases in Spider 2.0 are sourced from real data applications, often containing over 1,000 columns and stored in local or cloud database systems such as BigQuery and Snowflake. …"
   },
   "oa-W4405643374": {
-    "pdf": "https://arxiv.org/pdf/2305.07001",
-    "version": "preprint",
     "excerpt": "In the past few decades, recommender systems have attracted much attention in both research and industry communities. Existing recommendation models mainly learn the underlying user preference from historical behavior data (typically in the forms of item IDs), and then estimate the user–item matching relationships for recommendations. Inspired by the recent progress on large language models (LLMs), we develop a different recommendation paradigm, considering recommendation as instruction following by LLMs. …"
   },
   "oa-W4387995158": {
@@ -980,8 +892,6 @@ window.RS.paperDetails = {
     "excerpt": "Large language models (LLMs) with hundreds of billions of parameters have sparked a new wave of exciting AI applications. However, they are computationally expensive at inference time. Sparsity is a natural approach to reduce this cost, but existing methods either require costly retraining, have to forgo LLM's in-context learning ability, or do not yield wall-clock time speedup on modern hardware. …"
   },
   "oa-W4214662032": {
-    "pdf": "https://arxiv.org/pdf/2106.14413",
-    "version": "preprint",
     "excerpt": "Recent breakthroughs in self-supervised learning show that such algorithms learn visual representations that can be transferred better to unseen tasks than cross-entropy based methods which rely on task-specific supervision. In this paper, we found that the similar holds in the continual learning context: contrastively learned representations are more robust against the catastrophic forgetting than ones trained with the cross-entropy objective. …"
   },
   "oa-W4401176373": {
@@ -992,10 +902,7 @@ window.RS.paperDetails = {
     "version": "publishedVersion",
     "excerpt": "The information stored in large language models (LLMs) falls out of date quickly, and retraining from scratch is often not an option. This has recently given rise to a range of techniques for injecting new facts through updating model weights. Current evaluation paradigms are extremely limited, mainly validating the recall of edited facts, but changing one fact should cause rippling changes to the model’s related beliefs. If we edit the UK Prime Minister to now be Rishi Sunak, then we should get a different answer to Who is married to the British Prime Minister? …"
   },
-  "oa-W2895699061": {
-    "pdf": "https://arxiv.org/pdf/1810.01256",
-    "version": "preprint"
-  },
+  "oa-W2895699061": {},
   "oa-W4410371768": {
     "pdf": "https://dl.acm.org/doi/pdf/10.1145/3735633",
     "version": "publishedVersion",
@@ -1075,8 +982,6 @@ window.RS.paperDetails = {
     "excerpt": "As research in large language models (LLMs) continues to accelerate, LLM-based evaluation has emerged as a scalable and cost-effective alternative to human evaluations for comparing the ever increasing list of models. This paper investigates the efficacy of these ``LLM evaluators'', particularly in using them to assess instruction following, a metric that gauges how closely generated text adheres to the given instruction. We introduce a challenging meta-evaluation benchmark, LLMBar, designed to test the ability of an LLM evaluator in discerning instruction-following outputs. …"
   },
   "oa-W4414198362": {
-    "pdf": "https://arxiv.org/pdf/2501.02189",
-    "version": "preprint",
     "excerpt": "Multimodal Vision Language Models (VLMs) have emerged as a transformative topic at the intersection of computer vision and natural language processing, enabling machines to perceive and reason about the world through both visual and textual modalities. For example, models such as CLIP [180], Claude [10], and GPT-4V [228] demonstrate strong reasoning and understanding abilities on visual and textual data and beat classical single modality vision models on zero-shot classification [87]. …"
   },
   "oa-W3137609883": {
@@ -1088,26 +993,18 @@ window.RS.paperDetails = {
     "excerpt": "The large language models, as predicted by scaling law forecasts, have made groundbreaking progress in many fields, particularly in natural language generation tasks, where they have approached or even surpassed human levels. However, the unprecedented scale of their parameters brings significant computational and storage costs. These large language models require substantial computational resources and GPU memory to operate. …"
   },
   "oa-W4409643680": {
-    "pdf": "https://arxiv.org/pdf/2308.16505",
-    "version": "preprint",
     "excerpt": "Recommender models capture ever-changing user preferences by training with in-domain user behavior data. These models are typically lightweight, facilitating real-time and large-scale online services. However, these models often falter when tasked with providing more sophisticated functionalities, such as offering explanations or engaging in conversations. Recently, large language models (LLMs) have emerged as a significant advancement towards artificial general intelligence, demonstrating impressive capabilities in instruction comprehension, reasoning, and human interaction. …"
   },
   "oa-W4416982487": {
     "excerpt": "Large language models and autonomous AI agents have evolved rapidly, resulting in a diverse array of evaluation benchmarks, frameworks, and collaboration protocols. Driven by the growing need for standardized evaluation and integration, we systematically consolidate these fragmented efforts into a unified framework. However, the landscape remains fragmented and lacks a unified taxonomy or comprehensive survey. Therefore, we present a side-by-side comparison of benchmarks developed between 2019 and 2025 that evaluate these models and agents across multiple domains. …"
   },
   "oa-W4400531852": {
-    "pdf": "https://arxiv.org/pdf/2401.17197",
-    "version": "preprint",
     "excerpt": "Leveraging Large Language Models (LLMs) for recommendation has recently garnered considerable attention, where fine-tuning plays a key role in LLMs' adaptation. However, the cost of fine-tuning LLMs on rapidly expanding recommendation data limits their practical application. To address this challenge, few-shot fine-tuning offers a promising approach to quickly adapt LLMs to new recommendation data. We propose the task of data pruning for efficient LLM-based recommendation, aimed at identifying representative samples tailored for LLMs' few-shot fine-tuning. …"
   },
   "oa-W4393763811": {
-    "pdf": "https://arxiv.org/pdf/2404.00282",
-    "version": "preprint",
     "excerpt": "With extensive pretrained knowledge and high-level general capabilities, large language models (LLMs) emerge as a promising avenue to augment reinforcement learning (RL) in aspects, such as multitask learning, sample efficiency, and high-level task planning. In this survey, we provide a comprehensive review of the existing literature in LLM-enhanced RL and summarize its characteristics compared with conventional RL methods, aiming to clarify the research scope and directions for future studies. …"
   },
   "oa-W4407403520": {
-    "pdf": "https://arxiv.org/pdf/2310.19488",
-    "version": "preprint",
     "excerpt": "Leveraging Large Language Models as recommenders, referred to as LLMRec, is gaining traction and brings novel dynamics for modeling user preferences, particularly for cold-start users. However, existing LLMRec approaches primarily focus on text semantics and overlook the crucial aspect of incorporating collaborative information from user-item interactions, leading to potentially sub-optimal performance in warm-start scenarios. …"
   },
   "oa-W4366090965": {
@@ -1159,10 +1056,7 @@ window.RS.paperDetails = {
     "version": "publishedVersion",
     "excerpt": "Nowadays, real-world applications often face streaming data, which requires the learning system to absorb new knowledge as data evolves. Continual Learning (CL) aims to achieve this goal and meanwhile overcome the catastrophic forgetting of former knowledge when learning new ones. Typical CL methods build the model from scratch to grow with incoming data. However, the advent of the pre-trained model (PTM) era has sparked immense research interest, particularly in leveraging PTMs' robust representational capabilities. This paper presents a comprehensive survey of the latest advancements in PTM-based CL. …"
   },
-  "oa-W4410857897": {
-    "pdf": "https://arxiv.org/pdf/2408.07583",
-    "version": "preprint"
-  },
+  "oa-W4410857897": {},
   "oa-W7131894007": {
     "excerpt": "Large language models (LLM) not only have revolutionized the field of natural language processing (NLP) but also have the potential to reshape many other fields, e.g., recommender systems (RS). However, most of the related work treats an LLM as a component of the conventional recommendation pipeline (e.g., as a feature extractor), which may not be able to fully leverage the generative power of LLM.Instead of separating the recommendation process into multiple stages, such as score computation and re-ranking, this process can be simplified to one stage with LLM: directly generating recommendations from the…"
   },
@@ -1249,19 +1143,12 @@ window.RS.paperDetails = {
     "excerpt": "Large Language Models (LLMs) have recently shown remarkable capabilities in various software engineering tasks, spurring the rapid growth of the Large Language Models for Software Engineering (LLM4SE) area. However, limited attention has been paid to developing efficient LLM4SE techniques that demand minimal computational cost, time, and memory resources, as well as green LLM4SE solutions that reduce energy consumption, water usage, and carbon emissions. …"
   },
   "oa-W4403534333": {
-    "pdf": "https://www.techrxiv.org/doi/pdf/10.36227/techrxiv.170422196.66991957",
-    "version": "submittedVersion",
     "excerpt": "The foremost challenge in continual learning is to mitigate catastrophic forgetting, allowing a model to retain knowledge of previous tasks while learning new tasks. Knowledge distillation (KD), a form of regularization, has gained significant attention for its ability to maintain a model's performance on previous tasks by mimicking the outputs of earlier models during the learning of new tasks, thus reducing forgetting. This article offers a comprehensive survey of continual learning methods employing KD within the realm of image classification. …"
   },
   "oa-W4400644218": {
-    "pdf": "https://arxiv.org/pdf/2408.10210",
-    "version": "preprint",
     "excerpt": "This survey article delves into the emerging and critical area of symbolic knowledge distillation in large language models (LLMs). As LLMs such as generative pretrained transformer-3 (GPT-3) and bidirectional encoder representations from transformers (BERT) continue to expand in scale and complexity, the challenge of effectively harnessing their extensive knowledge becomes paramount. This survey concentrates on the process of distilling the intricate, often implicit knowledge contained within these models into a more symbolic, explicit form. …"
   },
-  "oa-W4406709267": {
-    "pdf": "https://arxiv.org/pdf/2402.08259",
-    "version": "preprint"
-  },
+  "oa-W4406709267": {},
   "oa-W4406849765": {
     "pdf": "https://www.frontiersin.org/journals/big-data/articles/10.3389/fdata.2024.1505284/pdf",
     "version": "publishedVersion",
@@ -1272,27 +1159,18 @@ window.RS.paperDetails = {
     "excerpt": "In today's data-driven landscape, intelligent systems must continuously learn from evolving data streams while preserving previously acquired knowledge. Continual learning (CL) has emerged as a key paradigm to meet this need, offering the potential to build adaptable and resilient AI systems. Despite its promise, CL faces core challenges such as catastrophic forgetting (CF), which occurs when learning new tasks degrades prior knowledge. These challenges have spurred rapid growth in CL research and method development. …"
   },
   "oa-W4402754092": {
-    "pdf": "https://arxiv.org/pdf/2404.00417",
-    "version": "preprint",
     "excerpt": "To accommodate real-world dynamics, artificial intelligence systems need to cope with sequentially arriving content in an online manner. Beyond regular Continual Learning (CL) attempting to address catastrophic forgetting with offline training of each task, Online Continual Learning (OCL) is a more challenging yet realistic setting that performs CL in a one-pass data stream. Current OCL methods primarily rely on memory replay of old training samples. …"
   },
   "oa-W2473930607": {
-    "pdf": "https://arxiv.org/pdf/1606.09282",
-    "version": "preprint",
     "excerpt": "When building a unified vision system or gradually adding new apabilities to a system, the usual assumption is that training data for all tasks is always available. However, as the number of tasks grows, storing and retraining on such data becomes infeasible. A new problem arises where we add new capabilities to a Convolutional Neural Network (CNN), but the training data for its existing capabilities are unavailable. We propose our Learning without Forgetting method, which uses only new task data to train the network while preserving the original capabilities. …"
   },
   "oa-W2554863749": {
-    "pdf": "https://arxiv.org/pdf/1611.07725",
-    "version": "preprint",
     "excerpt": "A major open problem on the road to artificial intelligence is the development of incrementally learning systems that learn about more and more concepts over time from a stream of data. In this work, we introduce a new training strategy, iCaRL, that allows learning in such a class-incremental way: only the training data for a small number of classes has to be present at the same time and new classes can be added progressively. iCaRL learns strong classifiers and a data representation simultaneously. …"
   },
   "oa-W2560647685": {
     "excerpt": "The ability to learn tasks in a sequential fashion is crucial to the development of artificial intelligence. Until now neural networks have not been capable of this and it has been widely thought that catastrophic forgetting is an inevitable feature of connectionist models. We show that it is possible to overcome this limitation and train networks that can maintain expertise on tasks that they have not experienced for a long time. Our approach remembers old tasks by selectively slowing down learning on the weights important for those tasks. …"
   },
-  "oa-W3045042590": {
-    "pdf": "https://arxiv.org/pdf/2004.13513",
-    "version": "preprint"
-  },
+  "oa-W3045042590": {},
   "oa-W4411892026": {
     "pdf": "https://www.nature.com/articles/s41467-025-61040-5.pdf",
     "version": "publishedVersion",
@@ -1324,8 +1202,6 @@ window.RS.paperDetails = {
     "excerpt": "Large language models (LLMs), such as GPT-4, have shown remarkable performance in natural language processing (NLP) tasks, including challenging mathematical reasoning. However, most existing open-source models are only pre-trained on large-scale internet data and without math-related optimization. In this paper, we present WizardMath, which enhances the mathematical CoT reasoning abilities of LLMs without using external python tools, by applying our proposed Reinforcement Learning from Evol-Instruct Feedback (RLEIF) method to the domain of math. …"
   },
   "oa-W4413156213": {
-    "pdf": "https://arxiv.org/pdf/2503.22020",
-    "version": "preprint",
     "excerpt": "Vision-language-action models (VLAs) have shown potential in leveraging pretrained vision-language models and diverse robot demonstrations for learning generalizable sensorimotor control. While this paradigm effectively utilizes large-scale data from both robotic and non-robotic sources, current VLAs primarily focus on direct input–output mappings, lacking the intermediate reasoning steps crucial for complex manipulation tasks. As a result, existing VLAs lack temporal planning or reasoning capabilities. …"
   },
   "oa-W7125861034": {
@@ -1409,8 +1285,6 @@ window.RS.paperDetails = {
     "excerpt": "We introduce MedGraphRAG, a novel graph-based Retrieval-Augmented Generation (RAG) framework designed to enhance LLMs in generating evidence-based medical responses, improving safety and reliability with private medical data. We introduce Triple Graph Construction and U-Retrieval to enhance GraphRAG, enabling holistic insights and evidence-based response generation for medical applications. Specifically, we connect user documents to credible medical sources and integrate Top-down Precise Retrieval with Bottom-up Response Refinement for balanced context awareness and precise indexing. …"
   },
   "oa-W4407838869": {
-    "pdf": "https://arxiv.org/pdf/2308.08469",
-    "version": "preprint",
     "excerpt": "Multivariate time-series forecasting is vital in various domains, e.g., economic planning and weather prediction. Deep train-from-scratch models have exhibited effective performance yet require large amounts of data, which limits real-world applicability. Recently, researchers have leveraged the representation learning transferability of pre-trained Large Language Models (LLMs) to handle limited non-linguistic datasets effectively. …"
   },
   "oa-W4407762318": {
@@ -1476,10 +1350,7 @@ window.RS.paperDetails = {
   "oa-W4402854593": {
     "excerpt": "Large language models (LLMs) have achieved strong empirical performance in various fields, benefiting from their huge amount of parameters that store knowledge. However, LLMs still suffer from several key issues, such as hallucination problems, knowledge update issues, and lacking domain-specific expertise. The appearance of retrieval-augmented generation (RAG), which leverages an external knowledge base to augment LLMs, mitigates these limitations. This paper presents a systematic review of RAG techniques for natural language processing (NLP), with a focus on retrievers and retrieval fusions. …"
   },
-  "oa-W7148355944": {
-    "pdf": "https://arxiv.org/pdf/2510.06265",
-    "version": "preprint"
-  },
+  "oa-W7148355944": {},
   "oa-W4414677042": {
     "pdf": "https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2025.1622292/pdf",
     "version": "publishedVersion",
@@ -1565,8 +1436,6 @@ window.RS.paperDetails = {
     "excerpt": "Large Language Models (LLMs) suffer from hallucinations and outdated knowledge due to their reliance on static training data. Retrieval-Augmented Generation (RAG) mitigates these issues by integrating external dynamic information for improved factual grounding. With advances in multimodal learning, Multimodal RAG extends this approach by incorporating multiple modalities such as text, images, audio, and video to enhance the generated outputs. However, cross-modal alignment and reasoning introduce unique challenges beyond those in unimodal RAG. …"
   },
   "oa-W4413144805": {
-    "pdf": "https://arxiv.org/pdf/2412.13303",
-    "version": "preprint",
     "excerpt": "Scaling the input image resolution is essential for enhancing the performance of Vision Language Models (VLMs), particularly in text-rich image understanding tasks. However, popular visual encoders such as ViTs become inefficient at high resolutions due to the large number of tokens and high encoding latency. At different operational resolutions, the vision encoder of a VLM can be optimized along two axes: reducing encoding latency and minimizing the number of visual tokens passed to the LLM, thereby lowering overall latency. …"
   },
   "oa-W4411700982": {
@@ -1647,13 +1516,9 @@ window.RS.paperDetails = {
     "excerpt": "Graph Neural Networks (GNNs) have received significant attention for demonstrating their capability to handle graph data. However, they are difficult to be deployed in resource-limited devices because of model sizes and scalability constraints imposed by the multi-hop data dependency. In addition, real-world graphs usually possess complex structural information and features. …"
   },
   "oa-W7160556498": {
-    "pdf": "https://arxiv.org/pdf/2411.09523",
-    "version": "preprint",
     "excerpt": "Large language models (LLMs) are increasingly embedded into software engineering workflows as autonomous or semi-autonomous agents for code generation, test synthesis, tool orchestration, and end-to-end task automation. While these agentic capabilities promise substantial productivity and quality gains, they also introduce distinct security and privacy risks at the levels of artifacts, processes, and socio-technical deployment pipelines. …"
   },
   "oa-W4405195133": {
-    "pdf": "https://arxiv.org/pdf/2405.18653",
-    "version": "preprint",
     "excerpt": "Recently, foundation language models (LMs) have marked significant achievements in the domains of natural language processing and computer vision. Unlike traditional neural network models, foundation LMs obtain a great ability for transfer learning by acquiring rich common sense knowledge through pre-training on extensive unsupervised datasets with a vast number of parameters. Despite these capabilities, LMs still struggle with catastrophic forgetting, hindering their ability to learn continuously like humans. …"
   },
   "oa-W4413299510": {
@@ -1672,8 +1537,6 @@ window.RS.paperDetails = {
     "excerpt": "Understanding pragmatics—the use of language in context—is crucial for developing NLP systems capable of interpreting nuanced language use. Despite recent advances in language technologies, including large language models, evaluating their ability to handle pragmatic phenomena such as implicatures and references remains challenging. To advance pragmatic abilities in models, it is essential to understand current evaluation trends and identify existing limitations. …"
   },
   "oa-W7117259628": {
-    "pdf": "https://arxiv.org/pdf/2506.08446",
-    "version": "preprint",
     "excerpt": "Mathematical reasoning has long represented one of the most fundamental and challenging frontiers in artificial intelligence research. In recent years, large language models (LLMs) have achieved significant advances in this area. This survey examines the development of mathematical reasoning abilities in LLMs through two high-level cognitive phases: comprehension, where models gain mathematical understanding via diverse pretraining strategies, and answer generation, which has progressed from direct prediction to step-by-step Chain-of-Thought (CoT) reasoning. …"
   },
   "oa-W4414836780": {
@@ -1711,8 +1574,6 @@ window.RS.paperDetails = {
     "excerpt": "As AI models are deployed with increasing autonomy, it is important to ensure they do not take harmful actions unnoticed. As a potential mitigation, we investigate Chain-of-Thought (CoT) monitoring, wherein a weaker trusted monitor model continuously oversees the intermediate reasoning steps of a more powerful but untrusted model. We compare CoT monitoring to action-only monitoring, where only final outputs are reviewed, in a red-teaming setup where the untrusted model is instructed to pursue harmful side tasks while completing a coding problem. …"
   },
   "oa-W7128909499": {
-    "pdf": "https://arxiv.org/pdf/2503.22458",
-    "version": "preprint",
     "excerpt": "This survey examines evaluation methods for large language model (LLM)-based agents in multi-turn conversational settings. Using a PRISMA-inspired framework, we systematically reviewed nearly 250 scholarly sources, capturing the state-of-the-art from various venues of publication, and establishing a solid foundation for our analysis. Our study offers a structured approach by developing two interrelated taxonomy systems: one that defines what to evaluate and another that explains how to evaluate. …"
   },
   "oa-W4412888230": {
@@ -1720,10 +1581,7 @@ window.RS.paperDetails = {
     "version": "publishedVersion",
     "excerpt": "Mathematical reasoning, a core aspect of human cognition, is vital across many domains, from educational problem-solving to scientific advancements. As artificial general intelligence (AGI) progresses, integrating large language models (LLMs) with mathematical reasoning tasks is becoming increasingly significant. This survey provides **the first comprehensive analysis of mathematical reasoning in the era of multimodal large language models (MLLMs)**. We review over 200 studies published since 2021, and examine the state-of-the-art developments in Math-LLMs, with a focus on multimodal settings. …"
   },
-  "oa-W4409293618": {
-    "pdf": "https://zenodo.org/records/14213501/files/main.pdf",
-    "version": null
-  },
+  "oa-W4409293618": {},
   "oa-W4411041865": {
     "pdf": "https://link.springer.com/content/pdf/10.1007/s10462-025-11259-x.pdf",
     "version": "publishedVersion",
@@ -1799,22 +1657,15 @@ window.RS.paperDetails = {
   },
   "oa-W4413655311": {},
   "oa-W4413147186": {
-    "pdf": "https://arxiv.org/pdf/2412.08442",
-    "version": "preprint",
     "excerpt": "We examine the capability of Multimodal Large Language Models (MLLMs) to tackle diverse domains that extend beyond the traditional language and vision tasks these models are typically trained on. Specifically, our focus lies in areas such as Embodied AI, Games, UI Control, and Planning. To this end, we introduce a process of adapting an MLLM to a Generalist Embodied Agent (GEA). GEA is a single unified model capable of grounding itself across these varied domains through a multi-embodiment action tokenizer. …"
   },
   "oa-W7129489580": {
     "excerpt": "Large language models (LLMs) struggle with the factual error during inference due to the lack of sufficient training data and the most updated knowledge, leading to the hallucination problem. Retrieval-Augmented Generation (RAG) has gained attention as a promising solution to address the limitation of LLMs, by retrieving relevant information from external source to generate more accurate answers to the questions. …"
   },
   "oa-W7140396222": {
-    "pdf": "https://arxiv.org/pdf/2410.05352",
-    "version": "preprint",
     "excerpt": "Continual learning (CL) aims to empower machine learning (ML) models to learn continually from new data, while building upon previously acquired knowledge without forgetting. As models have evolved from small to large pretrained architectures, and from supporting unimodal to multimodal (MM) data, multimodal CL (MMCL) methods have recently emerged. The primary complexity of MMCL is that it extends beyond a simple stacking of unimodal CL methods. Such straightforward approaches often suffer from MM catastrophic forgetting, yielding unsatisfactory performance. …"
   },
-  "oa-W4413849607": {
-    "pdf": "https://arxiv.org/pdf/2312.16602",
-    "version": "preprint"
-  },
+  "oa-W4413849607": {},
   "oa-W4416034872": {
     "pdf": "https://aclanthology.org/2025.findings-emnlp.474.pdf",
     "version": "publishedVersion",
@@ -1826,13 +1677,9 @@ window.RS.paperDetails = {
     "excerpt": "Large language models (LLMs) have achieved remarkable proficiency in understanding and generating human natural languages, mainly owing to the “scaling law” that optimizes relationships among language modeling loss, model parameters, and pre-trained tokens. However, with the exhaustion of high-quality internet corpora and increasing computational demands, the sustainability of pre-training scaling needs to be addressed. …"
   },
   "oa-W4404088808": {
-    "pdf": "https://arxiv.org/pdf/2410.15595",
-    "version": "preprint",
     "excerpt": "With the rapid advancement of large language models (LLMs), aligning policy models with human preferences has become increasingly critical. Direct Preference Optimization (DPO) has emerged as a promising approach for alignment, acting as an RL-free alternative to Reinforcement Learning from Human Feedback (RLHF). Despite DPO's various advancements and inherent limitations, an in-depth review of these aspects is currently lacking in the literature. In this work, we present a review of the challenges and opportunities in DPO, covering theoretical analyses, variants, relevant preference datasets, and applications. …"
   },
   "oa-W4410226390": {
-    "pdf": "https://arxiv.org/pdf/2412.13840",
-    "version": "preprint",
     "excerpt": "Non-Centralized Continual Learning (NCCL) has become an emerging paradigm for enabling distributed devices such as vehicles and servers to handle streaming data from a joint non-stationary environment. To achieve high reliability and scalability in deploying this paradigm in distributed systems, it is essential to overcome challenges stemming from both spatial and temporal dimensions, manifesting as distribution shifts, catastrophic forgetting, heterogeneity, and privacy issues. …"
   },
   "oa-W4416034134": {
@@ -1866,8 +1713,6 @@ window.RS.paperDetails = {
     "excerpt": "Transformer-based models have consistently demonstrated superior accuracy compared to various traditional models across a range of downstream tasks. However, due to their large nature, training or fine-tuning them for specific tasks has heavy computational and memory demands. This causes the creation of specialized transformer-based models to be almost impossible in the generally present constrained scenarios. To tackle this issue and to make these large models more accessible, a plethora of techniques have been developed. …"
   },
   "oa-W7134189734": {
-    "pdf": "https://arxiv.org/pdf/2402.18590",
-    "version": "preprint",
     "excerpt": "The paper underscores the significance of Large Language Models (LLMs) in reshaping recommender systems, attributing their value to unique reasoning abilities absent in traditional recommenders. Unlike conventional systems lacking direct user interaction data, LLMs exhibit exceptional proficiency in recommending items, showcasing their adeptness in comprehending intricacies of language. This marks a fundamental paradigm shift in the realm of recommendations. …"
   },
   "oa-W7143288749": {
@@ -1934,10 +1779,7 @@ window.RS.paperDetails = {
     "version": "publishedVersion",
     "excerpt": "Public and private organizations rely on opinion surveys to inform business and policy decisions. Yet, empirical surveys are costly and time-consuming. Recent advances in large language models (LLMs) have sparked interest in generating synthetic survey data, i.e., simulated answers based on target demographics, as an alternative to real human data. But how well can LLMs replicate human opinions? In this ongoing project, we develop and critically evaluate methods for synthetic survey sampling. As an empirical benchmark, we collected responses from a representative U.S. …"
   },
-  "oa-W4416095101": {
-    "pdf": "https://arxiv.org/pdf/2505.02665",
-    "version": "preprint"
-  },
+  "oa-W4416095101": {},
   "oa-W4408569178": {
     "pdf": "https://spj.science.org/doi/pdf/10.1016/j.csbj.2025.03.024?download=true",
     "version": "publishedVersion",
@@ -2061,8 +1903,6 @@ window.RS.paperDetails = {
     "excerpt": "With the rapid advancement of large language models (LLMs), the context length for inference continuously increases, leading to an exponential growth in the demand for Key-Value (KV) caching. This has resulted in a significant memory bottleneck, limiting the inference efficiency and scalability of the models. Therefore, optimizing the KV cache during inference is crucial for enhancing performance and efficiency. This review systematically examines current KV cache optimization techniques, including compression strategies such as selective token strategies, quantization, and attention compression. …"
   },
   "oa-W4409594073": {
-    "pdf": "https://arxiv.org/pdf/2412.03933",
-    "version": "preprint",
     "excerpt": "The rapid development of Artificial Intelligence (AI) has led to the creation of powerful text generation models, such as large language models (LLMs), which are widely used for di-verse applications. However, concerns surrounding AI-generated content, including issues of originality, bias, misinformation, and accountability, have become increasingly prominent. This paper offers a comprehensive overview of AI text generators (AITGs), focusing on their evolution, capabilities, and ethical implications. …"
   },
   "oa-W7128609331": {
@@ -2102,8 +1942,6 @@ window.RS.paperDetails = {
     "excerpt": "Deep learning models, especially for object detection have gained immense popularity in computer vision. These models have demonstrated remarkable accuracy and performance, driving advancements across various applications. However, the high computational complexity and large storage requirements of state-of-the-art object detection models pose significant challenges for deployment on resource-constrained devices like mobile phones and embedded systems. …"
   },
   "oa-W4411552458": {
-    "pdf": "https://www.preprints.org/frontend/manuscript/2a227c96e6d3abad4a77075e37c6086f/download_pub",
-    "version": "submittedVersion",
     "excerpt": "As deep learning models are widely applied across various domains, a critical challenge is how to compress models while maintaining high reasoning capability. Knowledge distillation, an effective technique for model compression, has been used to enhance the performance of lightweight models. However, traditional distillation methods are limited when dealing with complex reasoning tasks. …"
   },
   "oa-W4409332447": {
@@ -2155,17 +1993,11 @@ window.RS.paperDetails = {
   "oa-W7138878781": {
     "excerpt": "Federated Learning (FL), Continual Learning (CL), and Digital Twins (DTs) have emerged as key paradigms for the development of intelligent, adaptive, and privacy-aware systems in various domains. FL enables collaborative model training across decentralized data sources without sharing raw data, thus ensuring privacy. CL allows models to continuously learn from evolving data streams and adapt to dynamic environments, reducing the need for retraining from scratch. DTs provide accurate virtual representations of physical systems, supporting real-time monitoring, simulation, and predictive maintenance. …"
   },
-  "oa-W7134181365": {
-    "pdf": "https://hal.science/hal-05547090/document",
-    "version": "submittedVersion"
-  },
+  "oa-W7134181365": {},
   "oa-W4411472222": {
     "excerpt": "With the prevalence of online news services, personalized news recommendation (PNR) has played an indispensable role in meeting users' needs and mitigating information overload, with the aim of providing news articles that cater to user preferences. Despite significant progress made in the field of PNR over the past few decades, their performances are still hindered by some limitations, such as insufficient news modeling, difficulties in effectively modeling diverse user interests, and ignorance of fine-grained matching signals. …"
   },
-  "oa-W4417123890": {
-    "pdf": "https://arxiv.org/pdf/2508.03317",
-    "version": "preprint"
-  },
+  "oa-W4417123890": {},
   "oa-W7156079931": {},
   "oa-W7148762853": {
     "excerpt": "OBJECTIVE: This article reviews the emerging applications of generative artificial intelligence (GenAI) and large language models (LLMs) in areas beyond early drug discovery, specifically focusing on drug formulation and personalized pharmacy. SIGNIFICANCE OF REVIEW: This convergence supports more data-driven and potentially patient-specific formulation strategies. By combining the design capabilities of LLMs with the analytical power of generative models, researchers can address complex formulation challenges with increased precision. KEY FINDINGS: We analyze the impact of generative architectures (e.g. …"
@@ -2274,18 +2106,10 @@ window.RS.paperDetails = {
     "version": "publishedVersion",
     "excerpt": "Continual pre-training (CPT) adapts a pretrained language model to a target domain, but it often degrades general capabilities even when general-data replay is used to mitigate forgetting. We revisit this failure through replay supervision: prior CPT replay mainly tunes data mixtures and token budgets while applying one-hot next-token prediction (NTP) uniformly to domain and replay tokens. This target is natural for learning domain text, but on replay tokens it introduces target variance: it is a noisy, corpus-dependent proxy for preserving the frozen base model’s conditional behavior. …"
   },
-  "oa-W4416445332": {
-    "pdf": "https://arxiv.org/pdf/2401.00622",
-    "version": "preprint"
-  },
-  "oa-W4411100242": {
-    "pdf": "https://arxiv.org/pdf/2409.11329",
-    "version": "preprint"
-  },
+  "oa-W4416445332": {},
+  "oa-W4411100242": {},
   "oa-W7151241991": {},
   "oa-W7135084336": {
-    "pdf": "https://arxiv.org/pdf/2311.16206",
-    "version": "preprint",
     "excerpt": "Instruction tuning has become a widely adopted approach for aligning large multimodal models (LMMs) with human intent. It enables multi-task joint training through unified data formats. However, as new vision-language tasks constantly emerge, exhaustive joint training of all tasks becomes impractical. Continual learning offers a more flexible and resource-efficient alternative, enabling incremental training of LMMs on emerging tasks. …"
   },
   "oa-W4416036500": {
@@ -2392,8 +2216,6 @@ window.RS.paperDetails = {
     "excerpt": "Importance: Large language models (LLMs) can assist in various health care activities, but current evaluation approaches may not adequately identify the most useful application areas. Objective: To summarize existing evaluations of LLMs in health care in terms of 5 components: (1) evaluation data type, (2) health care task, (3) natural language processing (NLP) and natural language understanding (NLU) tasks, (4) dimension of evaluation, and (5) medical specialty. Data Sources: A systematic search of PubMed and Web of Science was performed for studies published between January 1, 2022, and February 19, 2024. …"
   },
   "oa-W4396571402": {
-    "pdf": "https://arxiv.org/pdf/2308.15363",
-    "version": "preprint",
     "excerpt": "Large language models (LLMs) have emerged as a new paradigm for Text-to-SQL task. However, the absence of a systematical benchmark inhibits the development of designing effective, efficient and economic LLM-based Text-to-SQL solutions. To address this challenge, in this paper, we first conduct a systematical and extensive comparison over existing prompt engineering methods, including question representation, example selection and example organization, and with these experimental results, we elaborate their pros and cons. …"
   },
   "oa-W4391555701": {
@@ -2402,8 +2224,6 @@ window.RS.paperDetails = {
     "excerpt": "Large Language Model (LLM) agents, capable of performing a broad range of actions, such as invoking tools and controlling robots, show great potential in tackling real-world challenges. LLM agents are typically prompted to produce actions by generating JSON or text in a pre-defined format, which is usually limited by constrained action space (e.g., the scope of pre-defined tools) and restricted flexibility (e.g., inability to compose multiple tools). This work proposes to use executable Python code to consolidate LLM agents' actions into a unified action space (CodeAct). …"
   },
   "oa-W4386076680": {
-    "pdf": "https://arxiv.org/pdf/2211.13218",
-    "version": "preprint",
     "excerpt": "Computer vision models suffer from a phenomenon known as catastrophic forgetting when learning novel concepts from continuously shifting training data. Typical solutions for this continual learning problem require extensive rehearsal of previously seen data, which increases memory costs and may violate data privacy. Recently, the emergence of large-scale pre-trained vision transformer models has enabled prompting approaches as an alternative to data-rehearsal. …"
   },
   "oa-W4395112660": {
@@ -2426,8 +2246,6 @@ window.RS.paperDetails = {
     "excerpt": "Unsupervised representation learning has proved to be a critical component of anomaly detection/localization in images. The challenges to learn such a representation are two-fold. Firstly, the sample size is not often large enough to learn a rich generalizable representation through conventional techniques. Secondly, while only normal samples are available at training, the learned features should be discriminative of normal and anomalous samples. …"
   },
   "oa-W3034756453": {
-    "pdf": "https://arxiv.org/pdf/1909.11723",
-    "version": "preprint",
     "excerpt": "Knowledge Distillation (KD) aims to distill the knowledge of a cumbersome teacher model into a lightweight student model. Its success is generally attributed to the privileged information on similarities among categories provided by the teacher model, and in this sense, only strong teacher models are deployed to teach weaker students in practice. …"
   },
   "oa-W4415800738": {
@@ -2456,8 +2274,6 @@ window.RS.paperDetails = {
     "excerpt": "Generating plans of action, and reasoning about change have long been considered a core competence of intelligent agents. It is thus no surprise that evaluating the planning and reasoning capabilities of large language models (LLMs) has become a hot topic of research. Most claims about LLM planning capabilities are however based on common sense tasks-where it becomes hard to tell whether LLMs are planning or merely retrieving from their vast world knowledge. …"
   },
   "oa-W2986015886": {
-    "pdf": "https://arxiv.org/pdf/1904.01802",
-    "version": "preprint",
     "excerpt": "Most teacher-student frameworks based on knowledge distillation (KD) depend on a strong congruent constraint on instance level. However, they usually ignore the correlation between multiple instances, which is also valuable for knowledge transfer. In this work, we propose a new framework named correlation congruence for knowledge distillation (CCKD), which transfers not only the instance-level information but also the correlation between instances. Furthermore, a generalized kernel method based on Taylor series expansion is proposed to better capture the correlation between instances. …"
   },
   "oa-W4390573302": {
@@ -2481,8 +2297,6 @@ window.RS.paperDetails = {
     "excerpt": "Proprietary LMs such as GPT-4 are often employed to assess the quality of responses from various LMs. However, concerns including transparency, controllability, and affordability strongly motivate the development of open-source LMs specialized in evaluations. On the other hand, existing open evaluator LMs exhibit critical shortcomings: 1) they issue scores that significantly diverge from those assigned by humans, and 2) they lack the flexibility to perform both direct assessment and pairwise ranking, the two most prevalent forms of assessment. …"
   },
   "oa-W4402727405": {
-    "pdf": "https://arxiv.org/pdf/2312.00849",
-    "version": "preprint",
     "excerpt": "Multimodal Large Language Models (MLLMs) have recently demonstrated impressive capabilities in multimodal understanding, reasoning, and interaction. However, existing MLLMs prevalently suffer from serious hallucination problems, generating text that is not factually grounded in associated images. The problem makes existing MLLMs untrustworthy and thus impractical in real-world (especially high-stakes) applications. To address the challenge, we present RLHF-V, which enhances MLLM trustworthiness via behavior alignment from fine-grained correctional human feedback. …"
   },
   "oa-W4395443209": {
@@ -2491,13 +2305,9 @@ window.RS.paperDetails = {
     "excerpt": "Large language models (LLMs) excel in most NLP tasks but also require expensive cloud servers for deployment due to their size, while smaller models that can be deployed on lower cost (e.g., edge) devices, tend to lag behind in terms of response quality. Therefore in this work we propose a hybrid inference approach which combines their respective strengths to save cost and maintain quality. Our approach uses a router that assigns queries to the small or large model based on the predicted query difficulty and the desired quality level. …"
   },
   "oa-W3188026614": {
-    "pdf": "https://arxiv.org/pdf/2011.13256",
-    "version": "preprint",
     "excerpt": "Knowledge distillation (KD) has been proven a simple and effective tool for training compact dense prediction models. Lightweight student networks are trained by extra supervision transferred from large teacher networks. Most previous KD variants for dense prediction tasks align the activation maps from the student and teacher network in the spatial domain, typically by normalizing the activation values on each spatial location and minimizing point-wise and/or pair-wise discrepancy. …"
   },
   "oa-W4391221150": {
-    "pdf": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10857783/pdf/nihms-1962112.pdf",
-    "version": "acceptedVersion",
     "excerpt": "BACKGROUND: Large language models (LLMs) have recently shown impressive zero-shot capabilities, whereby they can use auxiliary data, without the availability of task-specific training examples, to complete a variety of natural language tasks, such as summarization, dialogue generation, and question answering. However, despite many promising applications of LLMs in clinical medicine, adoption of these models has been limited by their tendency to generate incorrect and sometimes even harmful statements. …"
   },
   "oa-W4402671555": {
@@ -2509,8 +2319,6 @@ window.RS.paperDetails = {
     "excerpt": "State-of-the-art natural language understanding classification models follow two-stages: pre-training a large language model on an auxiliary task, and then fine-tuning the model on a task-specific labeled dataset using cross-entropy loss. However, the cross-entropy loss has several shortcomings that can lead to sub-optimal generalization and instability. Driven by the intuition that good generalization requires capturing the similarity between examples in one class and contrasting them with examples in other classes, we propose a supervised contrastive learning (SCL) objective for the fine-tuning stage. …"
   },
   "oa-W4400524696": {
-    "pdf": "https://arxiv.org/pdf/2310.13023",
-    "version": "preprint",
     "excerpt": "Graph Neural Networks (GNNs) have evolved to understand graph structures through recursive exchanges and aggregations among nodes. To enhance robustness, self-supervised learning (SSL) has become a vital tool for data augmentation. Traditional methods often depend on fine-tuning with task-specific labels, limiting their effectiveness when labeled data is scarce. Our research tackles this by advancing graph model generalization in zero-shot learning environments. …"
   },
   "oa-W4402909345": {
@@ -2519,8 +2327,6 @@ window.RS.paperDetails = {
     "excerpt": "With generative artificial intelligence (GenAI), particularly large language models (LLMs), continuing to make inroads in healthcare, assessing LLMs with human evaluations is essential to assuring safety and effectiveness. This study reviews existing literature on human evaluation methodologies for LLMs in healthcare across various medical specialties and addresses factors such as evaluation dimensions, sample types and sizes, selection, and recruitment of evaluators, frameworks and metrics, evaluation process, and statistical analysis type. …"
   },
   "oa-W3168149265": {
-    "pdf": "https://arxiv.org/pdf/2103.17230",
-    "version": "preprint",
     "excerpt": "Continual learning is a realistic learning scenario for AI models. Prevalent scenario of continual learning, however, assumes disjoint sets of classes as tasks and is less realistic rather artificial. Instead, we focus on ‘blurry’ task boundary; where tasks shares classes and is more realistic and practical. To address such task, we argue the importance of diversity of samples in an episodic memory. To enhance the sample diversity in the memory, we propose a novel memory management strategy based on per-sample classification uncertainty and data augmentation, named Rainbow Memory (RM). …"
   },
   "oa-W3202712981": {
@@ -2549,8 +2355,6 @@ window.RS.paperDetails = {
     "excerpt": "Large language models(LLMs) have sparked a new wave of exciting AI applications. Hosting these models at scale requires significant memory resources. One crucial memory bottleneck for the deployment stems from the context window. It is commonly recognized that model weights are memory hungry; however, the size of key-value embedding stored during the generation process (KV cache) can easily surpass the model size. The enormous size of the KV cache puts constraints on the inference batch size, which is crucial for high throughput inference workload. …"
   },
   "oa-W4390189088": {
-    "pdf": "https://arxiv.org/pdf/2310.03003",
-    "version": "preprint",
     "excerpt": "Large language models (LLMs) have exploded in popularity due to their new generative capabilities that go far beyond prior state-of-the-art. These technologies are increasingly being leveraged in various domains such as law, finance, and medicine. However, these models carry significant computational challenges, especially the compute and energy costs required for inference. Inference energy costs already receive less attention than the energy costs of training LLMs-despite how often these large models are called on to conduct inference in reality (e.g., ChatGPT). …"
   },
   "oa-W4390647620": {
@@ -2592,8 +2396,6 @@ window.RS.paperDetails = {
     "excerpt": "Neural networks are achieving state of the art and sometimes super-human performance on learning tasks across a variety of domains. Whenever these problems require learning in a continual or sequential manner, however, neural networks suffer from the problem of catastrophic forgetting; they forget how to solve previous tasks after being trained on a new task, despite having the essential capacity to solve both tasks if they were trained on both simultaneously. …"
   },
   "oa-W4226101686": {
-    "pdf": "https://arxiv.org/pdf/2203.09249",
-    "version": "preprint",
     "excerpt": "Federated Learning (FL) is an emerging distributed learning paradigm under privacy constraint. Data heterogeneity is one of the main challenges in FL, which results in slow convergence and degraded performance. Most existing approaches only tackle the heterogeneity challenge by restricting the local model update in client, ignoring the performance drop caused by direct global model aggregation. Instead, we propose a data-free knowledge distillation method to fine-tune the global model in the server (FedFTG), which relieves the issue of direct model aggregation. …"
   },
   "oa-W7133221203": {
@@ -2607,8 +2409,6 @@ window.RS.paperDetails = {
     "excerpt": "Unlike existing knowledge distillation methods focus on the baseline settings, where the teacher models and training strategies are not that strong and competing as state-of-the-art approaches, this paper presents a method dubbed DIST to distill better from a stronger teacher. We empirically find that the discrepancy of predictions between the student and a stronger teacher may tend to be fairly severer. As a result, the exact match of predictions in KL divergence would disturb the training and make existing methods perform poorly. …"
   },
   "oa-W4313141028": {
-    "pdf": "https://arxiv.org/pdf/2111.11837",
-    "version": "preprint",
     "excerpt": "Knowledge distillation has been applied to image classification successfully. However, object detection is much more sophisticated and most knowledge distillation methods have failed on it. In this paper, we point out that in object detection, the features of the teacher and student vary greatly in different areas, especially in the foreground and background. If we distill them equally, the uneven differences between feature maps will negatively affect the distillation. Thus, we propose Focal and Global Distillation (FGD). …"
   },
   "oa-W4387800437": {
@@ -2631,10 +2431,7 @@ window.RS.paperDetails = {
     "version": "publishedVersion",
     "excerpt": "Within the evolving landscape of deep learning, the dilemma of data quantity and quality has been a long-standing problem. The recent advent of Large Language Models (LLMs) offers a data-centric solution to alleviate the limitations of real-world data with synthetic data generation. However, current investigations into this field lack a unified framework and mostly stay on the surface. Therefore, this paper provides an organization of relevant studies based on a generic workflow of synthetic data generation. …"
   },
-  "oa-W4388720459": {
-    "pdf": "https://arxiv.org/pdf/2305.05658",
-    "version": "preprint"
-  },
+  "oa-W4388720459": {},
   "oa-W4389520299": {
     "pdf": "https://aclanthology.org/2023.findings-emnlp.715.pdf",
     "version": "publishedVersion",
@@ -2656,8 +2453,6 @@ window.RS.paperDetails = {
     "excerpt": "Software engineers are increasingly adding semantic search capabilities to applications using a strategy known as Retrieval Augmented Generation (RAG). A RAG system involves finding documents that semantically match a query and then passing the documents to a large language model (LLM) such as ChatGPT to extract the right answer using an LLM. RAG systems aim to: a) reduce the problem of hallucinated responses from LLMs, b) link sources/references to generated responses, and c) remove the need for annotating documents with meta-data. …"
   },
   "oa-W4402667890": {
-    "pdf": "https://arxiv.org/pdf/2403.01427",
-    "version": "preprint",
     "excerpt": "Knowledge distillation involves transferring soft labels from a teacher to a student using a shared temperature-based softmax function. However, the assumption of a shared temperature between teacher and student implies a mandatory exact match between their logits in terms of logit range and variance. This side-effect limits the performance of student, considering the capacity discrepancy between them and the finding that the innate logit relations of teacher are sufficient for student to learn. …"
   },
   "oa-W4404782219": {
@@ -2722,13 +2517,9 @@ window.RS.paperDetails = {
     "excerpt": "Retrieval-augmented generation (RAG) techniques have proven to be effective in integrating up-to-date information, mitigating hallucinations, and enhancing response quality, particularly in specialized domains. While many RAG approaches have been proposed to enhance large language models through query-dependent retrievals, these approaches still suffer from their complex implementation and prolonged response times. Typically, a RAG workflow involves multiple processing steps, each of which can be executed in various ways. …"
   },
   "oa-W4402702936": {
-    "pdf": "https://arxiv.org/pdf/2403.11549",
-    "version": "preprint",
     "excerpt": "Continual learning can empower vision-language models to continuously acquire new knowledge, without the need for access to the entire historical dataset. However, mitigating the performance degradation in large-scale models is non-trivial due to (i) parameter shifts throughout life-long learning and (ii) significant computational burdens associated with full-model tuning. In this work, we present a parameter-efficient continual learning framework to alleviate long-term forgetting in incremental learning with vision-language models. …"
   },
   "oa-W4312309807": {
-    "pdf": "https://arxiv.org/pdf/2204.06986",
-    "version": "preprint",
     "excerpt": "Current Knowledge Distillation (KD) methods for semantic segmentation often guide the student to mimic the teacher's structured information generated from individual data samples. However, they ignore the global semantic relations among pixels across various images that are valuable for KD. This paper proposes a novel Cross-Image Relational KD (CIRKD), which focuses on transferring structured pixel-to-pixel and pixel-to-region relations among the whole images. The motivation is that a good teacher network could construct a well-structured feature space in terms of global pixel dependencies. …"
   },
   "oa-W3187295906": {
@@ -2789,10 +2580,7 @@ window.RS.paperDetails = {
     "version": "publishedVersion",
     "excerpt": "Large language models (LLMs) have demonstrated remarkable generalizability, such as understanding arbitrary entities and relations. Instruction tuning has proven effective for distilling LLMs into more cost-efficient models such as Alpaca and Vicuna. Yet such student models still trail the original LLMs by large margins in downstream applications. In this paper, we explore targeted distillation with mission-focused instruction tuning to train student models that can excel in a broad application class such as open information extraction. …"
   },
-  "oa-W4395025834": {
-    "pdf": "https://ora.ox.ac.uk/objects/uuid:665027d0-bc1e-44f4-9c67-cd4049f434b0/files/sr207tr253",
-    "version": "acceptedVersion"
-  },
+  "oa-W4395025834": {},
   "oa-W3207166518": {
     "pdf": "https://aclanthology.org/2022.naacl-main.341.pdf",
     "version": "publishedVersion",
@@ -2804,16 +2592,12 @@ window.RS.paperDetails = {
     "excerpt": "Transformers are ubiquitous in Natural Language Processing (NLP) tasks, but they are difficult to be deployed on hardware due to the intensive computation. To enable low-latency inference on resource-constrained hardware platforms, we propose to design Hardware-Aware Transformers (HAT) with neural architecture search. We first construct a large design space with arbitrary encoder-decoder attention and heterogeneous layers. Then we train a SuperTransformer that covers all candidates in the design space, and efficiently produces many SubTransformers with weight sharing. …"
   },
   "oa-W4392384703": {
-    "pdf": "https://arxiv.org/pdf/2305.06566",
-    "version": "preprint",
     "excerpt": "Personalized content-based recommender systems have become indispensable tools for users to navigate through the vast amount of content available on platforms like daily news websites and book recommendation services. However, existing recommenders face significant challenges in understanding the content of items. Large language models (LLMs), which possess deep semantic comprehension and extensive knowledge from pretraining, have proven to be effective in various natural language processing tasks. …"
   },
   "oa-W4399367209": {
     "excerpt": "With Artificial Intelligence (AI) increasingly permeating various aspects of society, including healthcare, the adoption of the Transformers neural network architecture is rapidly changing many applications. Transformer is a type of deep learning architecture initially developed to solve general-purpose Natural Language Processing (NLP) tasks and has subsequently been adapted in many fields, including healthcare. …"
   },
   "oa-W4402473949": {
-    "pdf": "https://arxiv.org/pdf/2404.09134",
-    "version": "preprint",
     "excerpt": "In response to the needs of 6G global communications, satellite communication networks have emerged as a key solution. However, the large-scale development of satellite communication networks is constrained by complex system models, whose modeling is challenging for massive users. Moreover, transmission interference between satellites and users seriously affects communication performance. To solve these problems, this paper develops generative artificial intelligence (AI) agents for model formulation and then applies a mixture of experts (MoE) approach to design transmission strategies. …"
   },
   "oa-W4395667411": {
@@ -2835,8 +2619,6 @@ window.RS.paperDetails = {
     "excerpt": "Graph Neural Networks (GNNs) are popular for graph machine learning and have shown great results on wide node classification tasks. Yet, they are less popular for practical deployments in the industry owing to their scalability challenges incurred by data dependency. Namely, GNN inference depends on neighbor nodes multiple hops away from the target, and fetching them burdens latency-constrained applications. …"
   },
   "oa-W4367281761": {
-    "pdf": "https://arxiv.org/pdf/2310.20494",
-    "version": "preprint",
     "excerpt": "Emotion recognition in conversations (ERC), the task of recognizing the emotion of each utterance in a conversation, is crucial for building empathetic machines. Existing studies focus mainly on capturing context- and speaker-sensitive dependencies on the textual modality but ignore the significance of multimodal information. Different from emotion recognition in textual conversations, capturing intra- and inter-modal interactions between utterances, learning weights between different modalities, and enhancing modal representations play important roles in multimodal ERC. …"
   },
   "oa-W4391622923": {
@@ -2863,8 +2645,6 @@ window.RS.paperDetails = {
     "excerpt": "Self-supervised speech representation learning methods like wav2vec 2.0 and Hidden-unit BERT (HuBERT) leverage unlabeled speech data for pre-training and offer good representations for numerous speech processing tasks. Despite the success of these methods, they require large memory and high pre-training costs, making them inaccessible for researchers in academia and small companies. Therefore, this paper introduces DistilHuBERT, a novel multi-task learning framework to distill hidden representations from a HuBERT model directly. …"
   },
   "oa-W4402783842": {
-    "pdf": "https://arxiv.org/pdf/2403.02781",
-    "version": "preprint",
     "excerpt": "Prompt learning has emerged as a valuable technique in enhancing vision-language models (VLMs) such as CLIP for downstream tasks in specific domains. Existing work mainly focuses on designing various learning forms of prompts, neglecting the potential of prompts as effective distillers for learning from larger teacher models. In this paper, we introduce an unsupervised domain prompt distillation framework, which aims to transfer the knowledge of a larger teacher model to a lightweight target model through prompt-driven imitation using unlabeled domain images. …"
   },
   "oa-W7131776479": {
@@ -2898,13 +2678,9 @@ window.RS.paperDetails = {
     "excerpt": "Large language models (LLMs) are considered a crucial technology for advancing intelligent education since they exhibit the potential for an in-depth understanding of teaching scenarios and providing students with personalized guidance. Nonetheless, current LLM-based application in personalized teaching predominantly follows a \"Question-Answering\" paradigm, where students are passively provided with answers and explanations. …"
   },
   "oa-W4391620892": {
-    "pdf": "https://arxiv.org/pdf/2312.16475",
-    "version": "preprint",
     "excerpt": "Data privacy and silos are nontrivial and greatly challenging in many real-world applications. Federated learning is a decentralized approach to training models across multiple local clients without the exchange of raw data from client devices to global servers. However, existing works focus on a static data environment and ignore continual learning from streaming data with incremental tasks. Federated Continual Learning (FCL) is an emerging paradigm to address model learning in both federated and continual learning environments. …"
   },
   "oa-W4404371571": {
-    "pdf": "https://arxiv.org/pdf/2307.09218",
-    "version": "preprint",
     "excerpt": "Forgetting refers to the loss or deterioration of previously acquired knowledge. While existing surveys on forgetting have primarily focused on continual learning, forgetting is a prevalent phenomenon observed in various other research domains within deep learning. Forgetting manifests in research fields such as generative models due to generator shifts, and federated learning due to heterogeneous data distributions across clients. …"
   },
   "oa-W4403447496": {
@@ -2965,8 +2741,6 @@ window.RS.paperDetails = {
     "excerpt": "In this article, we explore the potential of enhancing academic prose and idea generation by fine-tuning a large language model (here, GPT-3) on one's own previously published writings: AUTOGEN (\"AI Unique Tailored Output GENerator\"). We develop, test, and describe three distinct AUTOGEN models trained on the prior scholarly output of three of the current authors (SBM, BDE, JS), with a fourth model trained on the combined works of all three. …"
   },
   "oa-W4404587114": {
-    "pdf": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11634059/pdf/nihms-2039442.pdf",
-    "version": "acceptedVersion",
     "excerpt": "Mental health concerns are prevalent among college students, highlighting the need for effective interventions that promote self-awareness and holistic well-being. MindScape explores a novel approach to AI-powered journaling by integrating passively collected behavioral patterns such as conversational engagement, sleep, and location with Large Language Models (LLMs). This integration creates a highly personalized and context-aware journaling experience, enhancing self-awareness and well-being by embedding behavioral intelligence into AI. …"
   },
   "oa-W4380927922": {
@@ -3004,8 +2778,6 @@ window.RS.paperDetails = {
     "excerpt": "Stream Learning (SL) attempts to learn from a data stream efficiently. A data stream learning algorithm should adapt to input data distribution shifts without sacrificing accuracy. These distribution shifts are known as ”concept drifts” in the literature. SL provides many supervised, semi-supervised, and unsupervised methods for detecting and adjusting to concept drift. On the other hand, Continual Learning (CL) attempts to preserve previous knowledge while performing well on the current concept when confronted with concept drift. In Online Continual Learning (OCL), this learning happens online. …"
   },
   "oa-W4390098547": {
-    "pdf": "https://arxiv.org/pdf/2309.01715",
-    "version": "preprint",
     "excerpt": "Taxonomies represent hierarchical relations between entities, frequently applied in various software modeling and natural language processing (NLP) activities. They are typically subject to a set of structural constraints restricting their content. However, manual taxonomy construction can be time-consuming, incomplete, and costly to maintain. Recent studies of large language models (LLMs) have demonstrated that appropriate user inputs (called prompting) can effectively guide LLMs, such as GPT-3, in diverse NLP tasks without explicit (re-)training. …"
   },
   "oa-W4391311406": {},
@@ -3029,21 +2801,14 @@ window.RS.paperDetails = {
   },
   "oa-W4391352835": {},
   "oa-W4320921249": {},
-  "oa-W4403561931": {
-    "pdf": "https://arxiv.org/pdf/2409.12111",
-    "version": "preprint"
-  },
+  "oa-W4403561931": {},
   "oa-W4401726086": {
-    "pdf": "https://arxiv.org/pdf/2404.00983",
-    "version": "preprint",
     "excerpt": "With the digitization of modern cities, large data volumes and powerful computational resources facilitate the rapid update of intelligent models deployed in smart cities. Continual learning (CL) is a novel machine learning paradigm that constantly updates models to adapt to changing environments, where the learning tasks, data, and distributions can vary over time. Our survey provides a comprehensive review of continual learning methods that are widely used in smart city development. The content consists of three parts: 1) Methodology-wise. …"
   },
   "oa-W2909912937": {
     "excerpt": "Continual learning broadly refers to the algorithms which aim to learn continuously over time across varying domains, tasks or data distributions. This is in contrast to algorithms restricted to learning a fixed number of tasks in a given domain, assuming a static data distribution. In this survey we aim to discuss a wide breadth of challenges faced in a continual learning setup and review existing work in the area. …"
   },
   "oa-W4402592979": {
-    "pdf": "https://arxiv.org/pdf/2311.05241",
-    "version": "preprint",
     "excerpt": "Over the past decade, deep neural networks have demonstrated significant success using the training scheme that involves mini-batch stochastic gradient descent on extensive datasets. Expanding upon this accomplishment, there has been a surge in research exploring the application of neural networks in other learning scenarios. One notable framework that has garnered significant attention is meta-learning. Often described as \"learning to learn,\" meta-learning is a data-driven approach to optimize the learning algorithm. …"
   },
   "oa-W4400647264": {
@@ -3059,8 +2824,6 @@ window.RS.paperDetails = {
     "excerpt": "This research showcases a groundbreaking application in the medical industry by leveraging the cutting-edge OpenAI service's GPT-3.5 model, powered by large language models (LLMs). Through the implementation of a Java-based Android app, it introduces a medical chatbot that redefines the way individuals interact with healthcare systems. By capitalizing on the advanced capabilities of LLMs, the app enables users to effortlessly input their symptoms and receive accurate insights, personalized diagnoses, and actionable medical advice. …"
   },
   "oa-W4409047169": {
-    "pdf": "https://arxiv.org/pdf/2411.18583",
-    "version": "preprint",
     "excerpt": "This research presents and compares multiple approaches to automate the generation of literature reviews using several Natural Language Processing (NLP) techniques and retrieval-augmented generation (RAG) with a Large Language Model (LLM). The ever-increasing number of research articles provides a huge challenge for manual literature review. It has resulted in an increased demand for automation. Developing a system capable of automatically generating the literature reviews from only the PDF files as input is the primary objective of this research work. …"
   },
   "oa-W4402595168": {
@@ -3072,8 +2835,6 @@ window.RS.paperDetails = {
     "excerpt": "Deep-learning algorithms hold promise in processing physiological signal data, including electrocardiograms (ECGs) and electroencephalograms (EEGs). However, healthcare often requires long-term monitoring, posing a challenge to traditional deep-learning models. These models are generally trained once and then deployed, which limits their ability to adapt to the dynamic and evolving nature of healthcare scenarios. Continual learning-known for its adaptive learning capabilities over time-offers a promising solution to these challenges. …"
   },
   "oa-W4297685746": {
-    "pdf": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9744636/pdf/nihms-1855900.pdf",
-    "version": "acceptedVersion",
     "excerpt": "Drug review websites such as Drugs.com provide users' textual reviews and numeric ratings of drugs. These reviews along with the ratings are used for the consumers for choosing a drug. However, the numeric ratings may not always be consistent with text reviews and purely relying on the rating score for finding positive/negative reviews may not be reliable. Automatic classification of user ratings based on textual review can create a more reliable rating for drugs. …"
   },
   "oa-W4286235998": {
@@ -3185,8 +2946,6 @@ window.RS.paperDetails = {
   },
   "oa-W4404972824": {},
   "oa-W4322745786": {
-    "pdf": "https://arxiv.org/pdf/2205.03307",
-    "version": "preprint",
     "excerpt": "Crowd counting has important applications in public safety and pandemic control. A robust and practical crowd counting system has to be capable of continuously learning with the newly incoming domain data in real-world scenarios instead of fitting one domain only. Off-the-shelf methods have some drawbacks when handling multiple domains: (1) the models will achieve limited performance (even drop dramatically) among old domains after training images from new domains due to the discrepancies in intrinsic data distributions from various domains, which is called catastrophic forgetting; (2) the well-trained model in…"
   },
   "oa-W4393149136": {
@@ -3194,10 +2953,7 @@ window.RS.paperDetails = {
     "version": "publishedVersion",
     "excerpt": "Few-shot Class-incremental learning (FSCIL) is a challenging task in machine learning that aims to recognize new classes from a limited number of instances while preserving the ability to classify previously learned classes without retraining the entire model. This presents challenges in updating the model with new classes using limited training data, particularly in balancing acquiring new knowledge while retaining the old. We propose a novel method named Multiple Mxing Self-Distillation (M2SD) during the training phase to address these issues. …"
   },
-  "oa-W3205375437": {
-    "pdf": "https://arxiv.org/pdf/2110.08745",
-    "version": "preprint"
-  },
+  "oa-W3205375437": {},
   "oa-W2932484476": {
     "pdf": "https://proceedings.mlr.press/v97/li19m/li19m.pdf",
     "version": "publishedVersion",
@@ -3243,8 +2999,6 @@ window.RS.paperDetails = {
     "excerpt": "We introduce Progressive Prompts - a simple and efficient approach for continual learning in language models. Our method allows forward transfer and resists catastrophic forgetting, without relying on data replay or a large number of task-specific parameters. Progressive Prompts learns a new soft prompt for each task and sequentially concatenates it with the previously learned prompts, while keeping the base model frozen. …"
   },
   "oa-W4390872020": {
-    "pdf": "https://arxiv.org/pdf/2303.06628",
-    "version": "preprint",
     "excerpt": "Continual learning (CL) can help pre-trained vision-language models efficiently adapt to new or under-trained data distributions without re-training. Nevertheless, during the continual training of the Contrastive Language-Image Pre-training (CLIP) model, we observe that the model’s zero-shot transfer ability significantly degrades due to catastrophic forgetting. Existing CL methods can mitigate forgetting by replaying previous data. However, since the CLIP dataset is private, replay methods cannot access the pre-training dataset. …"
   },
   "oa-W3202099651": {
@@ -3281,13 +3035,9 @@ window.RS.paperDetails = {
     "excerpt": "While large language models (LLMs) have been pre-trained on multilingual corpora, their performance still lags behind in most languages compared to a few resource-rich languages. One common approach to mitigate this issue is to translate training data from resource-rich languages into other languages and then continue training. However, using the data obtained solely relying on translation while ignoring the original capabilities of LLMs across languages is not always effective, which we show will limit the performance of cross-lingual knowledge transfer. …"
   },
   "oa-W4312309344": {
-    "pdf": "https://arxiv.org/pdf/2204.00895",
-    "version": "preprint",
     "excerpt": "We present a novel class incremental learning approach based on deep neural networks, which continually learns new tasks with limited memory for storing examples in the previous tasks. Our algorithm is based on knowledge distillation and provides a principled way to maintain the representations of old models while adjusting to new tasks effectively. The proposed method estimates the relationship between the representation changes and the resulting loss increases incurred by model updates. …"
   },
   "oa-W3134911507": {
-    "pdf": "https://arxiv.org/pdf/2103.04059",
-    "version": "preprint",
     "excerpt": "Few-shot class incremental learning (FSCIL) portrays the problem of learning new concepts gradually, where only a few examples per concept are available to the learner. Due to the limited number of examples for training, the techniques developed for standard incremental learning cannot be applied verbatim to FSCIL. In this work, we introduce a distillation algorithm to address the problem of FSCIL and propose to make use of semantic information during training. To this end, we make use of word embeddings as semantic information which is cheap to obtain and which facilitate the distillation process. …"
   },
   "oa-W3176779063": {

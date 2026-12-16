@@ -100,9 +100,25 @@ async function drawPlans(box) {
 }
 /* Runs after every render. */
 function startTracker() { document.querySelectorAll("[data-plans]").forEach(drawPlans); }
+function submissionSeed(plan){
+  const areas=plan.paperIds.flatMap(id=>experimentSource(id)?.topics || []);
+  return {title:plan.title,topics:[...new Set(areas)].filter(id=>topics[id])};
+}
 function trackerPage() {
-  return submitTabs("tracker") + head("Submission tracker", "Every paper the team plans to submit, with its target call, deadline and status. Plans are GitHub issues in the team repository, so changes show up for everyone, and each change is logged on the issue.",
-    `<button class="btn main" data-plan="new">Add a paper</button>`) + `<div data-plans=""></div>`;
+  const id=route().query.get("experiment");
+  const plan=id && experimentPlans().find(p=>p.id===id);
+  if(id && !plan)return empty("This experiment is unavailable in this browser.",link("experiments","My experiments"));
+  const seed=plan && submissionSeed(plan);
+  const matches=plan && suggestCalls(seed).filter(x=>x.relevance>0).slice(0,3);
+  const review=plan ? researchTrail("tracker",plan.ideaId && ideation.find(plan.ideaId),plan)+
+    `<aside class="research-resume"><div><small>Local experiment · ${esc(plan.stage)}</small><strong>${esc(plan.title)}</strong></div>
+      <button class="btn main" data-plan="new" data-experiment="${esc(id)}">Review submission plan</button></aside>
+      <p>Only the title and research areas are copied into the form. Adding the plan shares it with your GitHub team. Conference submission is separate.</p>
+      ${matches.length?section("Suggested calls",each(matches,x=>`<div class="research-resume"><div><strong>${esc(x.v.name)}</strong><small>${esc(callWhen(x))} · ${esc([...x.areas.map(id=>topics[id]?.name),x.keyword].filter(Boolean).join(", "))}</small></div>
+        <button class="btn" data-plan="new" data-experiment="${esc(id)}" data-venue="${esc(x.v.id)}">Review with this call</button></div>`)):""}
+      <h2>Team plans</h2>` : "";
+  return submitTabs("tracker") + head("Submission tracker","Track target calls, deadlines and decisions with your team.",
+    plan?"":`<button class="btn main" data-plan="new">Add a paper</button>`) + review + `<div data-plans=""></div>`;
 }
 
 /* ---------- Editing ---------- */
@@ -128,7 +144,8 @@ function planDialog(plan) {
     <label>Target call<select class="field" name="venue">${venueOptions(plan)}</select></label></div>
     <p class="mute small">Suggestions match the call's scope to the areas, title and abstract. Confirm scope, eligibility and format in the call.</p>
     <p class="problem" role="alert"></p>
-    <div class="actions"><button class="btn main" type="submit">${plan.number ? "Save changes" : "Add plan"}</button><button class="btn" type="button" data-action="close">Cancel</button></div></form>`);
+    ${plan.local?'<p class="small">Adding a plan creates a shared GitHub issue. Close this preview and connect GitHub first if you are signed out.</p>':""}
+    <div class="actions"><button class="btn main" type="submit" ${!gh.token?"disabled":""}>${plan.number ? "Save changes" : "Add plan"}</button><button class="btn" type="button" data-action="close">Cancel</button></div></form>`);
 }
 function changeNote(old, plan) {
   const name = id => callById(id)?.name || "none";
@@ -154,17 +171,31 @@ function planBody(plan) {
 }
 async function savePlan(form) {
   const button = form.querySelector("[type=submit]"), problem = form.querySelector(".problem");
+  if(button.disabled || !gh.token)return;
   const data = formPlan(form), old = planByNumber(form.dataset.number);
+  if(form.dataset.number && !old){
+    problem.textContent="This team plan is unavailable. Reload the tracker before editing.";
+    return;
+  }
   const plan = {...data, researcherName: findPerson(data.researcher)?.name || data.researcher, created: old?.created || new Date().toISOString().slice(0, 10)};
   button.disabled = true;
   problem.textContent = "";
   try {
     await writePlan(plan, old);
+  } catch (e) {
+    problem.textContent=e.message+" Check the team tracker before retrying.";
+    button.disabled=false;
+    return;
+  }
+  if(form.isConnected)$("#dialog").close();
+  tracker.plans=null;
+  try{
     await loadPlans(true);
-    $("#dialog").close();
     toast(old ? "Plan updated for the team." : "Plan added. The team can see it now.");
-    startTracker();
-  } catch (e) { problem.textContent = e.message + " Nothing was lost; try again."; button.disabled = false; }
+  }catch{
+    toast("Saved on GitHub. Refresh the tracker to see the updated list.");
+  }
+  startTracker();
 }
 async function updatePlan(number, change) {
   const old = planByNumber(number);
@@ -182,6 +213,8 @@ document.addEventListener("click", e => {
   if (!b) return;
   const act = b.dataset.plan;
   if (act === "new") {
+    const experiment=b.dataset.experiment && experimentPlans().find(p=>p.id===b.dataset.experiment);
+    if(experiment)return planDialog({...submissionSeed(experiment),abstract:"",status:"Idea",venue:b.dataset.venue || "",local:true});
     if (!gh.token) return connectDialog();
     const r = findPerson(b.dataset.researcher) || teamPeople[0];
     planDialog({researcher: r?.id, title: "", abstract: "", topics: r?.areas || [], status: "Idea", venue: ""});

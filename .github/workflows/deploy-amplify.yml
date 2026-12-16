@@ -36,6 +36,7 @@ jobs:
       - name: Check JavaScript and package the site
         run: |
           for file in apps/researchos-web/*.js; do node --check "$file"; done
+          node --test tests/*.test.cjs
           python scripts/package_web.py "$RUNNER_TEMP/researchos.zip"
       - name: Verify Amplify CLI support without credentials
         run: |

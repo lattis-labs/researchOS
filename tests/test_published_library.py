@@ -2,7 +2,8 @@ import json
 import unittest
 from pathlib import Path
 
-from scripts.published_library import eligible, select_library
+from scripts.research_areas import research_areas
+from scripts.published_library import astar_venue, eligible, select_astar, select_library
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -12,7 +13,20 @@ class PublishedLibraryTests(unittest.TestCase):
     def setUpClass(cls):
         cls.evidence = json.loads((ROOT / "registry/publications.json").read_text())["works"]
         cls.raw = json.loads((ROOT / "registry/openalex.json").read_text())["papers"]
-        cls.rows = select_library(cls.raw, cls.evidence)
+        cls.rows = select_astar(cls.raw, cls.evidence)
+
+    def test_conference_and_proceedings_must_agree(self):
+        p = next(p for p in self.raw if p["id"] == "oa-W7125915072")
+        r = self.evidence[p["id"][3:]]
+        self.assertEqual(astar_venue(p, r), "ICML")
+        self.assertIsNone(astar_venue(p, None))
+        self.assertIsNone(astar_venue(p, dict(r, retracted=True)))
+        self.assertIsNone(astar_venue(dict(p, title="Weather forecasting"), r))
+        self.assertIsNone(astar_venue(p, dict(r, venue="International Conference on Learning Representations")))
+        for url in ("https://doi.org/10.18653/v1/2026.acl-demo.1",
+                    "https://doi.org/10.18653/v1/2026.findings-acl.1"):
+            acl = dict(r, url=url, venue="Proceedings of the conference - Association for Computational Linguistics. Meeting")
+            self.assertIsNone(astar_venue(dict(p, url=url), acl))
 
     def test_generated_catalog(self):
         script = (ROOT / "apps/researchos-web/lab-data.js").read_text()
@@ -27,9 +41,9 @@ class PublishedLibraryTests(unittest.TestCase):
     def test_recent_search_coverage(self):
         script = (ROOT / "apps/researchos-web/lab-data.js").read_text()
         recent = json.loads(script.split("window.RS.recent = ")[1].split(";\n")[0])
-        expected = {p["id"]: p["topics"] for p in self.raw
+        expected = {p["id"]: research_areas(p["title"]) for p in self.raw
                     if p["date"][:4] in {"2025", "2026"} and p["topics"]
-                    and eligible(p, self.evidence.get(p["id"][3:]))}
+                    and research_areas(p["title"]) and astar_venue(p, self.evidence.get(p["id"][3:]))}
         self.assertEqual(len(recent), len(expected))
         self.assertEqual({p["id"]: p["topics"] for p in recent}, expected)
         self.assertTrue(any(not p["leaders"] for p in recent))
@@ -39,16 +53,32 @@ class PublishedLibraryTests(unittest.TestCase):
         script = (ROOT / "apps/researchos-web/lab-data.js").read_text()
         visible = {p["id"]: p for group in ("papers", "recent", "archive")
                    for p in json.loads(script.split(f"window.RS.{group} = ")[1].split(";\n")[0])}
-        expected = {p["id"]: p["topics"] for p in self.raw
-                    if p["topics"] and eligible(p, self.evidence.get(p["id"][3:]))}
+        expected = {p["id"]: research_areas(p["title"]) for p in self.raw
+                    if p["topics"] and research_areas(p["title"]) and astar_venue(p, self.evidence.get(p["id"][3:]))}
         self.assertEqual({k: p["topics"] for k, p in visible.items()}, expected)
         sdft = visible["oa-W7125915072"]
         self.assertIn("Self-distillation", sdft["methods"])
         self.assertTrue({"continual-learning", "distillation"} <= set(sdft["topics"]))
         self.assertEqual(sdft["url"], "https://proceedings.mlr.press/v306/shenfeld26a.html")
-        self.assertIn("continual-learning", visible["oa-W7224536374"]["topics"])
-        self.assertIn("continual-learning", visible["oa-W2560647685"]["topics"])
+        self.assertNotIn("oa-W7224536374", visible)
+        self.assertNotIn("oa-W2560647685", visible)
         self.assertFalse(any("10.48550" in p["url"] for p in visible.values()))
+
+    def test_original_library_keeps_every_published_record(self):
+        script = (ROOT / "apps/researchos-web/lab-data.js").read_text()
+        def ids(group):
+            rows = json.loads(script.split(f"window.RS.{group} = ")[1].split(";\n")[0])
+            return {p["id"] for p in rows}
+        default = ids("papers") | ids("recent") | ids("archive")
+        extra = ids("originalOnly")
+        expected = {p["id"] for p in select_library(self.raw, self.evidence, all_published=True)}
+        self.assertFalse(default & extra)
+        self.assertEqual(default | extra, expected)
+        self.assertIn("oa-W7224536374", extra)
+        self.assertIn("oa-W2560647685", extra)
+        for title in ("Gradient Episodic Memory for Continual Learning", "MiniLM:"):
+            p = next(p for p in self.raw if p["title"].startswith(title))
+            self.assertIn(p["id"], default)
 
     def test_openreview_requires_verified_venue(self):
         p = next(p for p in self.raw if p["url"].startswith("https://openreview.net/forum?")

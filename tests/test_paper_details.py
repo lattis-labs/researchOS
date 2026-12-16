@@ -7,7 +7,7 @@ from scripts.sync_paper_details import WEB, details
 class PaperDetailsTests(unittest.TestCase):
     def test_coverage(self):
         catalog = (WEB / "lab-data.js").read_text()
-        ids = {p["id"] for key in ("papers", "recent", "archive")
+        ids = {p["id"] for key in ("papers", "recent", "archive", "originalOnly")
                for p in json.loads(catalog.split(f"window.RS.{key} = ")[1].split(";\n")[0])}
         data = json.loads((WEB / "paper-details.js").read_text().split("window.RS.paperDetails = ")[1].strip()[:-1])
         self.assertEqual(set(data), ids)

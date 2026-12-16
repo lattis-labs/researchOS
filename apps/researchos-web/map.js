@@ -45,7 +45,7 @@ function homePage() {
   return `<div class="home">
     <header class="intro">
       <h1>A map of language model research</h1>
-      <p>${R.papers.length} published papers by the most cited researchers in ${R.topics.length} areas. Each dot is a paper. Bigger dots are cited more.</p>
+      <p>${R.papers.length} papers from ICORE 2026 A* conferences by top-cited authors in ${R.topics.length} areas. Each dot is a paper. Bigger dots are cited more.</p>
     </header>
     <div class="map-bar">
       <label class="map-search"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg><input type="search" id="mapSearch" placeholder="Light up a title, author or lab" aria-label="Highlight papers on the map" value="${esc(mapState.q)}" autocomplete="off"></label>

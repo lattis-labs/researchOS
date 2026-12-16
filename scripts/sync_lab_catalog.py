@@ -3,7 +3,7 @@ import json
 import re
 from pathlib import Path
 
-from published_library import select_library
+from published_library import select_astar, select_library
 from scan_acl import catalog, normalized
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,8 +44,12 @@ for paper in indexed:
             or paper["evidenceUrl"] != "https://openalex.org/" + paper["id"][3:]):
         raise ValueError(f"Invalid OpenAlex metadata for {paper['id']}")
 publication_data = json.loads((ROOT / "registry/publications.json").read_text(encoding="utf8"))
-selected = select_library(indexed, publication_data["works"])
-published = select_library(indexed, publication_data["works"], all_published=True)
+selected = select_astar(indexed, publication_data["works"])
+published = select_astar(indexed, publication_data["works"], all_published=True)
+astar_ids = {p["id"] for p in published}
+# Preserve original published records outside the default conference selection.
+original_only = [p for p in select_library(indexed, publication_data["works"], all_published=True)
+                 if p["id"] not in astar_ids]
 recent = [p for p in published if p["date"][:4] in ("2025", "2026")]
 # Keep the ranked sample for the map. Include every published topic in search and Areas.
 covered = {p["id"]: p["topics"] for p in selected + recent}
@@ -63,7 +67,8 @@ output = (
     "window.RS.papers = " + json.dumps(selected, ensure_ascii=False) + ";\n"
     "window.RS.recent = " + json.dumps(recent, ensure_ascii=False) + ";\n"
     "window.RS.archive = " + json.dumps(archive, ensure_ascii=False) + ";\n"
-    "window.RS.ideas.forEach(i => {i.papers = i.papers.filter(id => window.RS.papers.some(p => p.id === id));});\n"
+    "window.RS.originalOnly = " + json.dumps(original_only, ensure_ascii=False) + ";\n"
+    "window.RS.ideas = [];\n"
 )
 (ROOT / "apps/researchos-web/lab-data.js").write_text(output, encoding="utf-8")
 print(f"Generated catalog: {len(published)} published papers, {len(selected)} in the author-ranked map")

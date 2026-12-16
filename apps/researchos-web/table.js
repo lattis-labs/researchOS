@@ -4,13 +4,20 @@
 /* Citations per year since publication, counting anything under a year as one year. Softens the head start of older papers. */
 const perYear = p => (p.citations || 0) / Math.max(1, (Date.parse(R.citationDate) - when(p)) / 31557600000);
 const byText = get => (a, b) => get(a).localeCompare(get(b), "en", {sensitivity: "base", numeric: true});
+function matchesCitations(p,filter){
+  if(!filter) return true;
+  if(filter==="unknown") return p.citations==null;
+  return p.citations!=null && (filter==="known" || p.citations>=Number(filter));
+}
+const citationOrder = compare => (a,b) => a.citations==null || b.citations==null
+  ? Number(a.citations==null)-Number(b.citations==null) : compare(a,b);
 const SORTS = {
   newest: ["Newest first", (a, b) => when(b) - when(a)],
   oldest: ["Oldest first", (a, b) => when(a) - when(b)],
-  cited: ["Most popular (citations)", (a, b) => (b.citations || 0) - (a.citations || 0)],
-  least: ["Least cited", (a, b) => (a.citations || 0) - (b.citations || 0)],
-  rate: ["Most cited per year", (a, b) => perYear(b) - perYear(a)],
-  slow: ["Least cited per year", (a, b) => perYear(a) - perYear(b)],
+  cited: ["Most cited", citationOrder((a, b) => (b.citations || 0) - (a.citations || 0))],
+  least: ["Least cited", citationOrder((a, b) => (a.citations || 0) - (b.citations || 0))],
+  rate: ["Most cited per year", citationOrder((a, b) => perYear(b) - perYear(a))],
+  slow: ["Least cited per year", citationOrder((a, b) => perYear(a) - perYear(b))],
   title: ["Title A to Z", byText(p => p.title)],
   titlez: ["Title Z to A", (a, b) => byText(p => p.title)(b, a)],
   author: ["First author A to Z", byText(p => p.authors)],
@@ -42,31 +49,56 @@ function paperTable(rows, order = "newest", inArea = false) {
     area: p => p.topics.length ? link("topics/" + p.topics[0], topics[p.topics[0]].name, "quiet") : "",
     venue: p => `<span class="clamp" title="${esc(p.venue)}">${esc(venue(p))}</span>`,
     date: p => esc(showDate(p)),
-    cites: p => (p.citations ?? 0).toLocaleString("en-US"),
-    rate: p => Math.round(perYear(p)).toLocaleString("en-US"),
+    cites: p => p.citations?.toLocaleString("en-US") ?? "—",
+    rate: p => p.citations==null ? "—" : Math.round(perYear(p)).toLocaleString("en-US"),
   };
   return `<table class="papers"><thead><tr>${each(cols, heading)}</tr></thead><tbody>${each(sortPapers(rows, order), p => `<tr data-open="${esc(p.id)}">${each(cols, ([k]) => `<td class="c-${k}">${cell[k](p)}</td>`)}</tr>`)}</tbody></table>`;
 }
 
 /* ---------- Papers page ---------- */
 const libraryTable = () => reversed(state.filters) ? empty("From must be on or before To.", action("Clear filters", "clear-filters"))
-  : libraryRows(filteredPapers()) || empty(state.filters.saved && !savedPapers.size ? "Use the bookmark beside a paper to save it on this device." : "No papers match these filters.", action("Clear filters", "clear-filters"));
+  : pagedLibrary(filteredPapers()) || empty(state.filters.saved && !savedPapers.size ? "Use the bookmark beside a paper to save it on this device." : "No papers match these filters.", action("Clear filters", "clear-filters"));
+function pagedLibrary(rows){
+  if(rows.length<=50) return libraryRows(rows);
+  const pages=Math.ceil(rows.length/50);
+  const page=Math.min(pages,Math.max(1,parseInt(state.filters.p,10)||1));
+  const start=(page-1)*50;
+  const jump=(n,label)=>link(papersPath({...state.filters,p:n===1?"":String(n)}),label,"btn");
+  const pager=`<div class="catalog-pager"><span>${start+1}–${Math.min(start+50,rows.length)} · Page ${page} of ${pages}</span>
+    ${page>1?jump(page-1,"← Previous"):""}${page<pages?jump(page+1,"Next →"):""}</div>`;
+  return pager+libraryRows(rows.slice(start,start+50))+pager;
+}
 const yearChoices = [["All years","",""], ["2025–2026","2025-01-01","2026-12-31"],
   ["2026","2026-01-01","2026-12-31"], ["2025","2025-01-01","2025-12-31"]];
+const paperSourceChoices = used => [
+  ...(state.filters.collection==="original" ? [] : [["proceedings","Discovery · ACL & ICML"]]),
+  ...used.map(s=>[s.id,s.name])
+];
+const activeShelf = () => state.filters.saved || state.filters.collection ||
+  (state.filters.source==="proceedings" ? "proceedings" : "");
+const venueSelect = () => select("kind", "All venues", [...new Set(libraryPool().map(venue))].sort().map(k=>[k,k]));
 function libraryPage() {
-  const used = R.sources.filter(s => searchable.some(p => p.sourceIds.includes(s.id)));
-  const {source,kind,from,to} = state.filters;
-  const advanced = source || kind || !yearChoices.some(([,a,b])=>from===a && to===b);
+  const original=state.filters.collection==="original";
+  const used = R.sources.filter(s => libraryPool().some(p => p.sourceIds.includes(s.id)));
+  const {source,from,to} = state.filters;
+  const shelf=activeShelf();
+  const advanced = source || state.filters.category || !yearChoices.some(([,a,b])=>from===a && to===b);
   return `<div class="paper-library">
     <header class="library-title"><h1>Papers</h1><div class="seg" role="group" aria-label="Reading list">
-      <button data-shelf="" aria-pressed="${!state.filters.saved}">All papers</button>
+      <button data-shelf="" aria-pressed="${shelf===""}">All A* papers</button>
+      <button data-shelf="proceedings" aria-pressed="${shelf==="proceedings"}">Discovery <span>${R.workflowData.papers.length.toLocaleString("en-US")}</span></button>
+      <button data-shelf="original" aria-pressed="${original && !state.filters.saved}">Original library</button>
       <button data-shelf="1" aria-pressed="${!!state.filters.saved}">${paperIcon("save")} Saved <span id="saved-count">${savedPapers.size}</span></button>
     </div></header>
+    <p class="caveat">${state.filters.saved ? "Bookmarks across both collections." : original ?
+      "The original OpenAlex library includes published journal articles and conference papers across venue ranks." :
+      `Research from ${out("https://portal.core.edu.au/conf-ranks/","ICORE 2026 A* conferences")} matched to our ten areas by title or abstract. OpenAlex records and a partial sample from ${out("https://aclanthology.org/volumes/2026.acl-long/","ACL")} and ${out("https://proceedings.mlr.press/v306/","ICML")}.`} A dash means citation data is unavailable.</p>
     <div class="library-tools">
     <div class="library-bar">
       <label class="library-search">${paperIcon("search")}<input class="field" type="search" id="f-q" data-filter="q" data-k="f-q" placeholder="Search title, author or venue" aria-label="Search papers" value="${esc(state.filters.q)}" autocomplete="off"></label>
-      ${select("topic", "All areas", R.topics.map(t => [t.id, t.name]))}
-      ${select("category", "All categories", [["survey", "Surveys only"], ["research", "Research only"]])}
+      ${select("topic", "All areas", areaChoices())}
+      ${venueSelect()}
+      ${select("citations","All citations",citationChoices)}
     </div>
     <div id="paper-subtopics">${subtopicPicker(state.filters.topic, state.filters.subtopic, "filter")}</div>
     <div class="library-years" role="group" aria-label="Publication years">
@@ -74,7 +106,7 @@ function libraryPage() {
         ([label,from,to]) => `<button data-years="${from},${to}" aria-pressed="${state.filters.from === from && state.filters.to === to}">${label}</button>`)}
     </div>
     <details class="library-more"${advanced ? " open" : ""}><summary>${paperIcon("filter")} Filters</summary>
-      <div class="library-bar">${select("source", "All sources", used.map(s => [s.id, s.name]))}${select("kind", "All types", [...new Set(R.papers.map(x => x.kind))].map(k => [k, k]))}${dateFields(state.filters, "filter")}</div>
+      <div class="library-bar">${select("source", "All sources", paperSourceChoices(used))}${select("category", "All categories", [["survey", "Surveys only"], ["research", "Research only"]])}${dateFields(state.filters, "filter")}</div>
       <p class="range-note">${dateHint}</p></details>
     </div>
     <div class="library-count"><p id="paperCount" role="status">${libraryCount()}</p>${action("Reset", "clear-filters", "link")}${select("order", "Newest first", SORT_MENU)}</div>
@@ -126,7 +158,7 @@ function savePaperButton(p) {
 }
 function syncPaperSaves() {
   if ($("#saved-count")) $("#saved-count").textContent = savedPapers.size;
-  document.querySelectorAll("[data-shelf]").forEach(b => b.setAttribute("aria-pressed", b.dataset.shelf === state.filters.saved));
+  document.querySelectorAll("[data-shelf]").forEach(b => b.setAttribute("aria-pressed", b.dataset.shelf === activeShelf()));
   document.querySelectorAll("[data-save-paper]").forEach(b => {
     const saved = savedPapers.has(b.dataset.savePaper);
     b.setAttribute("aria-pressed", saved);
@@ -143,11 +175,12 @@ function libraryRows(rows) {
     const desc = ["newest","cited","titlez","areaz"].includes(order);
     return `<th scope="col"${active ? ` aria-sort="${desc?"descending":"ascending"}"` : ""}><button data-k="col-${a}" data-sort="${order===a?b:a}">${label} ${active ? desc ? "↓":"↑":""}</button></th>`;
   })}<th scope="col" aria-label="Actions"></th></tr></thead><tbody>${each(rows,p=>{
-    const area = state.filters.topic || p.topics[0];
+    const areas = each(p.topics,area=>link(
+      papersPath({...state.filters,topic:area,subtopic:"",p:""}),topics[area].name,"paper-area"));
     return `<tr data-preview="${esc(p.id)}"><td><a class="paper-name" href="#papers/${esc(p.id)}" aria-haspopup="dialog">${esc(p.title)}</a>
       <div class="paper-byline">${p.survey ? '<span>Survey</span>' : ""}${esc(firstAuthor(p))} · ${esc(venue(p))}</div>${experimentTags(p,plans)}</td>
-      <td>${area ? link(papersPath({...state.filters,topic:area,subtopic:""}), topics[area].name, "paper-area") : ""}</td>
-      <td>${esc(showDate(p))}</td><td class="paper-cites">${p.citations.toLocaleString("en-US")}<small>${Math.round(perYear(p)).toLocaleString("en-US")}/yr</small></td>
+      <td><div class="paper-areas">${areas}</div></td>
+      <td>${esc(showDate(p))}</td><td class="paper-cites">${p.citations==null ? '<span title="Citation count unavailable">—</span>' : `${p.citations.toLocaleString("en-US")}<small>${Math.round(perYear(p)).toLocaleString("en-US")}/yr</small>`}</td>
       <td><div class="paper-buttons">${savePaperButton(p)}<a class="icon-btn" href="${esc(p.url)}" target="_blank" rel="noopener" title="Open publisher page" aria-label="Open publisher page for ${esc(p.title)}">${paperIcon("open")}</a></div></td></tr>`;
   })}</tbody></table>`;
 }
@@ -156,20 +189,34 @@ function paperAuthors(p) {
   if (names.length <= 6) return `<p class="authors">${esc(p.authors)}</p>`;
   return `<details class="authors"><summary>${esc(names.slice(0,3).join(", "))} <span class="link">+ ${names.length-3} more</span></summary><p>${esc(p.authors)}</p></details>`;
 }
+function analysisPath(p){
+  const params=new URLSearchParams(Object.entries(state.filters).filter(([,v])=>v));
+  if(params.has("from")) params.set("start",params.get("from"));
+  params.set("from","papers");
+  return "intelligence/"+p.record.id+"?"+params;
+}
 function paperActions(p) {
   const info = R.paperDetails?.[p.id];
-  const pdfLabel = info?.version === "preprint" ? "Preprint PDF" : info?.version === "acceptedVersion" ? "Manuscript PDF" : "PDF";
+  const key=p.record?researchViews.sourceId(p.record):p.id;
+  const origin=encodeURIComponent(location.hash.slice(1));
+  const indexed=typeof discovery!=="undefined" && discovery.byId.get(researchViews.sourceId(p));
   return `<div class="actions paper-actions">${out(p.url,"Read paper","btn main")}
-    ${info?.pdf ? out(info.pdf,pdfLabel,"btn") : ""}
+    ${info?.pdf && info.version==="publishedVersion" ? out(info.pdf,"Published PDF","btn") : ""}
     <button class="btn" data-cite="${esc(p.id)}">${paperIcon("copy")} Copy citation</button>
-    ${link("experiments/new?paper="+p.id,"+ Experiment","btn")}
+    ${link("drafts/new?source="+encodeURIComponent(key)+"&return="+origin,p.record?.idea?"Use as draft":"Start a draft","btn")}
+    ${indexed?.topics.length?link("discover/"+indexed.id+"?area="+indexed.topics[0],"Analyze paper","btn"):p.record?link(analysisPath(p),"View analysis","btn"):""}
+    ${link("experiments/new?paper="+p.id+"&return="+origin,"+ Experiment","btn")}
     ${savePaperButton(p)}</div>
     ${experimentTags(p,experimentPlans())}`;
 }
 function paperExcerpt(p) {
-  const text = R.paperDetails?.[p.id]?.excerpt;
-  return `<section class="paper-excerpt"><h2>${text ? "Abstract" : "Source"}${out(p.evidenceUrl,"OpenAlex","link small")}</h2>
-    <p>${text ? esc(text) : "The indexed record has no abstract. Open the publisher page for the full record."}</p>
+  const text = R.paperDetails?.[p.id]?.excerpt || p.record?.idea;
+  const reference = p.evidenceUrl ? out(p.evidenceUrl,"OpenAlex","link small") : out(p.url,"Proceedings","link small");
+  const event=p.record?.event_start ? `<p>Conference dates · ${esc(p.record.event_start)} to ${esc(p.record.event_end)}</p>` : "";
+  const evidence=Object.entries(p.record?.evidence||{}).map(([k,v])=>[k,esc(v)]);
+  return `<section class="paper-excerpt"><h2>${text ? "Abstract excerpt" : "Source"}${reference}</h2>
+    <p>${text ? esc(text) : "No abstract excerpt is available. Open the publisher page for the full record."}</p>
+    ${event}${evidence.length?`<details><summary>Additional abstract excerpts</summary>${defs(evidence)}</details>`:""}
     ${text?.endsWith("…") ? out(p.url,"Continue at publisher","link small") : ""}</section>`;
 }
 const preview = document.querySelector("#paper-preview");
@@ -186,7 +233,7 @@ function showPaperPreview(index) {
       <h2 id="preview-title">${esc(p.title)}</h2>${paperAuthors(p)}
       <p class="preview-venue">${esc(p.venue)}</p>
       ${paperActions(p)}
-      <div class="preview-metrics"><span><b>${p.citations.toLocaleString("en-US")}</b> citations</span><span><b>${Math.round(perYear(p)).toLocaleString("en-US")}</b> per year</span></div>
+      <div class="preview-metrics">${p.citations==null ? "Citation count unavailable" : `<span><b>${p.citations.toLocaleString("en-US")}</b> citations</span><span><b>${Math.round(perYear(p)).toLocaleString("en-US")}</b> per year</span>`}</div>
       ${paperExcerpt(p)}
       <div class="preview-topics">${each(p.topics,id=>link(papersPath({topic:id}),topics[id].name,"paper-area"))}</div>
       ${link("papers/"+p.id,"Full details and related papers →","link preview-full")}</article>`;
@@ -212,15 +259,18 @@ window.addEventListener("hashchange",()=>preview.close());
 document.addEventListener("click", async e=>{
   const shelf = e.target.closest("[data-shelf]");
   if (shelf) {
-    state.filters.saved = shelf.dataset.shelf;
-    applyFilters();
+    const target=shelf.dataset.shelf;
+    if(target==="proceedings") go("papers?source=proceedings");
+    else if(target==="original") go("papers?collection=original");
+    else if(target==="1") go(papersPath({...state.filters,saved:"1",p:""}));
+    else go("papers");
     return;
   }
   const save = e.target.closest("[data-save-paper]");
   if (save) {
     const id = save.dataset.savePaper;
     if (!savedPapers.delete(id)) savedPapers.add(id);
-    put("saved-papers", [...savedPapers]);
+    put("saved-papers", [...savedPapers,...hiddenBookmarks]);
     if ($("#library") && state.filters.saved) applyFilters();
     else {
       syncPaperSaves();

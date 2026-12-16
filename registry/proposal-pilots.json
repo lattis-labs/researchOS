@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "judge-permutation",
+    "area": "evaluation",
+    "gap_id": "gap-898d9f9333ad34d7",
+    "title": "Does reordering equivalent constraints change the winner selected by a judge?",
+    "hypothesis": "When only independent constraint order changes, judging one requirement at a time will reduce winner flips relative to holistic ranking without lowering agreement with verified winners.",
+    "method": "Construct four fixed responses per instruction, including one unique winner and near misses. Verify each constraint with code and independently check semantic equivalence. Cross four instruction permutations with balanced response orders. Compare paired differences by instruction.",
+    "baseline": "Holistic ranking with the same judge, response order, decoding settings and total token allowance. Repeat identical prompts to estimate sampling noise.",
+    "dataset_plan": "Build 60 development and 180 held-out instructions using a DecIF-style decomposition. Split by constraint family before generation. Exclude dependencies between constraints, ties and ambiguous examples.",
+    "metric": "Winner flip rate at fixed response order and absolute accuracy against the verified winner. Report paired bootstrap intervals over instructions.",
+    "compute_budget": "Start with 20 instructions and cap the pilot at 640 judge calls. Estimate tokens from that pilot before scaling.",
+    "disconfirming_result": "Drop the claim if flips do not decrease beyond repeated-prompt noise or accuracy drops by more than two percentage points.",
+    "prior_work": "IF-RewardBench examines ranking multiple responses. MCJudgeBench studies judgments on individual constraints. DecIF supplies a precedent for constructing varied instructions.",
+    "prior_url": "https://arxiv.org/abs/2605.03858",
+    "difference": "Hold candidate responses fixed while independently varying instruction and response order. Check existing permutation experiments before claiming a contribution."
+  },
+  {
+    "slug": "cache-paraphrase",
+    "gap_id": "gap-57431f2f79d22f38",
+    "area": "retrieval",
+    "title": "Does prompt paraphrasing change which facts survive KV cache compression?",
+    "hypothesis": "At equal cache capacity, anchoring attention during decoding will reduce variation in unsupported claims across paraphrases of the same summarization request.",
+    "method": "Cross intention-aware retention with decoding-time anchoring in a two-by-two design. Freeze the source document, requested facts, output length and decoding seed. Log retained source spans. Blind reviewers to the method when labeling claims.",
+    "baseline": "Compare each component alone and together against a fixed eviction policy at the same peak KV allocation. Include full cache as an uncompressed reference.",
+    "dataset_plan": "Create 40 synthetic reports with known facts and four independently checked paraphrases per report. Reserve 30 unseen reports for evaluation. Keep all variants of each report in the same split.",
+    "metric": "Within-document range of unsupported-claim rates across paraphrases, with document-level bootstrap intervals. Track correct fact coverage and peak cache bytes.",
+    "compute_budget": "Use one small open checkpoint. Cap the first pass at 800 generations and 128 output tokens per generation. Verify actual memory use on one document first.",
+    "disconfirming_result": "Reject if variation stays unchanged, if fewer unsupported claims reflect lower fact coverage, or if the cache budgets differ.",
+    "prior_work": "HalluKV studies factuality under cache compression and IntentKV uses instruction context for eviction. The Pitfalls of KV Cache Compression examines realistic prompting conditions including multiple instructions.",
+    "prior_url": "https://arxiv.org/abs/2510.00231",
+    "difference": "Measure sensitivity to meaning-preserving rewrites of a single request and isolate the interaction between retention and decoding. Verify whether prior robustness evaluations already cover this interaction."
+  },
+  {
+    "slug": "tool-cost-transfer",
+    "gap_id": "gap-d58440e83301621f",
+    "area": "reasoning",
+    "title": "Can tool-use decisions calibrated on one cache policy transfer to another?",
+    "hypothesis": "A selector using predicted cache reuse and response length will preserve more correct solutions under a fixed latency budget after a cache-policy change than a selector based on tool-call count.",
+    "method": "Replay paired tool and no-tool branches on the same problems with warm and evicted cache conditions. Calibrate only on warm runs. Freeze selector parameters before testing. Use only pre-call features at decision time.",
+    "baseline": "Call-count and token-count selectors trained on identical development branches. Compare with an always-call policy and record measured latency independently of all proxies.",
+    "dataset_plan": "Generate 120 arithmetic problems with deterministic calculator outputs. Hold out two problem templates and all eviction trials. Preserve problem IDs across conditions for paired analysis.",
+    "metric": "Correct answers within a fixed wall-clock budget and p95 latency. Bootstrap over problems, reporting warm and evicted conditions separately.",
+    "compute_budget": "One checkpoint on one device. Limit the pilot to 120 problems, two branches and two cache states, with at most 480 branch executions.",
+    "disconfirming_result": "Reject if the selector loses its accuracy advantage under eviction, exceeds the same latency budget or requires future tool outputs.",
+    "prior_work": "DART learns when to use tools from rollout branches. Beyond Accuracy proposes a cost measure that accounts for cache reuse and tool output length.",
+    "prior_url": "https://aclanthology.org/2026.acl-long.339/",
+    "difference": "Test a frozen pre-call selector under a cache-policy shift. Search for prior work on predictive routing and serving-aware tool selection before asserting novelty."
+  }
+]

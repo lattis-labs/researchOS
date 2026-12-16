@@ -226,7 +226,7 @@ function topicDetail(id) {
     <nav class="area-trail" aria-label="Research areas">${link("topics","← All areas")}
       <select id="area-switch" class="field" aria-label="Switch research area">${options(R.topics.map(x=>[x.id,x.name]),id)}</select></nav>
     <header class="area-hero"><div><h1>${esc(t.name)}</h1><p>${esc(EXPLAIN[id]?.definition || t.description)}</p></div>${areaArt(id)}</header>
-    <nav class="area-tabs" aria-label="Area views">${each(tabs.filter(([key])=>key!=="overview" || EXPLAIN[id]),tabLink)}</nav>
+    <nav class="area-tabs" aria-label="Area views">${each(tabs.filter(([key])=>key!=="overview" || EXPLAIN[id]),tabLink)}${link("inventory?"+new URLSearchParams({area:id,...(f.subtopic?{subtopic:f.subtopic}:{})}),"Ideas")}</nav>
     ${f.tab==="overview" ? explainer(id)+readingGuide(id,f,visible)+
       (linked.length ? section("Hypotheses", each(linked, ideaMini)) : "") : `
     <input type="hidden" data-browse="tab" value="${esc(f.tab)}">
@@ -242,7 +242,7 @@ function topicDetail(id) {
     </div>
     <div id="topic-results">${readingGuide(id,f,visible)}${topicResults(id,f)}</div>
     <details class="ranking-note"><summary>How papers are selected</summary>
-      <p class="caveat">Areas include every topic-matched journal and proceedings paper with publication evidence in this catalog. Author rankings apply to the map and researcher profiles. OpenAlex snapshot from ${R.citationDate}. Paper rankings use total citations. Subtopics are inferred from titles and may overlap. ${dateHint}</p></details>`}
+      <p class="caveat">Papers from ICORE 2026 A* conferences are assigned up to two areas from the title. If the title is unclear, the classifier checks how the authors describe their work in the abstract. Unmatched papers stay outside these counts. Author rankings apply to the map and researcher profiles. OpenAlex snapshot from ${R.citationDate}. Paper rankings use total citations. Subtopics are inferred from titles and may overlap. ${dateHint}</p></details>`}
     </div>`;
 }
 
@@ -252,12 +252,6 @@ const continualGuide = [
   ["oa-W7224536374","Replay · Findings of EMNLP 2026","Compare demonstration-based training with self-distillation on replay data during continual pre-training."],
   ["oa-W4402754092","Online learning · CVPR 2024","See how reverse self-distillation handles a stream of visual tasks."],
   ["oa-W4403534333","Survey · IEEE TNNLS","Review the broader family of knowledge distillation methods for retaining earlier tasks."],
-];
-const recentDistillation = [
-  ["2612.08430","Trust-region Constraint Improves Continual Learning of Self-distillation Fine-tuning"],
-  ["2610.05872","Off-Policy Merging Beats On-Policy Self-Distillation for Continual Learning"],
-  ["2609.24646","iSDFT: Information-Proximal Self-Distillation for Continual Learning in LLMs"],
-  ["2607.01763","Denser ≠ Better: Limits of On-Policy Self-Distillation for Continual Post-Training"]
 ];
 function readingGuide(id,f,rows) {
   if (!["continual-learning","distillation"].includes(id) || !["overview","ranked"].includes(f.tab) ||
@@ -269,8 +263,5 @@ function readingGuide(id,f,rows) {
     <header><h2>Self-distillation for continual learning</h2>${link(path,"All matching papers →")}</header>
     <div class="reading-picks">${each(picks,([key,label,why])=>`<a href="#papers/${key}" aria-haspopup="dialog">
       <small>${esc(label)}</small><h3>${esc(papers[key].title)}</h3><p>${esc(why)}</p></a>`)}</div>
-    <details><summary>Related preprints · 2026</summary>
-      <p>These arXiv versions are outside the published paper rankings.</p>
-      ${each(recentDistillation,([id,title])=>out("https://arxiv.org/abs/"+id,title))}
-    </details></section>`;
+</section>`;
 }

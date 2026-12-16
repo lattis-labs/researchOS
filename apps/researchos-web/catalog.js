@@ -56,7 +56,7 @@ function modelReferences(m) {
   if (m.docs) links.push(out(m.docs,"Provider docs"));
   if (m.spec) links.push(out(m.spec,"Architecture"));
   for (const paper of m.papers || []) links.push(out("https://arxiv.org/abs/"+paper,"arXiv "+paper));
-  if (m.routes?.length) links.push(out("https://www.requesty.ai/models","Requesty"));
+  if (!links.length)return "—";
   return `<div class="model-links" role="group" aria-label="References for ${esc(m.id)}">${links.join("")}</div>`;
 }
 function endpointDetails(m) {
@@ -67,6 +67,7 @@ function endpointDetails(m) {
     ${m.active || m.activeLabel ? `<p>Active parameters per token · ${paramLabel(m.active,m.activeLabel)}</p>` : ""}
     ${m.total ? `<p>Safetensors · ${hubNumber(m.total)} parameters</p>` : ""}
     <p>${esc([m.task,m.arch,m.license,m.status].filter(Boolean).join(" · "))}</p>
+    ${rows.length?out("https://www.requesty.ai/models","Requesty catalog"):""}
     ${each(rows,r=>`<div class="route-spec"><strong>${esc(r.id)}</strong>
       <p>Context ${hubNumber(r.context_window)} · Output limit ${hubNumber(r.max_output_tokens)}</p>
       <p>USD per 1M tokens · Input ${modelPrice(r.input_price)} · Output ${modelPrice(r.output_price)} · Cached ${modelPrice(r.cached_price)}</p>

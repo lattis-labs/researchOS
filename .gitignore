@@ -6,3 +6,5 @@ __pycache__/
 /acl-review.json
 
 /apps/researchos-web/dist/
+
+/research-inventory/

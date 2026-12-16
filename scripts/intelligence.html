@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ResearchOS · Research intelligence</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1160px;padding:30px 5%;font:16px/1.55 system-ui;color:#133b36;background:#f5f7f4;overflow-wrap:anywhere}
+header,nav,.row{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+h1{font:clamp(32px,6vw,56px)/1.1 Georgia;margin:24px 0 12px}h2{font-size:19px;margin:.3em 0}
+a{color:#096859;text-underline-offset:3px}small,header{font-size:13px;color:#48645f}
+section,article,details{background:white;padding:20px;border:1px solid #d9e5df;border-radius:13px;margin:14px 0}
+section{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}strong{display:block;font-size:27px}
+input,select,button{font:inherit;color:inherit;background:white;border:1px solid #bccfc6;padding:10px;border-radius:8px;max-width:100%;min-width:0}
+input{flex:1 1 220px}button,summary{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+blockquote{border-left:3px solid #72af9c;margin:10px 0;padding:5px 14px;background:#f6faf7}
+#trends{font-size:15px}#cards p{margin:6px 0}#cards small{display:block}#cards a{display:inline-block}
+@media(max-width:680px){section{grid-template-columns:1fr 1fr}nav>*{width:100%}}
+</style>
+<header><a href="index.html">ResearchOS / Inventory</a><span id="window"></span></header>
+<h1>Research intelligence</h1>
+<p id="scope"></p>
+<section id="stats"></section>
+<details open><summary>Publication trends</summary><div id="trends"></div></details>
+<p>Clusters use title similarity. Abstract passages are extracted automatically. Review each paper’s results before treating a question as an open research gap. <a href="proposal-input.json" download>Download proposal inputs</a></p>
+<nav>
+<select id="mode" aria-label="Record type"><option value="all">All proceedings</option><option value="idea">Extracted ideas</option><option value="question">Gap candidates</option></select>
+<select id="cluster" aria-label="Cluster"><option value="">All clusters</option></select>
+<select id="area" aria-label="Research area"><option value="">All areas</option></select>
+<input type="search" id="query" placeholder="Search titles and evidence" aria-label="Search titles and evidence">
+</nav>
+<div class="row"><p id="total" aria-live="polite"></p><div><button id="prev">← Previous</button> <button id="next">Next →</button></div></div>
+<main id="cards"></main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const el=id=>document.getElementById(id);
+const {papers,clusters,run,trends,sources}=JSON.parse(el('data').textContent);
+const byId=new Map(papers.map(p=>[p.id,p]));
+const add=(parent,tag,text)=>{const node=document.createElement(tag);node.textContent=text;parent.append(node);return node};
+const link=(parent,p)=>{const a=add(parent,'a',p.title);if(p.url.startsWith('https://'))a.href=p.url};
+el('window').textContent=run.start_date+' — '+run.end_date+' · Run '+run.id+' · '+run.status;
+el('scope').textContent='Proceedings only · '+papers.filter(p=>p.has_abstract).length+' abstracts available · Possible duplicates excluded';
+const failed=sources.filter(s=>s.status==='failed');
+if(failed.length)el('scope').textContent+=' · Unavailable feeds: '+failed.map(s=>s.source).join(', ');
+for(const [label,n] of [['Papers',papers.length],['Clusters',Object.keys(clusters).length],['Extracted ideas',papers.filter(p=>p.idea).length],['Gap candidates',papers.filter(p=>p.question).length]]){
+ const box=add(el('stats'),'div','');add(box,'strong',n);add(box,'small',label)
+}
+const trendsBox=el('trends');
+add(trendsBox,'p','Earlier / later paper counts, split on '+trends.midpoint+'. Month-only records touching a boundary are excluded.');
+for(const [venue,[a,b]] of Object.entries(trends.coverage))add(trendsBox,'div',venue+' · '+a+' / '+b);
+if(!trends.changes.length)add(trendsBox,'p','No conference has papers in both periods. Growth comparisons are unavailable.');
+for(const change of trends.changes)add(trendsBox,'p',change.venue+' · '+clusters[change.cluster]+' · '+change.earlier+'/'+change.earlier_total+' → '+change.later+'/'+change.later_total+' ('+change.points+' percentage points)');
+const counts=new Map();
+for(const p of papers)counts.set(p.cluster,(counts.get(p.cluster)||0)+1);
+for(const [k,n] of [...counts].sort((a,b)=>b[1]-a[1]))el('cluster').add(new Option(clusters[k]+' ('+n+')',k));
+for(const area of [...new Set(papers.flatMap(p=>p.areas))].sort())el('area').add(new Option(area,area));
+let offset=0;
+const size=15;
+function render(){
+ const type=el('mode').value,cluster=el('cluster').value,area=el('area').value,terms=el('query').value.toLowerCase().trim().split(/\s+/);
+ const matches=papers.filter(p=>(type==='all'||p[type])&&(!cluster||String(p.cluster)===cluster)&&(!area||p.areas.includes(area))&&terms.every(t=>[p.title,p.idea,p.uncertainty,p.venue,p.question].join(' ').toLowerCase().includes(t)));
+ el('cards').replaceChildren();
+ el('total').textContent=matches.length?(offset+1)+'–'+Math.min(offset+size,matches.length)+' of '+matches.length:'No matches. Try another area or search.';
+ el('prev').disabled=!offset;el('next').disabled=offset+size>=matches.length;
+ for(const p of matches.slice(offset,offset+size)){
+   const card=add(el('cards'),'article','');
+   add(card,'small',p.venue+' · '+p.published+' · '+clusters[p.cluster]);
+   link(add(card,'h2',''),p);
+   if(p.idea){add(card,'small','Proposed in the abstract');add(card,'blockquote',p.idea)}
+   if(p.question){add(card,'small','Uncertainty mentioned in the abstract');add(card,'blockquote',p.uncertainty);add(card,'p',p.question);
+     const comparison=byId.get(p.comparison);
+     link(card,comparison);add(card,'blockquote',comparison.idea)}
+   if(!p.has_abstract)add(card,'small','Title only');
+   if(p.related.length)add(card,'small','Related titles by cosine similarity');
+   for(const r of p.related)link(add(card,'p',r.score.toFixed(2)+' · '),byId.get(r.id));
+ }
+}
+for(const id of ['query','mode','cluster','area'])el(id).oninput=()=>{offset=0;render()};
+el('prev').onclick=()=>{offset-=size;render()};el('next').onclick=()=>{offset+=size;render()};render();
+</script></html>

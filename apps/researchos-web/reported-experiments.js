@@ -5,8 +5,8 @@
 const reportedExperiments = {
   "oa-W7125915072": {
     pdf:"https://arxiv.org/pdf/2601.19897v2",
-    proposals:sdftProposals,
     diagram:sdftDiagram,
+    proposals:sdftProposals,
     method:"With supervised fine-tuning (SFT), the model practices copying an expert answer. With self-distillation fine-tuning (SDFT), the student writes its own response. A teacher based on the same model also sees the demonstration. At each step, the student learns to bring its next-token probabilities closer to the teacher’s.",
     setup:"The main model was Qwen2.5-7B-Instruct. The authors updated all weights using Hugging Face TRL on one NVIDIA H200 per experiment. They used one student response per prompt, an averaged teacher and a token-level reverse KL loss. They generally ran three seeds and selected settings on validation data.",
     cost:"The authors estimate about 2.5× the floating-point operations and 4× the elapsed training time of SFT. These are measurements for their setup.",
@@ -95,12 +95,14 @@ const reportedExperiments = {
     ]
   }
 };
-function reportedTag(id) {
+function reportedTag(id,showCountOnly=false) {
   const report=reportedExperiments[id];
   if (!report) return "";
   const path="experiments/reported?paper="+id;
-  return link(path,report.studies.length+" reported experiments","paper-area")+
-    (report.gaps ? link(path+"&view=gaps",report.gaps.length+" research gaps","paper-area") : "");
+  const label=report.studies.length+" reported experiments";
+  return (showCountOnly?`<span class="paper-area">${esc(label)}</span>`:link(path,label,"paper-area"))+
+    (report.gaps ? link(path+"&view=gaps",report.gaps.length+" open questions","paper-area") : "")+
+    (report.proposals ? link(path+"&view=ideas",report.proposals.length+" study ideas","paper-area") : "");
 }
 function studyScores(study,index=0) {
   const rows=study.tasks ? study.tasks[index][1].map((values,i)=>[
@@ -112,7 +114,7 @@ function studyScores(study,index=0) {
 function reportedPage(id) {
   const report=reportedExperiments[id], paper=papers[id];
   if(!report?.studies || !paper) return notFound();
-  const proposals=report.proposals && route().query.get("view")==="ideas";
+  const ideas=report.proposals && route().query.get("view")==="ideas";
   const training=route().query.get("view")==="training";
   const gaps=report.gaps && route().query.get("view")==="gaps";
   const path="experiments/reported?paper="+id;
@@ -124,12 +126,12 @@ function reportedPage(id) {
     <p class="mute">${esc(paper.authors)}</p>
     <div class="actions">${link("papers/"+id,"Linked paper","btn")}${out(paper.url,"Proceedings","btn")}${out(report.pdf,"Author PDF · v2","btn")}${link("experiments/new?paper="+id,"+ Plan a replication","btn main")}</div>
     ${report.gaps?`<nav class="area-tabs" aria-label="Paper analysis">
-      <a href="#${path}" ${gaps||training||proposals?"":'aria-current="page"'}>Experiments</a>
+      <a href="#${path}" ${gaps||training||ideas?"":'aria-current="page"'}>Experiments</a>
       <a href="#${path}&amp;view=training" ${training?'aria-current="page"':""}>Training &amp; logs</a>
       <a href="#${path}&amp;view=gaps" ${gaps?'aria-current="page"':""}>Limitations &amp; gaps</a>
-      ${report.proposals?`<a href="#${path}&amp;view=ideas" ${proposals?'aria-current="page"':""}>Research ideas</a>`:""}
+      ${report.proposals?`<a href="#${path}&amp;view=ideas" ${ideas?'aria-current="page"':""}>Study ideas</a>`:""}
     </nav>`:""}
-    ${proposals ? researchIdeas(id,report) : training ? trainingDetails(report,cite) : gaps ? gapStudies(id,report,cite) : `
+    ${ideas ? researchIdeas(id,report) : training ? trainingDetails(report,cite) : gaps ? gapStudies(id,report,cite) : `
     <h2>How the method works</h2><p>${esc(report.method)}</p>
     ${report.diagram?.(cite) || ""}
     <details class="report-setup"><summary>Training setup and compute cost</summary>
@@ -159,20 +161,14 @@ function gapDraft(gap) {
     ...gap.related.map(([key,label])=>label+" · https://arxiv.org/abs/"+key),"Novelty unverified."].filter(Boolean).join("\n\n");
 }
 function gapStudies(id,report,cite) {
-  return `<h2>Limitations and research gaps</h2>
-    <p class="mute">Each limitation comes from the paper. The questions and protocols below are proposals. Related preprints are starting points for a novelty check.</p>
-    ${report.proposals?link("experiments/reported?paper="+id+"&view=ideas","Compare three candidate studies →"):""}
-    ${each(report.gaps,(gap,i)=>`<details class="report-study gap-study" ${i===0?"open":""}>
-      <summary>${esc(gap.title)}</summary>
-      ${i===0?'<p class="preview-tags">Replication check · Tests the original task sequence</p>':""}
-      <p><b>Reported limitation</b> · ${esc(gap.limitation)}</p>
-      <div class="actions">${each(gap.evidence,([page,label])=>cite(page,label))}</div>
-      <p><b>Research gap</b> · ${esc(gap.gap)}</p>
-      <p><b>Proposed experiment</b> · ${esc(gap.protocol)}</p>
-      <p><b>What to measure</b> · ${esc(gap.measure)}</p>
-      <div class="gap-prior"><b>Related preprints</b>${each(gap.related,([key,label,note])=>`<div>${out("https://arxiv.org/abs/"+key,label)} · ${esc(note)}</div>`)}</div>
-      ${link("experiments/new?paper="+id+"&gap="+gap.key,"Plan this experiment","btn main")}
-    </details>`) }`;
+  return `<h2>From paper evidence to open questions</h2>
+    <p>Each question pairs a finding from the paper with a proposed follow-up test.</p>
+    ${each(report.gaps,gap=>`<article class="report-study"><h3>${esc(gap.title)}</h3>
+      <p>${esc(gap.limitation)}</p><div class="actions">${each(gap.evidence,([page,label])=>cite(page,label))}</div>
+      <h4>Open question</h4><p>${esc(gap.gap)}</p>
+      <details><summary>Proposed test and measures</summary><p>${esc(gap.protocol)}</p><p>${esc(gap.measure)}</p></details>
+      ${link("experiments/new?paper="+id+"&gap="+gap.key,"Plan this experiment","btn")}
+    </article>`)}`;
 }
 
 function trainingDetails(report,cite) {

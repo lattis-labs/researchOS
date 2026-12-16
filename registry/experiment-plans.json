@@ -1,0 +1,29 @@
+{
+  "study-judge-permutation": {
+    "design": "For each of 20 development instructions, cross four constraint orders with two response orders and two scoring strategies. Repeat the entire grid once. This gives 640 calls. Batch all constraint checks into one structured call per cell.",
+    "controls": "Use only independent, code-verifiable constraints. Require one unique gold winner. Balance answer positions across prompts. Keep token ceilings, temperature and checkpoint fixed. Log truncation and invalid rankings as errors.",
+    "split": "Keep paraphrases together. Reserve constraint families before generating 180 held-out instructions. Use development cases only for checking the pipeline and locking the prompt.",
+    "analysis": "Average the flip indicator over pairs of constraint orders at fixed response order, then over response orders within each instruction. Subtract identical-prompt repeat noise. Compare strategies by paired bootstrap over instructions with 10000 draws and a 95% interval.",
+    "stop": "Stop at 640 calls or on a non-unique gold winner. Require a positive lower confidence bound for noise-adjusted flip reduction and a lower bound above minus two percentage points for accuracy change before claiming an improvement.",
+    "artifacts": "Instruction family IDs, permutation map, gold validators, prompt hashes, raw rankings, token counts and paired analysis script.",
+    "open_items": "Pin judge revision, decoding configuration, prompt format, seeds and token cap. Budget the held-out run separately and check power for the two-point accuracy margin."
+  },
+  "study-cache-paraphrase": {
+    "design": "Cross intention-aware retention on or off with decoding anchoring on or off. Add a full-cache reference. Four paraphrases of 40 reports in five conditions yield 800 generations including the initial memory check.",
+    "controls": "Use one checkpoint, fixed generation seeds and identical document tokens. Compare four compressed conditions at equal peak KV bytes. Exclude the full-cache reference from matched-capacity claims. Blind annotators and require adjudication of disagreement.",
+    "split": "Use ten development reports to freeze the cache allocation and annotation guide. Keep all paraphrases together. Evaluate the remaining 30 reports once.",
+    "analysis": "Measure the range in unsupported-claim proportions across paraphrases per document. Estimate the anchoring effect within each retention policy and their difference. Bootstrap whole documents with 10000 draws. Count empty generations as failures and report them separately.",
+    "stop": "Stop on a cache-budget mismatch or at 800 outputs of up to 128 tokens. Require a positive lower 95% bound on variation reduction and no observed decrease in correct fact coverage.",
+    "artifacts": "Fact ledger, paraphrases, anonymized claim labels, adjudications, retained token indices, peak byte logs and bootstrap script.",
+    "open_items": "Resolve overlap with existing cache robustness studies. Freeze checkpoint, memory profiler, retention budget, seeds, claim matching rules and a coverage noninferiority margin."
+  },
+  "study-tool-cost-transfer": {
+    "design": "Generate 120 paired calculator problems using six templates with 20 instances each. Record tool and no-tool trajectories with warm and evicted caches on the same device. The full grid contains 480 executions. Evaluate the frozen selectors by replaying those logs.",
+    "controls": "Balance execution order within each problem, verify cache residency, keep inputs and decoding settings fixed and include tool latency. Restrict features to information available before tool invocation. Record selector overhead separately.",
+    "split": "Calibrate on warm trials of four templates. Lock the latency budget and decision rules before exposing any eviction trials. Use the two held-out templates for the primary paired comparison.",
+    "analysis": "Compare fractions correct within budget under eviction against each baseline. Report p95 latency, warm-to-evicted changes and 95% paired bootstrap intervals over problems stratified by template. Show per-template outcomes. Two held-out templates cannot establish generalization across task families.",
+    "stop": "Stop after 480 branches or if cache state cannot be verified. Require an advantage against both count-based selectors within budget and audit predictions for post-call leakage.",
+    "artifacts": "Template hashes, problem IDs, cache traces, tool responses, selector coefficients, per-branch latency logs and replay script.",
+    "open_items": "Pin the checkpoint, device, serving stack, seeds, timing boundaries and eviction procedure. Verify replay estimates against live selection before claiming deployment benefits."
+  }
+}

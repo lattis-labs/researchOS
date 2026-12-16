@@ -98,3 +98,11 @@ test("model headings sort filtered results in both directions and keep missing v
     assert.ok(known.every((n,i)=>!i || known[i-1]>=n));
   }
 });
+
+test("generic provider directory belongs in endpoint details, not every table row", () => {
+  const f = {find:"", scope:"routes"};
+  const rows = context.matchingModels(f);
+  assert.ok(rows.length > 0);
+  assert.doesNotMatch(context.catalogResults(f, rows), /www\.requesty\.ai\/models/);
+  assert.match(context.endpointDetails(rows[0]), /www\.requesty\.ai\/models/);
+});
